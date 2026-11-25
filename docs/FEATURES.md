@@ -62,7 +62,8 @@ Complete inventory of shipped capabilities (v1.1.0). Useful for README readers, 
 - [x] Multi-source refresh (RSS / Atom / Markdown / link lists)
 - [x] Category filters including Writeups, Tips, AI Security, Bug Bounty
 - [x] Vulnerability-type filters for writeups
-- [x] Curated offline writeup seed library
+- [x] Curated offline writeup seed library (deduplicated)
+- [x] Import pipeline from personal Notion library: S/A-priority writeups + rated tips, URL-deduped, provenance-tagged (offline regeneration via scripts/notion_curated_import.py)
 - [x] Channel hub entries (X / Telegram / SecurityCipher) under Tips
 - [x] Bookmark / mark read
 - [x] Custom Tabs open
@@ -78,8 +79,10 @@ Complete inventory of shipped capabilities (v1.1.0). Useful for README readers, 
 - [x] Findings with status workflow
 - [x] Linked research ids
 - [x] Checklists (Web, Recon, API, LLM App)
-- [x] Markdown report generator + copy
+- [x] Markdown report generator + copy (Living Standard layout: metadata block with CWE/CVSS fields, CONFIRMED / NOT EXECUTED attack-chain labels, scope + disclosure-integrity note, pre-submission checklist)
+- [x] Finding metadata: CWE, CVSS 3.1 score/vector, platform rating, attack chain, scope note (optional, user-filled)
 - [x] AI Report Review (BB Copilot)
+- [x] Methodology templates seeded from HUNT-READY knowledge modules (universal experiment loop, recon surface, authorization/IDOR, LLM/agent)
 
 ## AI
 
