@@ -12,7 +12,9 @@ Quality bar (matches the app's high-signal curation rule):
 Everything is deduplicated against the hand-written CuratedWriteupLibrary.kt by
 normalized URL, and internally by normalized URL.
 
-Usage: python3 scripts/notion_curated_import.py /path/to/vault
+Usage: python3 scripts/notion_curated_import.py /path/to/vault [manifest.json]
+The optional manifest is a PRIVATE audit file (source URL + notion_id + snapshot
+date per imported entry). Keep it out of the repo; it is for review only.
 Prints import statistics; writes the generated Kotlin file (never hand-edit it).
 """
 import os
@@ -169,6 +171,8 @@ def main() -> None:
             "link": link, "category": cat,
             "tags": sorted(set(tags)),
             "summary": truncate(summary, 220),
+            "_notion_id": r.get("notion_id", ""),
+            "_priority": prio,
         })
     stats["writeups_imported"] = len(w_entries)
     stats["writeups_skipped"] = skipped
@@ -211,6 +215,8 @@ def main() -> None:
             "link": link, "category": "Tips",
             "tags": sorted(set(tags)),
             "summary": truncate(summary, 220),
+            "_notion_id": r.get("notion_id", ""),
+            "_rating": rating,
         })
     stats["tips_imported"] = len(t_entries)
     stats["tips_skipped"] = tskipped
@@ -255,6 +261,26 @@ def main() -> None:
     out = os.path.join(repo, "app/src/main/java/com/cyberos/app/data/NotionCuratedLibrary.kt")
     with open(out, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
+
+    if len(sys.argv) > 2:
+        manifest = {
+            "snapshot": "Notion vault export 2026-11-26 (NotionVault-v4)",
+            "generated_by": "scripts/notion_curated_import.py",
+            "writeups": [
+                {"title": e["title"], "source_url": e["link"],
+                 "notion_id": e["_notion_id"], "priority": e["_priority"]}
+                for e in w_entries
+            ],
+            "tips": [
+                {"title": e["title"], "source_url": e["link"],
+                 "notion_id": e["_notion_id"], "rating": e["_rating"]}
+                for e in t_entries
+            ],
+            "stats": stats,
+        }
+        with open(sys.argv[2], "w", encoding="utf-8") as f:
+            json.dump(manifest, f, indent=2, ensure_ascii=False)
+        print("wrote manifest", sys.argv[2])
 
     print(json.dumps(stats, indent=2, ensure_ascii=False))
     print("wrote", out)
