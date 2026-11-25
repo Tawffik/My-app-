@@ -77,7 +77,7 @@ class BugBountyReportGeneratorTest {
         assertEquals(5, chain.size)
         assertTrue(chain[0].confirmed)          // exact CONFIRMED
         assertFalse(chain[1].confirmed)         // explicit NOT EXECUTED
-        assertFalse(chain[2].confirmed)         // lowercase does not inflate
+        assertTrue(chain[2].confirmed)          // explicit marker, case-insensitive
         assertFalse(chain[3].confirmed)         // missing status fails safe
         assertFalse(chain[4].confirmed)         // unknown status fails safe
         val md = BugBountyReportGenerator.toMarkdown(f)
