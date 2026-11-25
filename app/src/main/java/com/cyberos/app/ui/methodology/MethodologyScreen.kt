@@ -28,6 +28,29 @@ fun MethodologyListScreen(state: MethodologyState, onBack: () -> Unit, onOpen: (
         Button(onClick = { onOpen(state.create(Lang.t("New", "جديد"))) }, modifier = Modifier.fillMaxWidth()) {
             Icon(Icons.Filled.Add, contentDescription = null); Text(Lang.t("New methodology", "منهجية جديدة"))
         }
+        Spacer(Modifier.height(8.dp))
+        var showTemplates by remember { mutableStateOf(false) }
+        OutlinedButton(onClick = { showTemplates = !showTemplates }, modifier = Modifier.fillMaxWidth()) {
+            Icon(Icons.Filled.List, contentDescription = null)
+            Text(Lang.t("New from HUNT-READY template", "جديد من قالب HUNT-READY"))
+        }
+        if (showTemplates) {
+            Spacer(Modifier.height(8.dp))
+            MethodologyTemplates.TEMPLATES.forEach { t ->
+                Card(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                    Column(Modifier.padding(12.dp)) {
+                        Text(t.title, style = MaterialTheme.typography.titleSmall)
+                        Text("${t.steps.size} " + Lang.t("steps", "خطوة") + " · " + t.sourceModule,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Spacer(Modifier.height(6.dp))
+                        TextButton(onClick = { onOpen(state.createFromTemplate(t)) }) {
+                            Text(Lang.t("Use template", "استخدم القالب"))
+                        }
+                    }
+                }
+            }
+        }
         Spacer(Modifier.height(12.dp))
         if (state.list.isEmpty()) { EmptyState(Lang.t("None.", "مفيش.")) }
         else {

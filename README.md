@@ -176,7 +176,9 @@ Educational / personal research only. Test systems you own or are authorized to 
 
 **Done:** research pipeline · BB workspace · AI modes · Daily Brief · notes vault · writeup library · BB roadmap & access-control curriculum · CI  
 
-**Next candidates:** fewer primary tabs · full backup/restore · stronger finding “next action” · optional Markdown preview  
+**Done since v1.1.0 (local, unreleased):** Markdown note preview · personal-library research import · Living Standard report layout · methodology templates
+
+**Next candidates:** full backup/restore · vuln pulse sources (KEV/CVE) · BugBountyCI run import  
 
 ---
 

@@ -33,6 +33,14 @@ data class BugBountyFinding(
     val rootCause: String = "",
     val remediation: String = "",
     val evidenceNotes: String = "",
+    // Living Standard metadata (all optional, user-filled; never auto-scored).
+    val cwe: String = "",
+    val cvssScore: String = "",
+    val cvssVector: String = "",
+    val platformRating: String = "",
+    /** One attack-chain step per line: "description | CONFIRMED" or "| NOT EXECUTED". Missing/unknown status = NOT EXECUTED. */
+    val attackChain: String = "",
+    val scopeNote: String = "",
     val linkedResearchIds: List<Long> = emptyList(),
     val createdAt: Long = System.currentTimeMillis(),
     val updatedAt: Long = System.currentTimeMillis()

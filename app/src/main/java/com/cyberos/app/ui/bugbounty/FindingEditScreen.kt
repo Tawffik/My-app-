@@ -48,6 +48,12 @@ fun FindingEditScreen(
     var rootCause by remember { mutableStateOf(existing?.rootCause ?: "") }
     var remediation by remember { mutableStateOf(existing?.remediation ?: "") }
     var evidence by remember { mutableStateOf(existing?.evidenceNotes ?: "") }
+    var cwe by remember { mutableStateOf(existing?.cwe ?: "") }
+    var cvssScore by remember { mutableStateOf(existing?.cvssScore ?: "") }
+    var cvssVector by remember { mutableStateOf(existing?.cvssVector ?: "") }
+    var platformRating by remember { mutableStateOf(existing?.platformRating ?: "") }
+    var attackChain by remember { mutableStateOf(existing?.attackChain ?: "") }
+    var scopeNote by remember { mutableStateOf(existing?.scopeNote ?: "") }
     var showDelete by remember { mutableStateOf(false) }
 
     var programMenu by remember { mutableStateOf(false) }
@@ -184,6 +190,27 @@ fun FindingEditScreen(
         OutlinedTextField(value = remediation, onValueChange = { remediation = it }, label = { Text("Remediation") }, modifier = Modifier.fillMaxWidth(), minLines = 2)
         Spacer(Modifier.height(8.dp))
         OutlinedTextField(value = evidence, onValueChange = { evidence = it }, label = { Text("Evidence notes") }, modifier = Modifier.fillMaxWidth(), minLines = 3)
+        Spacer(Modifier.height(8.dp))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedTextField(value = cwe, onValueChange = { cwe = it }, label = { Text("CWE") }, placeholder = { Text("CWE-639") }, modifier = Modifier.weight(1f), singleLine = true)
+            OutlinedTextField(value = cvssScore, onValueChange = { cvssScore = it }, label = { Text("CVSS 3.1") }, placeholder = { Text("7.5") }, modifier = Modifier.weight(1f), singleLine = true)
+        }
+        Spacer(Modifier.height(8.dp))
+        OutlinedTextField(value = cvssVector, onValueChange = { cvssVector = it }, label = { Text("CVSS vector") }, placeholder = { Text("CVSS:3.1/AV:N/...") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+        Spacer(Modifier.height(8.dp))
+        OutlinedTextField(value = platformRating, onValueChange = { platformRating = it }, label = { Text("Platform rating (e.g. Bugcrowd P2)") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+        Spacer(Modifier.height(8.dp))
+        OutlinedTextField(
+            value = attackChain,
+            onValueChange = { attackChain = it },
+            label = { Text(Lang.t("Attack chain (one step per line)", "سلسلة الهجوم (خطوة في كل سطر)")) },
+            placeholder = { Text("step description | CONFIRMED\nstep not run | NOT EXECUTED") },
+            supportingText = { Text(Lang.t("Steps without a CONFIRMED marker render as NOT EXECUTED.", "أي خطوة بدون علامة CONFIRMED بتظهر NOT EXECUTED.")) },
+            modifier = Modifier.fillMaxWidth(),
+            minLines = 3
+        )
+        Spacer(Modifier.height(8.dp))
+        OutlinedTextField(value = scopeNote, onValueChange = { scopeNote = it }, label = { Text(Lang.t("Scope note", "ملاحظة النطاق")) }, modifier = Modifier.fillMaxWidth(), minLines = 2)
         Spacer(Modifier.height(16.dp))
 
         val clipboard = LocalClipboardManager.current
@@ -209,6 +236,12 @@ fun FindingEditScreen(
                         rootCause = rootCause.trim(),
                         remediation = remediation.trim(),
                         evidenceNotes = evidence.trim(),
+                        cwe = cwe.trim(),
+                        cvssScore = cvssScore.trim(),
+                        cvssVector = cvssVector.trim(),
+                        platformRating = platformRating.trim(),
+                        attackChain = attackChain.trim(),
+                        scopeNote = scopeNote.trim(),
                         linkedResearchIds = linked
                     )
                 )

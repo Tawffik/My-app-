@@ -27,4 +27,61 @@ class BugBountyReportGeneratorTest {
         assertTrue(md.contains("## Impact"))
         assertTrue(md.contains("CyberOS"))
     }
+
+    @Test
+    fun `living standard sections and metadata block render`() {
+        val f = BugBountyFinding(
+            id = 2,
+            title = "SSRF in /render",
+            severity = "High",
+            asset = "example.com",
+            endpoint = "/render",
+            cwe = "CWE-918",
+            cvssScore = "8.2",
+            cvssVector = "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N",
+            platformRating = "P1",
+            description = "d",
+            impact = "i",
+            scopeNote = "scope verified on current list"
+        )
+        val md = BugBountyReportGenerator.toMarkdown(f)
+        assertTrue(md.contains("## Metadata"))
+        assertTrue(md.contains("| CWE | CWE-918 |"))
+        assertTrue(md.contains("| CVSS 3.1 | 8.2 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N) |"))
+        assertTrue(md.contains("| Severity | High — P1 |"))
+        assertTrue(md.contains("## Disclosure Integrity"))
+        assertTrue(md.contains("## Pre-submission Checklist"))
+        assertTrue(md.contains("## Scope Note"))
+    }
+
+    @Test
+    fun `empty cvss and cwe render Not recorded, never invented`() {
+        val md = BugBountyReportGenerator.toMarkdown(BugBountyFinding(id = 3, title = "t"))
+        assertTrue(md.contains("| CWE | Not recorded |"))
+        assertTrue(md.contains("| CVSS 3.1 | Not recorded |"))
+        assertFalse(md.contains("CVSS:3.1/"))
+    }
+
+    @Test
+    fun `attack chain defaults to NOT EXECUTED and honors explicit CONFIRMED only`() {
+        val f = BugBountyFinding(
+            id = 4,
+            title = "t",
+            attackChain = "read other object | CONFIRMED\n" +
+                "write other object | NOT EXECUTED\n" +
+                "escalate to admin | confirmed\n" +
+                "exfiltrate data\n" +
+                "unclear step | maybe"
+        )
+        val chain = BugBountyReportGenerator.parseChain(f.attackChain)
+        assertEquals(5, chain.size)
+        assertTrue(chain[0].confirmed)          // exact CONFIRMED
+        assertFalse(chain[1].confirmed)         // explicit NOT EXECUTED
+        assertTrue(chain[2].confirmed)          // explicit marker, case-insensitive
+        assertFalse(chain[3].confirmed)         // missing status fails safe
+        assertFalse(chain[4].confirmed)         // unknown status fails safe
+        val md = BugBountyReportGenerator.toMarkdown(f)
+        assertTrue(md.contains("| 1 | read other object | CONFIRMED |"))
+        assertTrue(md.contains("| 5 | unclear step | NOT EXECUTED |"))
+    }
 }
