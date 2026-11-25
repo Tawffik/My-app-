@@ -117,7 +117,9 @@ def collect(folder: str) -> list:
     if not os.path.isdir(folder):
         return rows
     for name in sorted(os.listdir(folder)):
-        if name.endswith(".md"):
+        # Skip the generated "Database - X.md" index note: it is not a row
+        # (no notion_id), and counting it inflates totals/no-link stats.
+        if name.endswith(".md") and not name.startswith("Database - "):
             rows.append(parse_frontmatter(os.path.join(folder, name)))
     return rows
 
