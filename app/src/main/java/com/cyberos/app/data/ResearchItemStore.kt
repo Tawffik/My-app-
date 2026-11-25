@@ -63,7 +63,7 @@ class ResearchItemStore(context: Context) {
         var id = nextId()
         val toAdd = mutableListOf<ResearchItem>()
 
-        for (e in CuratedWriteupLibrary.WRITEUPS) {
+        for (e in CuratedWriteupLibrary.WRITEUPS + NotionCuratedLibrary.WRITEUPS + NotionCuratedLibrary.TIPS) {
             val link = e.link.trim()
             if (link.isEmpty() || link.lowercase() in existingLinks) continue
             existingLinks.add(link.lowercase())
@@ -104,7 +104,7 @@ class ResearchItemStore(context: Context) {
             )
         }
         // Refresh weak existing curated rows (title-only / empty summary or link)
-        val byLink = CuratedWriteupLibrary.WRITEUPS.associateBy { it.link.trim().lowercase() }
+        val byLink = (CuratedWriteupLibrary.WRITEUPS + NotionCuratedLibrary.WRITEUPS + NotionCuratedLibrary.TIPS).associateBy { it.link.trim().lowercase() }
         var updated = false
         for (i in cache.indices) {
             val item = cache[i]
