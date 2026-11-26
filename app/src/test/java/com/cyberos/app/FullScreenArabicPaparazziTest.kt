@@ -150,4 +150,55 @@ class FullScreenArabicPaparazziTest {
             Lang.current = "en"
         }
     }
+
+    @Test
+    fun bugBountyScreen_longText_arabicRtl() {
+        // Extreme-length content: clipping/overflow behavior under RTL, pinned timestamps.
+        val dir = tempDir()
+        val programs = BugBountyProgramStore(File(dir, "bb_programs.json"))
+        val findings = BugBountyFindingStore(File(dir, "bb_findings.json"))
+        val assets = BugBountyAssetStore(File(dir, "bb_assets.json"))
+        programs.save(
+            com.cyberos.app.data.BugBountyProgram(
+                id = 1L, name = "Example.com Very Long Program Name That Keeps Going", platform = "HackerOne",
+                url = "https://hackerone.com/example", scopeSummary = "*.example.com",
+                createdAt = 1_000L,
+            )
+        )
+        findings.save(
+            BugBountyFinding(
+                id = 1L, programId = 1L,
+                title = "ثغرة IDOR خطيرة جداً في نقطة النهاية الخاصة بالطلبات تسمح بالوصول الكامل غير المصرّح به إلى بيانات جميع المستخدمين الآخرين",
+                vulnerabilityType = "IDOR", severity = "Critical", status = "Draft",
+                endpoint = "/api/v1/organizations/{org_id}/users/{user_id}/private/documents/{doc_id}/download",
+                cwe = "CWE-639", createdAt = 1_000L, updatedAt = 2_000L,
+            )
+        )
+        findings.save(
+            BugBountyFinding(
+                id = 2L, programId = 1L,
+                title = "Reflected XSS في صفحة البحث",
+                vulnerabilityType = "XSS", severity = "Medium", status = "Submitted",
+                endpoint = "/search?q=", cwe = "CWE-79",
+                createdAt = 1_000L, updatedAt = 1_000L,
+            )
+        )
+        val state = BugBountyState(programs, findings, assets)
+        Lang.current = "ar"
+        try {
+            paparazzi.snapshot {
+                CyberTheme {
+                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                        BugBountyScreen(
+                            state = state,
+                            onBack = {}, onOpenFinding = {}, onNewFinding = {},
+                            onOpenProgram = {}, onNewProgram = {},
+                        )
+                    }
+                }
+            }
+        } finally {
+            Lang.current = "en"
+        }
+    }
 }
