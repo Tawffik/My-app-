@@ -40,10 +40,11 @@ fun HomeScreen(
     onOpenAiTutor: () -> Unit = {},
     onOpenResearch: () -> Unit = {},
     openFindingsCount: Int = 0,
-    researchPulse: Int = 0
+    researchPulse: Int = 0,
+    testHour: Int = LocalTime.now().hour
 ) {
     LaunchedEffect(Unit) { progress.touchDay() }
-    val hour = remember { LocalTime.now().hour }
+    val hour = testHour
     val greeting = when {
         hour < 12 -> Lang.t("Good morning", "صباح الخير")
         hour < 18 -> Lang.t("Good afternoon", "مساء الخير")

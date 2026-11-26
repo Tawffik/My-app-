@@ -60,6 +60,7 @@ class FullScreenArabicPaparazziTest {
                             onOpenBugBounty = {}, onOpenBrief = {}, onStartToday = {},
                             onOpenAiTutor = {}, onOpenResearch = {},
                             openFindingsCount = 2, researchPulse = 3,
+                            testHour = 9,
                         )
                     }
                 }
@@ -72,31 +73,36 @@ class FullScreenArabicPaparazziTest {
     @Test
     fun bugBountyScreen_arabicRtl() {
         val dir = tempDir()
-        val state = BugBountyState(
-            BugBountyProgramStore(File(dir, "bb_programs.json")),
-            BugBountyFindingStore(File(dir, "bb_findings.json")),
-            BugBountyAssetStore(File(dir, "bb_assets.json")),
+        // Deterministic fixture: explicit ids/timestamps so list order never ties on current time.
+        val programs = BugBountyProgramStore(File(dir, "bb_programs.json"))
+        val findings = BugBountyFindingStore(File(dir, "bb_findings.json"))
+        val assets = BugBountyAssetStore(File(dir, "bb_assets.json"))
+        programs.save(
+            com.cyberos.app.data.BugBountyProgram(
+                id = 1L, name = "Example.com", platform = "HackerOne",
+                url = "https://hackerone.com/example", scopeSummary = "*.example.com",
+                createdAt = 1_000L,
+            )
         )
-        val programId = state.upsertProgram(
-            id = 0L, name = "Example.com", platform = "HackerOne",
-            url = "https://hackerone.com/example", scope = "*.example.com", notes = "", active = true,
-        )
-        state.upsertFinding(
+        findings.save(
             BugBountyFinding(
-                id = 0L, programId = programId,
+                id = 1L, programId = 1L,
                 title = "IDOR على endpoint الطلبات",
                 vulnerabilityType = "IDOR", severity = "High", status = "Draft",
                 endpoint = "/api/v1/orders/{id}", cwe = "CWE-639",
+                createdAt = 1_000L, updatedAt = 2_000L,
             )
         )
-        state.upsertFinding(
+        findings.save(
             BugBountyFinding(
-                id = 0L, programId = programId,
+                id = 2L, programId = 1L,
                 title = "Reflected XSS في صفحة البحث",
                 vulnerabilityType = "XSS", severity = "Medium", status = "Submitted",
                 endpoint = "/search?q=", cwe = "CWE-79",
+                createdAt = 1_000L, updatedAt = 1_000L,
             )
         )
+        val state = BugBountyState(programs, findings, assets)
         Lang.current = "ar"
         try {
             paparazzi.snapshot {
@@ -118,14 +124,18 @@ class FullScreenArabicPaparazziTest {
     @Test
     fun findingEditScreen_newFinding_arabicRtl() {
         val dir = tempDir()
+        val programs = BugBountyProgramStore(File(dir, "bb_programs.json"))
+        programs.save(
+            com.cyberos.app.data.BugBountyProgram(
+                id = 1L, name = "Example.com", platform = "HackerOne",
+                url = "https://hackerone.com/example", scopeSummary = "*.example.com",
+                createdAt = 1_000L,
+            )
+        )
         val state = BugBountyState(
-            BugBountyProgramStore(File(dir, "bb_programs.json")),
+            programs,
             BugBountyFindingStore(File(dir, "bb_findings.json")),
             BugBountyAssetStore(File(dir, "bb_assets.json")),
-        )
-        state.upsertProgram(
-            id = 0L, name = "Example.com", platform = "HackerOne",
-            url = "https://hackerone.com/example", scope = "*.example.com", notes = "", active = true,
         )
         Lang.current = "ar"
         try {
