@@ -70,26 +70,33 @@ class CoreFlowInteractionTest {
 
         val out = File(ctx.cacheDir, "roundtrip-backup.json")
         if (out.exists()) out.delete()
-        // Robolectric cannot open output streams for file:// URIs; register a real
-        // content provider so the app's contentResolver code path stays unchanged.
         val authority = "test.backup"
-        org.robolectric.shadows.ShadowContentResolver.registerProviderInternal(
-            authority,
-            object : android.content.ContentProvider() {
+        val provider = object : android.content.ContentProvider() {
                 override fun onCreate() = true
                 override fun openFile(uri: android.net.Uri, mode: String): android.os.ParcelFileDescriptor =
-                    android.os.ParcelFileDescriptor.open(out, android.os.ParcelFileDescriptor.MODE_CREATE or android.os.ParcelFileDescriptor.MODE_WRITE_ONLY or android.os.ParcelFileDescriptor.MODE_TRUNCATE)
+                    if (mode == "r")
+                        android.os.ParcelFileDescriptor.open(out, android.os.ParcelFileDescriptor.MODE_READ_ONLY)
+                    else
+                        android.os.ParcelFileDescriptor.open(out, android.os.ParcelFileDescriptor.MODE_CREATE or android.os.ParcelFileDescriptor.MODE_WRITE_ONLY or android.os.ParcelFileDescriptor.MODE_TRUNCATE)
                 override fun query(p0: android.net.Uri, p1: Array<out String>?, p2: String?, p3: Array<out String>?, p4: String?) = null
                 override fun getType(p0: android.net.Uri) = "application/json"
                 override fun insert(p0: android.net.Uri, p1: android.content.ContentValues?) = null
                 override fun delete(p0: android.net.Uri, p1: String?, p2: Array<out String>?) = 0
                 override fun update(p0: android.net.Uri, p1: android.content.ContentValues?, p2: String?, p3: Array<out String>?) = 0
             }
-        )
+        provider.attachInfo(ctx, android.content.pm.ProviderInfo().apply {
+            this.authority = "test.backup"
+            this.packageName = ctx.packageName
+            this.grantUriPermissions = true
+            this.exported = true
+        })
+        org.robolectric.shadows.ShadowContentResolver.registerProviderInternal(authority, provider)
         val uri = Uri.parse("content://$authority/backup.json")
         val exported = Backup.export(ctx, uri, notes, cards, meths, progress, tasks, projects)
         assertTrue("export should succeed", exported)
-        assertTrue("export file should exist", out.exists() && out.length() > 0)
+        // Robolectric stores content:// stream bytes internally; verify through the resolver
+        val written = ctx.contentResolver.openInputStream(uri)?.use { it.readBytes() }
+        assertTrue("exported bytes should be non-empty", written != null && written.isNotEmpty())
 
         // Wipe, then import from the file just written
         notes.replaceAll("[]")

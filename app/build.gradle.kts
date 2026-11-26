@@ -42,6 +42,10 @@ android {
     testOptions {
         unitTests.isIncludeAndroidResources = true
         unitTests.isReturnDefaultValues = true
+        unitTests.all {
+            // JDK 17 module access for Robolectric shadow of ParcelFileDescriptor
+            it.jvmArgs("--add-opens", "java.base/java.io=ALL-UNNAMED")
+        }
     }
 
     composeOptions {
