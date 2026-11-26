@@ -191,26 +191,14 @@ fun FindingEditScreen(
         Spacer(Modifier.height(8.dp))
         OutlinedTextField(value = evidence, onValueChange = { evidence = it }, label = { Text("Evidence notes") }, modifier = Modifier.fillMaxWidth(), minLines = 3)
         Spacer(Modifier.height(8.dp))
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedTextField(value = cwe, onValueChange = { cwe = it }, label = { Text("CWE") }, placeholder = { Text("CWE-639") }, modifier = Modifier.weight(1f), singleLine = true)
-            OutlinedTextField(value = cvssScore, onValueChange = { cvssScore = it }, label = { Text("CVSS 3.1") }, placeholder = { Text("7.5") }, modifier = Modifier.weight(1f), singleLine = true)
-        }
-        Spacer(Modifier.height(8.dp))
-        OutlinedTextField(value = cvssVector, onValueChange = { cvssVector = it }, label = { Text("CVSS vector") }, placeholder = { Text("CVSS:3.1/AV:N/...") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-        Spacer(Modifier.height(8.dp))
-        OutlinedTextField(value = platformRating, onValueChange = { platformRating = it }, label = { Text("Platform rating (e.g. Bugcrowd P2)") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-        Spacer(Modifier.height(8.dp))
-        OutlinedTextField(
-            value = attackChain,
-            onValueChange = { attackChain = it },
-            label = { Text(Lang.t("Attack chain (one step per line)", "سلسلة الهجوم (خطوة في كل سطر)")) },
-            placeholder = { Text("step description | CONFIRMED\nstep not run | NOT EXECUTED") },
-            supportingText = { Text(Lang.t("Steps without a CONFIRMED marker render as NOT EXECUTED.", "أي خطوة بدون علامة CONFIRMED بتظهر NOT EXECUTED.")) },
-            modifier = Modifier.fillMaxWidth(),
-            minLines = 3
+        FindingClassificationFields(
+            cwe = cwe, onCweChange = { cwe = it },
+            cvssScore = cvssScore, onCvssScoreChange = { cvssScore = it },
+            cvssVector = cvssVector, onCvssVectorChange = { cvssVector = it },
+            platformRating = platformRating, onPlatformRatingChange = { platformRating = it },
+            attackChain = attackChain, onAttackChainChange = { attackChain = it },
+            scopeNote = scopeNote, onScopeNoteChange = { scopeNote = it },
         )
-        Spacer(Modifier.height(8.dp))
-        OutlinedTextField(value = scopeNote, onValueChange = { scopeNote = it }, label = { Text(Lang.t("Scope note", "ملاحظة النطاق")) }, modifier = Modifier.fillMaxWidth(), minLines = 2)
         Spacer(Modifier.height(16.dp))
 
         val clipboard = LocalClipboardManager.current
@@ -300,4 +288,37 @@ fun FindingEditScreen(
             }
         )
     }
+}
+
+
+/** Presentational extraction of the batch-1 classification fields, for pixel testing. */
+@Composable
+fun FindingClassificationFields(
+    cwe: String, onCweChange: (String) -> Unit,
+    cvssScore: String, onCvssScoreChange: (String) -> Unit,
+    cvssVector: String, onCvssVectorChange: (String) -> Unit,
+    platformRating: String, onPlatformRatingChange: (String) -> Unit,
+    attackChain: String, onAttackChainChange: (String) -> Unit,
+    scopeNote: String, onScopeNoteChange: (String) -> Unit,
+) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedTextField(value = cwe, onValueChange = onCweChange, label = { Text("CWE") }, placeholder = { Text("CWE-639") }, modifier = Modifier.weight(1f), singleLine = true)
+        OutlinedTextField(value = cvssScore, onValueChange = onCvssScoreChange, label = { Text("CVSS 3.1") }, placeholder = { Text("7.5") }, modifier = Modifier.weight(1f), singleLine = true)
+    }
+    Spacer(Modifier.height(8.dp))
+    OutlinedTextField(value = cvssVector, onValueChange = onCvssVectorChange, label = { Text("CVSS vector") }, placeholder = { Text("CVSS:3.1/AV:N/...") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+    Spacer(Modifier.height(8.dp))
+    OutlinedTextField(value = platformRating, onValueChange = onPlatformRatingChange, label = { Text("Platform rating (e.g. Bugcrowd P2)") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+    Spacer(Modifier.height(8.dp))
+    OutlinedTextField(
+        value = attackChain,
+        onValueChange = onAttackChainChange,
+        label = { Text(Lang.t("Attack chain (one step per line)", "سلسلة الهجوم (خطوة في كل سطر)")) },
+        placeholder = { Text("step description | CONFIRMED\nstep not run | NOT EXECUTED") },
+        supportingText = { Text(Lang.t("Steps without a CONFIRMED marker render as NOT EXECUTED.", "أي خطوة بدون علامة CONFIRMED بتظهر NOT EXECUTED.")) },
+        modifier = Modifier.fillMaxWidth(),
+        minLines = 3
+    )
+    Spacer(Modifier.height(8.dp))
+    OutlinedTextField(value = scopeNote, onValueChange = onScopeNoteChange, label = { Text(Lang.t("Scope note", "ملاحظة النطاق")) }, modifier = Modifier.fillMaxWidth(), minLines = 2)
 }

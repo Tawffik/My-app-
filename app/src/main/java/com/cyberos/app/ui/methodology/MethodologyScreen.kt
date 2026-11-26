@@ -36,20 +36,7 @@ fun MethodologyListScreen(state: MethodologyState, onBack: () -> Unit, onOpen: (
         }
         if (showTemplates) {
             Spacer(Modifier.height(8.dp))
-            MethodologyTemplates.TEMPLATES.forEach { t ->
-                Card(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-                    Column(Modifier.padding(12.dp)) {
-                        Text(t.title, style = MaterialTheme.typography.titleSmall)
-                        Text("${t.steps.size} " + Lang.t("steps", "خطوة") + " · " + t.sourceModule,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Spacer(Modifier.height(6.dp))
-                        TextButton(onClick = { onOpen(state.createFromTemplate(t)) }) {
-                            Text(Lang.t("Use template", "استخدم القالب"))
-                        }
-                    }
-                }
-            }
+            TemplatePickerList(onUse = { t -> onOpen(state.createFromTemplate(t)) })
         }
         Spacer(Modifier.height(12.dp))
         if (state.list.isEmpty()) { EmptyState(Lang.t("None.", "مفيش.")) }
@@ -157,5 +144,25 @@ fun MethodologyEditScreen(state: MethodologyState, id: Long, progress: ProgressS
             },
             dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(Lang.t("Cancel", "إلغاء")) } }
         )
+    }
+}
+
+
+/** Presentational extraction of the HUNT-READY template picker, for pixel testing. */
+@Composable
+fun TemplatePickerList(onUse: (MethodologyTemplates.Template) -> Unit) {
+    MethodologyTemplates.TEMPLATES.forEach { t ->
+        Card(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+            Column(Modifier.padding(12.dp)) {
+                Text(t.title, style = MaterialTheme.typography.titleSmall)
+                Text("${t.steps.size} " + Lang.t("steps", "خطوة") + " · " + t.sourceModule,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Spacer(Modifier.height(6.dp))
+                TextButton(onClick = { onUse(t) }) {
+                    Text(Lang.t("Use template", "استخدم القالب"))
+                }
+            }
+        }
     }
 }
