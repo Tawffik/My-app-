@@ -10,6 +10,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.*
@@ -24,6 +25,7 @@ import com.cyberos.app.data.BugBountyProgram
 import com.cyberos.app.data.BugBountyState
 import com.cyberos.app.ui.EmptyState
 import com.cyberos.app.ui.lang.Lang
+import kotlinx.coroutines.launch
 
 @Composable
 fun BugBountyScreen(
@@ -95,10 +97,7 @@ fun BugBountyScreen(
 
 @Composable
 private fun FindingsList(state: BugBountyState, onOpen: (Long) -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
-    ) {
+    ScrollableChipRow {
         BugBountyState.STATUS_FILTERS.forEach { s ->
             FilterChip(
                 selected = state.statusFilter == s,
@@ -108,10 +107,7 @@ private fun FindingsList(state: BugBountyState, onOpen: (Long) -> Unit) {
         }
     }
     Spacer(Modifier.height(6.dp))
-    Row(
-        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
-    ) {
+    ScrollableChipRow {
         BugBountyFilters.VULN_TYPES.forEach { v ->
             FilterChip(
                 selected = state.vulnFilter == v,
@@ -274,4 +270,28 @@ fun findingNextActionLabel(status: String): String = when (status) {
     "Triaged" -> Lang.t("Respond to program questions; keep notes", "رد على أسئلة البرنامج؛ سجّل ملاحظاتك")
     "Resolved", "Closed", "Duplicate", "N/A" -> Lang.t("Archive notes; extract lessons to vault", "أرشف الملاحظات واستخرج الدروس")
     else -> Lang.t("Clarify status, then pick one concrete next step", "وضّح الحالة، وبعدين اختار خطوة تالية محددة")
+}
+
+
+/** Horizontally scrolling chip row with a discoverable "more" cue: a chevron that
+ *  appears only while more content is hidden and scrolls to it when tapped. */
+@Composable
+private fun ScrollableChipRow(content: @Composable RowScope.() -> Unit) {
+    val scroll = rememberScrollState()
+    val scope = rememberCoroutineScope()
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            Modifier.weight(1f).horizontalScroll(scroll),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            content = content
+        )
+        if (scroll.maxValue > 0 && scroll.canScrollForward) {
+            IconButton(onClick = { scope.launch { scroll.animateScrollTo(scroll.maxValue) } }) {
+                Icon(
+                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    contentDescription = Lang.t("More filters", "فلاتر أكثر")
+                )
+            }
+        }
+    }
 }

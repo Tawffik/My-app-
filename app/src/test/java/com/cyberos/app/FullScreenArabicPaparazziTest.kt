@@ -15,6 +15,7 @@ import com.cyberos.app.flashcards.FlashcardStore
 import com.cyberos.app.learning.ProgressState
 import com.cyberos.app.learning.ProgressStore
 import com.cyberos.app.ui.bugbounty.BugBountyScreen
+import com.cyberos.app.ui.bugbounty.FindingEditScreen
 import com.cyberos.app.ui.home.HomeScreen
 import com.cyberos.app.ui.lang.Lang
 import com.cyberos.app.ui.theme.CyberTheme
@@ -106,6 +107,32 @@ class FullScreenArabicPaparazziTest {
                             onBack = {}, onOpenFinding = {}, onNewFinding = {},
                             onOpenProgram = {}, onNewProgram = {},
                         )
+                    }
+                }
+            }
+        } finally {
+            Lang.current = "en"
+        }
+    }
+
+    @Test
+    fun findingEditScreen_newFinding_arabicRtl() {
+        val dir = tempDir()
+        val state = BugBountyState(
+            BugBountyProgramStore(File(dir, "bb_programs.json")),
+            BugBountyFindingStore(File(dir, "bb_findings.json")),
+            BugBountyAssetStore(File(dir, "bb_assets.json")),
+        )
+        state.upsertProgram(
+            id = 0L, name = "Example.com", platform = "HackerOne",
+            url = "https://hackerone.com/example", scope = "*.example.com", notes = "", active = true,
+        )
+        Lang.current = "ar"
+        try {
+            paparazzi.snapshot {
+                CyberTheme {
+                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                        FindingEditScreen(state = state, findingId = 0L, onBack = {})
                     }
                 }
             }

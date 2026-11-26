@@ -67,8 +67,8 @@ fun FindingEditScreen(
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, contentDescription = null) }
             Text(
-                if (findingId > 0) Lang.t("Edit Finding", "Edit Finding")
-                else Lang.t("New Finding", "New Finding"),
+                if (findingId > 0) Lang.t("Edit Finding", "تعديل الثغرة")
+                else Lang.t("New Finding", "ثغرة جديدة"),
                 style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier.weight(1f)
             )
@@ -162,14 +162,14 @@ fun FindingEditScreen(
             Column(Modifier.padding(12.dp)) {
                 Text(Lang.t("Next action", "الخطوة الجاية"), style = MaterialTheme.typography.titleSmall)
                 Text(
-                    FindingNextAction.forStatus(status),
+                    findingNextActionLabel(status),
                     style = MaterialTheme.typography.bodyMedium
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
                     Lang.t(
                         "Only log findings on programs you are authorized to test.",
-                        "سجّل findings فقط على برامج مصرّح باختبارها."
+                        "سجّل ثغرات فقط على برامج مصرّح باختبارها."
                     ),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -249,7 +249,7 @@ fun FindingEditScreen(
                     val md = state.reportMarkdown(findingId)
                     if (md.isNotBlank()) {
                         clipboard.setText(AnnotatedString(md))
-                        Toast.makeText(ctx, Lang.t("Report copied as Markdown", "Report copied as Markdown"), Toast.LENGTH_SHORT).show()
+                        Toast.makeText(ctx, Lang.t("Report copied as Markdown", "تم نسخ التقرير كـ Markdown"), Toast.LENGTH_SHORT).show()
                     }
                 },
                 modifier = Modifier.fillMaxWidth()

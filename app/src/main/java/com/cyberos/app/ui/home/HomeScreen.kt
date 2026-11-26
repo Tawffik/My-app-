@@ -11,6 +11,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import com.cyberos.app.data.Task
 import com.cyberos.app.flashcards.FlashcardStore
@@ -155,10 +156,10 @@ fun HomeScreen(
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp)) {
                 if (nextTopic != null) {
-                    Text(nextTopic.title, style = MaterialTheme.typography.titleSmall)
+                    Text(nextTopic.title, style = MaterialTheme.typography.titleSmall.copy(textDirection = TextDirection.Content))
                     Text(
                         nextTopic.summary,
-                        style = MaterialTheme.typography.bodySmall,
+                        style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Content),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 2
                     )
