@@ -81,7 +81,7 @@ fun FindingEditScreen(
         OutlinedTextField(
             value = title,
             onValueChange = { title = it },
-            label = { Text(Lang.t("Title", "Title")) },
+            label = { Text(Lang.t("Title", "العنوان")) },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true
         )
@@ -89,16 +89,16 @@ fun FindingEditScreen(
 
         ExposedDropdownMenuBox(expanded = programMenu, onExpandedChange = { programMenu = it }) {
             OutlinedTextField(
-                value = state.programName(programId).ifBlank { Lang.t("No program", "No program") },
+                value = state.programName(programId).ifBlank { Lang.t("No program", "بدون برنامج") },
                 onValueChange = {},
                 readOnly = true,
-                label = { Text(Lang.t("Program", "Program")) },
+                label = { Text(Lang.t("Program", "البرنامج")) },
                 modifier = Modifier.menuAnchor().fillMaxWidth(),
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(programMenu) }
             )
             ExposedDropdownMenu(expanded = programMenu, onDismissRequest = { programMenu = false }) {
                 DropdownMenuItem(
-                    text = { Text(Lang.t("No program", "No program")) },
+                    text = { Text(Lang.t("No program", "بدون برنامج")) },
                     onClick = { programId = 0L; programMenu = false }
                 )
                 state.programs.forEach { p ->
@@ -115,7 +115,7 @@ fun FindingEditScreen(
             ExposedDropdownMenuBox(expanded = statusMenu, onExpandedChange = { statusMenu = it }, modifier = Modifier.weight(1f)) {
                 OutlinedTextField(
                     value = status, onValueChange = {}, readOnly = true,
-                    label = { Text("Status") },
+                    label = { Text(Lang.t("Status", "الحالة")) },
                     modifier = Modifier.menuAnchor().fillMaxWidth(),
                     trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(statusMenu) }
                 )
@@ -128,7 +128,7 @@ fun FindingEditScreen(
             ExposedDropdownMenuBox(expanded = severityMenu, onExpandedChange = { severityMenu = it }, modifier = Modifier.weight(1f)) {
                 OutlinedTextField(
                     value = severity, onValueChange = {}, readOnly = true,
-                    label = { Text("Severity") },
+                    label = { Text(Lang.t("Severity", "الخطورة")) },
                     modifier = Modifier.menuAnchor().fillMaxWidth(),
                     trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(severityMenu) }
                 )
@@ -144,7 +144,7 @@ fun FindingEditScreen(
         ExposedDropdownMenuBox(expanded = vulnMenu, onExpandedChange = { vulnMenu = it }) {
             OutlinedTextField(
                 value = vuln, onValueChange = {}, readOnly = true,
-                label = { Text(Lang.t("Vulnerability type", "Vulnerability type")) },
+                label = { Text(Lang.t("Vulnerability type", "نوع الثغرة")) },
                 modifier = Modifier.menuAnchor().fillMaxWidth(),
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(vulnMenu) }
             )
@@ -175,42 +175,30 @@ fun FindingEditScreen(
             }
         }
         Spacer(Modifier.height(8.dp))
-        OutlinedTextField(value = asset, onValueChange = { asset = it }, label = { Text("Asset") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+        OutlinedTextField(value = asset, onValueChange = { asset = it }, label = { Text(Lang.t("Asset", "الأصل")) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
         Spacer(Modifier.height(8.dp))
-        OutlinedTextField(value = endpoint, onValueChange = { endpoint = it }, label = { Text("Endpoint") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+        OutlinedTextField(value = endpoint, onValueChange = { endpoint = it }, label = { Text(Lang.t("Endpoint", "نقطة النهاية")) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
         Spacer(Modifier.height(8.dp))
-        OutlinedTextField(value = description, onValueChange = { description = it }, label = { Text("Description") }, modifier = Modifier.fillMaxWidth(), minLines = 3)
+        OutlinedTextField(value = description, onValueChange = { description = it }, label = { Text(Lang.t("Description", "الوصف")) }, modifier = Modifier.fillMaxWidth(), minLines = 3)
         Spacer(Modifier.height(8.dp))
-        OutlinedTextField(value = steps, onValueChange = { steps = it }, label = { Text("Steps to reproduce") }, modifier = Modifier.fillMaxWidth(), minLines = 3)
+        OutlinedTextField(value = steps, onValueChange = { steps = it }, label = { Text(Lang.t("Steps to reproduce", "خطوات إعادة الإنتاج")) }, modifier = Modifier.fillMaxWidth(), minLines = 3)
         Spacer(Modifier.height(8.dp))
-        OutlinedTextField(value = impact, onValueChange = { impact = it }, label = { Text("Impact") }, modifier = Modifier.fillMaxWidth(), minLines = 2)
+        OutlinedTextField(value = impact, onValueChange = { impact = it }, label = { Text(Lang.t("Impact", "التأثير")) }, modifier = Modifier.fillMaxWidth(), minLines = 2)
         Spacer(Modifier.height(8.dp))
-        OutlinedTextField(value = rootCause, onValueChange = { rootCause = it }, label = { Text("Root cause") }, modifier = Modifier.fillMaxWidth(), minLines = 2)
+        OutlinedTextField(value = rootCause, onValueChange = { rootCause = it }, label = { Text(Lang.t("Root cause", "السبب الجذري")) }, modifier = Modifier.fillMaxWidth(), minLines = 2)
         Spacer(Modifier.height(8.dp))
-        OutlinedTextField(value = remediation, onValueChange = { remediation = it }, label = { Text("Remediation") }, modifier = Modifier.fillMaxWidth(), minLines = 2)
+        OutlinedTextField(value = remediation, onValueChange = { remediation = it }, label = { Text(Lang.t("Remediation", "الإصلاح")) }, modifier = Modifier.fillMaxWidth(), minLines = 2)
         Spacer(Modifier.height(8.dp))
-        OutlinedTextField(value = evidence, onValueChange = { evidence = it }, label = { Text("Evidence notes") }, modifier = Modifier.fillMaxWidth(), minLines = 3)
+        OutlinedTextField(value = evidence, onValueChange = { evidence = it }, label = { Text(Lang.t("Evidence notes", "ملاحظات الدليل")) }, modifier = Modifier.fillMaxWidth(), minLines = 3)
         Spacer(Modifier.height(8.dp))
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedTextField(value = cwe, onValueChange = { cwe = it }, label = { Text("CWE") }, placeholder = { Text("CWE-639") }, modifier = Modifier.weight(1f), singleLine = true)
-            OutlinedTextField(value = cvssScore, onValueChange = { cvssScore = it }, label = { Text("CVSS 3.1") }, placeholder = { Text("7.5") }, modifier = Modifier.weight(1f), singleLine = true)
-        }
-        Spacer(Modifier.height(8.dp))
-        OutlinedTextField(value = cvssVector, onValueChange = { cvssVector = it }, label = { Text("CVSS vector") }, placeholder = { Text("CVSS:3.1/AV:N/...") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-        Spacer(Modifier.height(8.dp))
-        OutlinedTextField(value = platformRating, onValueChange = { platformRating = it }, label = { Text("Platform rating (e.g. Bugcrowd P2)") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-        Spacer(Modifier.height(8.dp))
-        OutlinedTextField(
-            value = attackChain,
-            onValueChange = { attackChain = it },
-            label = { Text(Lang.t("Attack chain (one step per line)", "سلسلة الهجوم (خطوة في كل سطر)")) },
-            placeholder = { Text("step description | CONFIRMED\nstep not run | NOT EXECUTED") },
-            supportingText = { Text(Lang.t("Steps without a CONFIRMED marker render as NOT EXECUTED.", "أي خطوة بدون علامة CONFIRMED بتظهر NOT EXECUTED.")) },
-            modifier = Modifier.fillMaxWidth(),
-            minLines = 3
+        FindingClassificationFields(
+            cwe = cwe, onCweChange = { cwe = it },
+            cvssScore = cvssScore, onCvssScoreChange = { cvssScore = it },
+            cvssVector = cvssVector, onCvssVectorChange = { cvssVector = it },
+            platformRating = platformRating, onPlatformRatingChange = { platformRating = it },
+            attackChain = attackChain, onAttackChainChange = { attackChain = it },
+            scopeNote = scopeNote, onScopeNoteChange = { scopeNote = it },
         )
-        Spacer(Modifier.height(8.dp))
-        OutlinedTextField(value = scopeNote, onValueChange = { scopeNote = it }, label = { Text(Lang.t("Scope note", "ملاحظة النطاق")) }, modifier = Modifier.fillMaxWidth(), minLines = 2)
         Spacer(Modifier.height(16.dp))
 
         val clipboard = LocalClipboardManager.current
@@ -250,7 +238,7 @@ fun FindingEditScreen(
             modifier = Modifier.fillMaxWidth(),
             enabled = title.isNotBlank()
         ) {
-            Text(Lang.t("Save Finding", "Save Finding"))
+            Text(Lang.t("Save Finding", "حفظ الثغرة"))
         }
         if (findingId > 0) {
             Spacer(Modifier.height(8.dp))
@@ -264,7 +252,7 @@ fun FindingEditScreen(
                 },
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text(Lang.t("Copy Markdown Report", "Copy Markdown Report"))
+                Text(Lang.t("Copy Markdown Report", "نسخ تقرير Markdown"))
             }
             if (onAiReview != null) {
                 Spacer(Modifier.height(8.dp))
@@ -276,7 +264,7 @@ fun FindingEditScreen(
                     modifier = Modifier.fillMaxWidth(),
                     enabled = title.isNotBlank()
                 ) {
-                    Text(Lang.t("AI Report Review", "AI Report Review"))
+                    Text(Lang.t("AI Report Review", "مراجعة التقرير بالذكاء الاصطناعي"))
                 }
             }
         }
@@ -286,18 +274,51 @@ fun FindingEditScreen(
     if (showDelete) {
         AlertDialog(
             onDismissRequest = { showDelete = false },
-            title = { Text(Lang.t("Delete finding?", "Delete finding?")) },
-            text = { Text(Lang.t("This cannot be undone.", "This cannot be undone.")) },
+            title = { Text(Lang.t("Delete finding?", "حذف الثغرة؟")) },
+            text = { Text(Lang.t("This cannot be undone.", "لا يمكن التراجع عن هذا.")) },
             confirmButton = {
                 TextButton(onClick = {
                     state.deleteFinding(findingId)
                     showDelete = false
                     onBack()
-                }) { Text(Lang.t("Delete", "Delete")) }
+                }) { Text(Lang.t("Delete", "حذف")) }
             },
             dismissButton = {
-                TextButton(onClick = { showDelete = false }) { Text(Lang.t("Cancel", "Cancel")) }
+                TextButton(onClick = { showDelete = false }) { Text(Lang.t("Cancel", "إلغاء")) }
             }
         )
     }
+}
+
+
+/** Presentational extraction of the classification fields, for pixel testing. */
+@Composable
+fun FindingClassificationFields(
+    cwe: String, onCweChange: (String) -> Unit,
+    cvssScore: String, onCvssScoreChange: (String) -> Unit,
+    cvssVector: String, onCvssVectorChange: (String) -> Unit,
+    platformRating: String, onPlatformRatingChange: (String) -> Unit,
+    attackChain: String, onAttackChainChange: (String) -> Unit,
+    scopeNote: String, onScopeNoteChange: (String) -> Unit,
+) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedTextField(value = cwe, onValueChange = onCweChange, label = { Text("CWE") }, placeholder = { Text("CWE-639") }, modifier = Modifier.weight(1f), singleLine = true)
+            OutlinedTextField(value = cvssScore, onValueChange = onCvssScoreChange, label = { Text("CVSS 3.1") }, placeholder = { Text("7.5") }, modifier = Modifier.weight(1f), singleLine = true)
+        }
+        Spacer(Modifier.height(8.dp))
+        OutlinedTextField(value = cvssVector, onValueChange = onCvssVectorChange, label = { Text(Lang.t("CVSS vector", "متجه CVSS")) }, placeholder = { Text("CVSS:3.1/AV:N/...") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+        Spacer(Modifier.height(8.dp))
+        OutlinedTextField(value = platformRating, onValueChange = onPlatformRatingChange, label = { Text(Lang.t("Platform rating (e.g. Bugcrowd P2)", "تقييم المنصة (مثل Bugcrowd P2)")) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+        Spacer(Modifier.height(8.dp))
+        OutlinedTextField(
+            value = attackChain,
+            onValueChange = onAttackChainChange,
+            label = { Text(Lang.t("Attack chain (one step per line)", "سلسلة الهجوم (خطوة في كل سطر)")) },
+            placeholder = { Text("step description | CONFIRMED\nstep not run | NOT EXECUTED") },
+            supportingText = { Text(Lang.t("Steps without a CONFIRMED marker render as NOT EXECUTED.", "أي خطوة بدون علامة CONFIRMED بتظهر NOT EXECUTED.")) },
+            modifier = Modifier.fillMaxWidth(),
+            minLines = 3
+        )
+        Spacer(Modifier.height(8.dp))
+        OutlinedTextField(value = scopeNote, onValueChange = onScopeNoteChange, label = { Text(Lang.t("Scope note", "ملاحظة النطاق")) }, modifier = Modifier.fillMaxWidth(), minLines = 2)
 }

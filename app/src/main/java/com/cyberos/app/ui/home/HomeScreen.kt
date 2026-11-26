@@ -44,9 +44,9 @@ fun HomeScreen(
     LaunchedEffect(Unit) { progress.touchDay() }
     val hour = remember { LocalTime.now().hour }
     val greeting = when {
-        hour < 12 -> Lang.t("Good morning", "Good morning")
-        hour < 18 -> Lang.t("Good afternoon", "Good afternoon")
-        else -> Lang.t("Good evening", "Good evening")
+        hour < 12 -> Lang.t("Good morning", "صباح الخير")
+        hour < 18 -> Lang.t("Good afternoon", "مساء الخير")
+        else -> Lang.t("Good evening", "مساء الخير")
     }
     val dueNow = cardStore.countDue(System.currentTimeMillis())
     val totalTopics = CyberCurriculum.totalTopics()
@@ -83,7 +83,7 @@ fun HomeScreen(
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
         ) {
             Column(Modifier.padding(16.dp)) {
-                Text(Lang.t("Daily Brief", "Daily Brief"), style = MaterialTheme.typography.titleLarge)
+                Text(Lang.t("Daily Brief", "الملخص اليومي"), style = MaterialTheme.typography.titleLarge)
                 Text(
                     Lang.t(
                         "Today’s focus: cards, topic, findings, writeups.",
@@ -107,16 +107,16 @@ fun HomeScreen(
                 Modifier.fillMaxWidth().padding(16.dp),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                StatChip("🔥", "${progress.streak}", "Streak")
-                StatChip("⭐", "${progress.xp}", "XP")
-                StatChip("🃏", "$dueNow", "Due")
-                StatChip("📚", "${progress.completedCount}/$totalTopics", "Topics")
+                StatChip("🔥", "${progress.streak}", Lang.t("Streak", "سلسلة"))
+                StatChip("⭐", "${progress.xp}", Lang.t("XP", "نقاط"))
+                StatChip("🎴", "$dueNow", Lang.t("Due", "مستحقة"))
+                StatChip("📚", "${progress.completedCount}/$totalTopics", Lang.t("Topics", "مواضيع"))
             }
         }
         Spacer(Modifier.height(12.dp))
 
         // Primary destinations
-        Text(Lang.t("Workspace", "Workspace"), style = MaterialTheme.typography.titleMedium)
+        Text(Lang.t("Workspace", "مساحة الشغل"), style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(8.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             HubCard(

@@ -43,7 +43,7 @@ fun BugBountyScreen(
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, contentDescription = null) }
             Text(
-                Lang.t("Bug Bounty", "Bug Bounty"),
+                Lang.t("Bug Bounty", "باج باونتي"),
                 style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier.weight(1f)
             )
@@ -70,17 +70,17 @@ fun BugBountyScreen(
             FilterChip(
                 selected = section == 0,
                 onClick = { section = 0 },
-                label = { Text(Lang.t("Findings", "Findings")) }
+                label = { Text(Lang.t("Findings", "الثغرات")) }
             )
             FilterChip(
                 selected = section == 1,
                 onClick = { section = 1 },
-                label = { Text(Lang.t("Programs", "Programs")) }
+                label = { Text(Lang.t("Programs", "البرامج")) }
             )
             FilterChip(
                 selected = false,
                 onClick = onOpenChecklists,
-                label = { Text(Lang.t("Checklists", "Checklists")) }
+                label = { Text(Lang.t("Checklists", "قوائم الفحص")) }
             )
         }
         Spacer(Modifier.height(8.dp))
