@@ -14,9 +14,15 @@ android {
         targetSdk = 34
         versionCode = 41
         versionName = "1.1.1"
+        manifestPlaceholders["appLabel"] = "CyberOS"
     }
 
     buildTypes {
+        debug {
+            applicationIdSuffix = ".test"
+            versionNameSuffix = "-test"
+            manifestPlaceholders["appLabel"] = "CyberOS Test"
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
