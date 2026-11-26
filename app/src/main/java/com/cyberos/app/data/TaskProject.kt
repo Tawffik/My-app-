@@ -32,9 +32,9 @@ data class Project(
     val createdAt: Long = 0L
 )
 
-class TaskStore(context: Context) {
+class TaskStore(private val file: File) {
 
-    private val file: File = File(context.filesDir, "tasks.json")
+    constructor(context: Context) : this(File(context.filesDir, "tasks.json"))
     private var cache: MutableList<Task> = load()
 
     fun all(): List<Task> = cache.sortedByDescending { it.updatedAt }

@@ -5,9 +5,9 @@ import com.cyberos.app.data.JsonCodec
 import com.cyberos.app.learning.CyberCurriculum
 import java.io.File
 
-class FlashcardStore(context: Context) {
+class FlashcardStore(private val file: File) {
 
-    private val file: File = File(context.filesDir, "flashcards.json")
+    constructor(context: Context) : this(File(context.filesDir, "flashcards.json"))
     private var cache: MutableList<Flashcard> = load()
 
     fun all(): List<Flashcard> = cache.sortedBy { it.id }

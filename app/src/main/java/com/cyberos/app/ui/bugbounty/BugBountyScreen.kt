@@ -103,7 +103,7 @@ private fun FindingsList(state: BugBountyState, onOpen: (Long) -> Unit) {
             FilterChip(
                 selected = state.statusFilter == s,
                 onClick = { state.statusFilter = s },
-                label = { Text(s) }
+                label = { Text(findingStatusLabel(s)) }
             )
         }
     }
@@ -116,7 +116,7 @@ private fun FindingsList(state: BugBountyState, onOpen: (Long) -> Unit) {
             FilterChip(
                 selected = state.vulnFilter == v,
                 onClick = { state.vulnFilter = v },
-                label = { Text(v) }
+                label = { Text(if (v == "All") Lang.t("All", "الكل") else v) }
             )
         }
     }
@@ -127,7 +127,7 @@ private fun FindingsList(state: BugBountyState, onOpen: (Long) -> Unit) {
         EmptyState(
             Lang.t(
                 "No findings yet. Add a program, then log your first idea.",
-                "No findings yet. Add a program, then log your first idea."
+                "لسه مفيش ثغرات. ضيف برنامج، وبعدين سجّل أول فكرة."
             )
         )
     } else {
@@ -149,7 +149,7 @@ private fun FindingCard(f: BugBountyFinding, programName: String, onClick: () ->
             Text(f.title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Spacer(Modifier.height(6.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                AssistChip(onClick = {}, enabled = false, label = { Text(f.status, style = MaterialTheme.typography.labelSmall) })
+                AssistChip(onClick = {}, enabled = false, label = { Text(findingStatusLabel(f.status), style = MaterialTheme.typography.labelSmall) })
                 if (f.vulnerabilityType.isNotBlank()) {
                     AssistChip(onClick = {}, enabled = false, label = { Text(f.vulnerabilityType, style = MaterialTheme.typography.labelSmall) })
                 }
@@ -159,7 +159,7 @@ private fun FindingCard(f: BugBountyFinding, programName: String, onClick: () ->
             }
             if (FindingNextAction.needsActionToday(f.status)) {
                 Text(
-                    "→ " + FindingNextAction.forStatus(f.status),
+                    Lang.t("\u2192 ", "\u2190 ") + findingNextActionLabel(f.status),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary,
                     maxLines = 2
@@ -185,7 +185,7 @@ private fun ProgramsList(state: BugBountyState, onOpen: (Long) -> Unit, onOpenAs
         EmptyState(
             Lang.t(
                 "No programs yet. Add the bug bounty program you are testing.",
-                "No programs yet. Add the bug bounty program you are testing."
+                "لسه مفيش برامج. ضيف برنامج الباج باونتي اللي بتختبره."
             )
         )
         return
@@ -219,7 +219,7 @@ private fun ProgramCard(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(p.name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (!p.active) {
-                    Text("Paused", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
+                    Text(Lang.t("Paused", "موقوف"), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
                 }
             }
             Spacer(Modifier.height(4.dp))
@@ -240,4 +240,38 @@ private fun ProgramCard(
             TextButton(onClick = onAssets) { Text(Lang.t("Assets", "Assets")) }
         }
     }
+}
+
+
+/** Display-only Arabic labels for finding statuses; stored values stay canonical English. */
+fun findingStatusLabel(status: String): String = when (status) {
+    "All" -> Lang.t("All", "الكل")
+    "Idea" -> Lang.t("Idea", "فكرة")
+    "Investigating" -> Lang.t("Investigating", "تحت الفحص")
+    "Potential" -> Lang.t("Potential", "محتملة")
+    "Validated" -> Lang.t("Validated", "مؤكدة")
+    "Needs Evidence" -> Lang.t("Needs Evidence", "تحتاج دليل")
+    "Draft" -> Lang.t("Draft", "مسودة")
+    "Submitted" -> Lang.t("Submitted", "مُرسلة")
+    "Triaged" -> Lang.t("Triaged", "قيد الفرز")
+    "Resolved" -> Lang.t("Resolved", "محلولة")
+    "Closed" -> Lang.t("Closed", "مغلقة")
+    "Duplicate" -> Lang.t("Duplicate", "مكررة")
+    "N/A" -> Lang.t("N/A", "لا ينطبق")
+    FindingNextAction.ACTION_FILTER -> Lang.t("Needs action", "تحتاج إجراء")
+    else -> status
+}
+
+/** Localized mirror of FindingNextAction.forStatus for list display. */
+fun findingNextActionLabel(status: String): String = when (status) {
+    "Idea" -> Lang.t("Define asset + hypothesis (authorized program only)", "حدد الأصل + الفرضية (برنامج مصرّح فقط)")
+    "Investigating" -> Lang.t("Reproduce safely and note exact steps", "أعد الإنتاج بأمان وسجّل الخطوات بدقة")
+    "Potential" -> Lang.t("Capture evidence (request/response, screenshots)", "التقط الدليل (الطلب/الرد، لقطات شاشة)")
+    "Validated" -> Lang.t("Write impact clearly with evidence", "اكتب التأثير بوضوح مع الدليل")
+    "Needs Evidence" -> Lang.t("Collect missing proof before drafting report", "جمّع الدليل الناقص قبل كتابة التقرير")
+    "Draft" -> Lang.t("Polish Markdown report and self-review", "راجع تقرير Markdown وحسّنه")
+    "Submitted" -> Lang.t("Wait for triage; track platform status", "انتظر الفرز؛ تابع حالة المنصة")
+    "Triaged" -> Lang.t("Respond to program questions; keep notes", "رد على أسئلة البرنامج؛ سجّل ملاحظاتك")
+    "Resolved", "Closed", "Duplicate", "N/A" -> Lang.t("Archive notes; extract lessons to vault", "أرشف الملاحظات واستخرج الدروس")
+    else -> Lang.t("Clarify status, then pick one concrete next step", "وضّح الحالة، وبعدين اختار خطوة تالية محددة")
 }

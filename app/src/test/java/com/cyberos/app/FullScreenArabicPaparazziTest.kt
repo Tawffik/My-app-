@@ -1,0 +1,116 @@
+package com.cyberos.app
+
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import app.cash.paparazzi.DeviceConfig
+import app.cash.paparazzi.Paparazzi
+import com.cyberos.app.data.BugBountyAssetStore
+import com.cyberos.app.data.BugBountyFinding
+import com.cyberos.app.data.BugBountyFindingStore
+import com.cyberos.app.data.BugBountyProgramStore
+import com.cyberos.app.data.BugBountyState
+import com.cyberos.app.data.Task
+import com.cyberos.app.flashcards.FlashcardStore
+import com.cyberos.app.learning.ProgressState
+import com.cyberos.app.learning.ProgressStore
+import com.cyberos.app.ui.bugbounty.BugBountyScreen
+import com.cyberos.app.ui.home.HomeScreen
+import com.cyberos.app.ui.lang.Lang
+import com.cyberos.app.ui.theme.CyberTheme
+import org.junit.Rule
+import org.junit.Test
+import java.io.File
+import java.nio.file.Files
+
+/**
+ * Full-screen pixel checks of the UX-fix pass under the Arabic locale with RTL direction.
+ * Stores are constructed on temp files (File-based constructors) so no Context is needed.
+ */
+class FullScreenArabicPaparazziTest {
+
+    @get:Rule
+    val paparazzi = Paparazzi(deviceConfig = DeviceConfig.PIXEL_5)
+
+    private fun tempDir(): File = Files.createTempDirectory("cyberos-pixel").toFile()
+
+    @Test
+    fun homeScreen_arabicRtl() {
+        val dir = tempDir()
+        val progress = ProgressState(ProgressStore(File(dir, "progress.json")))
+        val cards = FlashcardStore(File(dir, "flashcards.json"))
+        cards.addGenerated(listOf("ما هو IDOR؟" to "وصول غير مصرّح لكائن عبر معرفه"))
+        val tasks = listOf(
+            Task(id = 1L, title = "مراجعة تقرير IDOR", status = "Todo", createdAt = 1L, updatedAt = 1L),
+            Task(id = 2L, title = "تحديث ملاحظات البرنامج", status = "Todo", createdAt = 2L, updatedAt = 2L),
+        )
+        Lang.current = "ar"
+        try {
+            paparazzi.snapshot {
+                CyberTheme {
+                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                        HomeScreen(
+                            progress = progress,
+                            cardStore = cards,
+                            tasks = tasks,
+                            onOpenTopic = {}, onGoReview = {}, onGoNotes = {}, onGoTasks = {},
+                            onOpenMethodologies = {}, onOpenSearch = {}, onOpenFocus = {},
+                            onOpenSettings = {}, onOpenQuiz = {}, onOpenChallenge = {},
+                            onOpenBugBounty = {}, onOpenBrief = {}, onStartToday = {},
+                            onOpenAiTutor = {}, onOpenResearch = {},
+                            openFindingsCount = 2, researchPulse = 3,
+                        )
+                    }
+                }
+            }
+        } finally {
+            Lang.current = "en"
+        }
+    }
+
+    @Test
+    fun bugBountyScreen_arabicRtl() {
+        val dir = tempDir()
+        val state = BugBountyState(
+            BugBountyProgramStore(File(dir, "bb_programs.json")),
+            BugBountyFindingStore(File(dir, "bb_findings.json")),
+            BugBountyAssetStore(File(dir, "bb_assets.json")),
+        )
+        val programId = state.upsertProgram(
+            id = 0L, name = "Example.com", platform = "HackerOne",
+            url = "https://hackerone.com/example", scope = "*.example.com", notes = "", active = true,
+        )
+        state.upsertFinding(
+            BugBountyFinding(
+                id = 0L, programId = programId,
+                title = "IDOR على endpoint الطلبات",
+                vulnerabilityType = "IDOR", severity = "High", status = "Draft",
+                endpoint = "/api/v1/orders/{id}", cwe = "CWE-639",
+            )
+        )
+        state.upsertFinding(
+            BugBountyFinding(
+                id = 0L, programId = programId,
+                title = "Reflected XSS في صفحة البحث",
+                vulnerabilityType = "XSS", severity = "Medium", status = "Submitted",
+                endpoint = "/search?q=", cwe = "CWE-79",
+            )
+        )
+        Lang.current = "ar"
+        try {
+            paparazzi.snapshot {
+                CyberTheme {
+                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                        BugBountyScreen(
+                            state = state,
+                            onBack = {}, onOpenFinding = {}, onNewFinding = {},
+                            onOpenProgram = {}, onNewProgram = {},
+                        )
+                    }
+                }
+            }
+        } finally {
+            Lang.current = "en"
+        }
+    }
+}

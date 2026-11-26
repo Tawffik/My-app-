@@ -8,8 +8,8 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 
-class BugBountyProgramStore(context: Context) {
-    private val file = File(context.filesDir, "bb_programs.json")
+class BugBountyProgramStore(private val file: File) {
+    constructor(context: Context) : this(File(context.filesDir, "bb_programs.json"))
     private var cache: MutableList<BugBountyProgram> = load()
 
     fun all(): List<BugBountyProgram> = cache.sortedByDescending { it.createdAt }
@@ -71,8 +71,8 @@ class BugBountyProgramStore(context: Context) {
     }
 }
 
-class BugBountyFindingStore(context: Context) {
-    private val file = File(context.filesDir, "bb_findings.json")
+class BugBountyFindingStore(private val file: File) {
+    constructor(context: Context) : this(File(context.filesDir, "bb_findings.json"))
     private var cache: MutableList<BugBountyFinding> = load()
 
     fun all(): List<BugBountyFinding> = cache.sortedByDescending { it.updatedAt }
@@ -249,8 +249,8 @@ class BugBountyState(
     }
 }
 
-class BugBountyAssetStore(context: Context) {
-    private val file = File(context.filesDir, "bb_assets.json")
+class BugBountyAssetStore(private val file: File) {
+    constructor(context: Context) : this(File(context.filesDir, "bb_assets.json"))
     private var cache: MutableList<BugBountyAsset> = load()
 
     fun all(): List<BugBountyAsset> = cache.sortedByDescending { it.createdAt }

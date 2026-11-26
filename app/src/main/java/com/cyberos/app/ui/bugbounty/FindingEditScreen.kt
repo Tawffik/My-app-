@@ -6,6 +6,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -13,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import android.widget.Toast
 import com.cyberos.app.data.BugBountyFilters
@@ -175,9 +177,9 @@ fun FindingEditScreen(
             }
         }
         Spacer(Modifier.height(8.dp))
-        OutlinedTextField(value = asset, onValueChange = { asset = it }, label = { Text(Lang.t("Asset", "الأصل")) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+        OutlinedTextField(value = asset, onValueChange = { asset = it }, textStyle = ltrStyle(), label = { Text(Lang.t("Asset", "الأصل")) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
         Spacer(Modifier.height(8.dp))
-        OutlinedTextField(value = endpoint, onValueChange = { endpoint = it }, label = { Text(Lang.t("Endpoint", "نقطة النهاية")) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+        OutlinedTextField(value = endpoint, onValueChange = { endpoint = it }, textStyle = ltrStyle(), label = { Text(Lang.t("Endpoint", "نقطة النهاية")) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
         Spacer(Modifier.height(8.dp))
         OutlinedTextField(value = description, onValueChange = { description = it }, label = { Text(Lang.t("Description", "الوصف")) }, modifier = Modifier.fillMaxWidth(), minLines = 3)
         Spacer(Modifier.height(8.dp))
@@ -291,6 +293,11 @@ fun FindingEditScreen(
 }
 
 
+
+/** Technical values (CVSS vectors, CWE ids, endpoints) must read left-to-right even inside an RTL locale. */
+@Composable
+private fun ltrStyle() = LocalTextStyle.current.copy(textDirection = TextDirection.Ltr)
+
 /** Presentational extraction of the classification fields, for pixel testing. */
 @Composable
 fun FindingClassificationFields(
@@ -302,20 +309,20 @@ fun FindingClassificationFields(
     scopeNote: String, onScopeNoteChange: (String) -> Unit,
 ) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedTextField(value = cwe, onValueChange = onCweChange, label = { Text("CWE") }, placeholder = { Text("CWE-639") }, modifier = Modifier.weight(1f), singleLine = true)
-            OutlinedTextField(value = cvssScore, onValueChange = onCvssScoreChange, label = { Text("CVSS 3.1") }, placeholder = { Text("7.5") }, modifier = Modifier.weight(1f), singleLine = true)
+            OutlinedTextField(value = cwe, onValueChange = onCweChange, textStyle = ltrStyle(), label = { Text("CWE") }, placeholder = { Text("CWE-639") }, modifier = Modifier.weight(1f), singleLine = true)
+            OutlinedTextField(value = cvssScore, onValueChange = onCvssScoreChange, textStyle = ltrStyle(), label = { Text("CVSS 3.1") }, placeholder = { Text("7.5") }, modifier = Modifier.weight(1f), singleLine = true)
         }
         Spacer(Modifier.height(8.dp))
-        OutlinedTextField(value = cvssVector, onValueChange = onCvssVectorChange, label = { Text(Lang.t("CVSS vector", "متجه CVSS")) }, placeholder = { Text("CVSS:3.1/AV:N/...") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+        OutlinedTextField(value = cvssVector, onValueChange = onCvssVectorChange, textStyle = ltrStyle(), label = { Text(Lang.t("CVSS vector", "متجه CVSS")) }, placeholder = { Text("CVSS:3.1/AV:N/...") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
         Spacer(Modifier.height(8.dp))
-        OutlinedTextField(value = platformRating, onValueChange = onPlatformRatingChange, label = { Text(Lang.t("Platform rating (e.g. Bugcrowd P2)", "تقييم المنصة (مثل Bugcrowd P2)")) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+        OutlinedTextField(value = platformRating, onValueChange = onPlatformRatingChange, textStyle = ltrStyle(), label = { Text(Lang.t("Platform rating (e.g. Bugcrowd P2)", "تقييم المنصة (مثل Bugcrowd P2)")) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
         Spacer(Modifier.height(8.dp))
         OutlinedTextField(
             value = attackChain,
             onValueChange = onAttackChainChange,
             label = { Text(Lang.t("Attack chain (one step per line)", "سلسلة الهجوم (خطوة في كل سطر)")) },
             placeholder = { Text("step description | CONFIRMED\nstep not run | NOT EXECUTED") },
-            supportingText = { Text(Lang.t("Steps without a CONFIRMED marker render as NOT EXECUTED.", "أي خطوة بدون علامة CONFIRMED بتظهر NOT EXECUTED.")) },
+            supportingText = { Text(Lang.t("Steps without a CONFIRMED marker render as NOT EXECUTED.", "أي خطوة بدون علامة \u2066CONFIRMED\u2069 بتظهر \u2066NOT EXECUTED\u2069.")) },
             modifier = Modifier.fillMaxWidth(),
             minLines = 3
         )

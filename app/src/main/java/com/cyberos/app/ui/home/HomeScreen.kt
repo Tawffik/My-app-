@@ -87,7 +87,7 @@ fun HomeScreen(
                 Text(
                     Lang.t(
                         "Today’s focus: cards, topic, findings, writeups.",
-                        "تركيز اليوم: كروت، موضوع، findings، رايت أبز."
+                        "تركيز اليوم: كروت، موضوع، ثغرات، رايت أبز."
                     ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -95,7 +95,7 @@ fun HomeScreen(
                 Spacer(Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = onStartToday) { Text(Lang.t("Start today", "ابدأ اليوم")) }
-                    OutlinedButton(onClick = onOpenBrief) { Text(Lang.t("Brief", "Brief")) }
+                    OutlinedButton(onClick = onOpenBrief) { Text(Lang.t("Brief", "الملخص")) }
                 }
             }
         }
@@ -120,14 +120,14 @@ fun HomeScreen(
         Spacer(Modifier.height(8.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             HubCard(
-                title = Lang.t("Research", "Research"),
-                subtitle = if (researchPulse > 0) "$researchPulse new" else "Writeups",
+                title = Lang.t("Research", "البحث"),
+                subtitle = if (researchPulse > 0) "$researchPulse " + Lang.t("new", "جديد") else Lang.t("Writeups", "رايت أبز"),
                 onClick = onOpenResearch,
                 modifier = Modifier.weight(1f)
             )
             HubCard(
-                title = Lang.t("Bug Bounty", "Bug Bounty"),
-                subtitle = if (openFindingsCount > 0) "$openFindingsCount open" else "Programs",
+                title = Lang.t("Bug Bounty", "باج باونتي"),
+                subtitle = if (openFindingsCount > 0) "$openFindingsCount " + Lang.t("open", "مفتوحة") else Lang.t("Programs", "البرامج"),
                 onClick = onOpenBugBounty,
                 modifier = Modifier.weight(1f)
             )
@@ -135,14 +135,14 @@ fun HomeScreen(
         Spacer(Modifier.height(8.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             HubCard(
-                title = "AI Tutor",
-                subtitle = "Learn safely",
+                title = Lang.t("AI Tutor", "مدرس AI"),
+                subtitle = Lang.t("Learn safely", "اتعلم بأمان"),
                 onClick = onOpenAiTutor,
                 modifier = Modifier.weight(1f)
             )
             HubCard(
-                title = Lang.t("Notes", "Notes"),
-                subtitle = "Wiki vault",
+                title = Lang.t("Notes", "الملاحظات"),
+                subtitle = Lang.t("Wiki vault", "مخزن الويكي"),
                 onClick = onGoNotes,
                 modifier = Modifier.weight(1f)
             )
@@ -150,7 +150,7 @@ fun HomeScreen(
         Spacer(Modifier.height(16.dp))
 
         // Continue learning
-        Text(Lang.t("Continue", "Continue"), style = MaterialTheme.typography.titleMedium)
+        Text(Lang.t("Continue", "كمّل"), style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(8.dp))
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp)) {
@@ -164,7 +164,7 @@ fun HomeScreen(
                     )
                     Spacer(Modifier.height(8.dp))
                     Button(onClick = { onOpenTopic(nextTopic.id) }) {
-                        Text(Lang.t("Open topic", "Open topic"))
+                        Text(Lang.t("Open topic", "افتح الموضوع"))
                     }
                 } else {
                     Text(
@@ -177,33 +177,33 @@ fun HomeScreen(
         Spacer(Modifier.height(16.dp))
 
         // Practice secondary
-        Text(Lang.t("Practice", "Practice"), style = MaterialTheme.typography.titleMedium)
+        Text(Lang.t("Practice", "تدرّب"), style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(8.dp))
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Button(onClick = onGoReview, modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        Lang.t("Review flashcards", "Review flashcards") +
+                        Lang.t("Review flashcards", "راجع الكروت") +
                             if (dueNow > 0) " ($dueNow)" else ""
                     )
                 }
                 OutlinedButton(onClick = onGoTasks, modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        Lang.t("Tasks", "Tasks") +
+                        Lang.t("Tasks", "المهام") +
                             if (openTasks > 0) " ($openTasks)" else ""
                     )
                 }
                 OutlinedButton(onClick = onOpenQuiz, modifier = Modifier.fillMaxWidth()) {
-                    Text(Lang.t("Mixed Quiz", "Mixed Quiz"))
+                    Text(Lang.t("Mixed Quiz", "كويز مختلط"))
                 }
                 OutlinedButton(onClick = onOpenChallenge, modifier = Modifier.fillMaxWidth()) {
-                    Text(Lang.t("Challenge", "Challenge"))
+                    Text(Lang.t("Challenge", "التحدي"))
                 }
                 OutlinedButton(onClick = onOpenFocus, modifier = Modifier.fillMaxWidth()) {
-                    Text(Lang.t("Focus Session", "Focus Session"))
+                    Text(Lang.t("Focus Session", "جلسة تركيز"))
                 }
                 OutlinedButton(onClick = onOpenMethodologies, modifier = Modifier.fillMaxWidth()) {
-                    Text(Lang.t("Methodologies", "Methodologies"))
+                    Text(Lang.t("Methodologies", "المنهجيات"))
                 }
             }
         }

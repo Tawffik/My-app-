@@ -9,9 +9,9 @@ import org.json.JSONObject
 import java.io.File
 import java.time.LocalDate
 
-class ProgressStore(context: Context) {
+class ProgressStore(private val file: File) {
 
-    private val file: File = File(context.filesDir, "progress.json")
+    constructor(context: Context) : this(File(context.filesDir, "progress.json"))
     private val completed = mutableSetOf<String>()
     private val challengesDone = mutableSetOf<String>()
     private var xp = 0L
