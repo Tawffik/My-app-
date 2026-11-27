@@ -16,10 +16,25 @@ android {
         versionName = "1.1.1"
     }
 
+    // Release signing: only when the keystore is supplied via environment (CI secrets or a local
+    // secure path). Without it, release builds stay unsigned and debug builds keep debug signing.
+    val releaseKeystore = System.getenv("CYBEROS_KEYSTORE_PATH")
+    signingConfigs {
+        if (releaseKeystore != null && file(releaseKeystore).exists()) {
+            create("release") {
+                storeFile = file(releaseKeystore)
+                storePassword = System.getenv("CYBEROS_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("CYBEROS_KEY_ALIAS") ?: "cyberos"
+                keyPassword = System.getenv("CYBEROS_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            isMinifyEnabled = true
-            isShrinkResources = true
+            signingConfigs.findByName("release")?.let { signingConfig = it }
+            isMinifyEnabled = false
+            isShrinkResources = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
