@@ -3,6 +3,8 @@ name: Build CyberOS APK
 on:
   push:
     branches: [ main, master ]
+    paths-ignore:
+      - '.github/**'
   workflow_dispatch:
 
 permissions:
@@ -104,5 +106,6 @@ jobs:
               release/CyberOS-v1.0-SHA256.txt \
               --repo "$GITHUB_REPOSITORY" \
               --title "CyberOS v1.0.0" \
+              --prerelease --latest=false \
               --notes "Automated build from source tree (no code generation in CI)."
           fi
