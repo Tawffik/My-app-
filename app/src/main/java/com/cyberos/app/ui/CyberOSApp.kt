@@ -29,6 +29,8 @@ import com.cyberos.app.ui.settings.SettingsScreen
 import com.cyberos.app.ui.tasks.*
 import com.cyberos.app.ui.research.*
 import com.cyberos.app.ui.bugbounty.*
+import com.cyberos.app.ui.links.BlogsLinksScreen
+import com.cyberos.app.ui.home.HubOption
 import com.cyberos.app.ui.brief.DailyBriefScreen
 import com.cyberos.app.ui.brief.DailyBriefModel
 import com.cyberos.app.ui.brief.StartTodayScreen
@@ -98,6 +100,8 @@ fun CyberOSApp() {
     var challengeOpen by rememberSaveable { mutableStateOf(false) }
     var researchOpenId by rememberSaveable { mutableStateOf(0L) }
     var bbOpen by rememberSaveable { mutableStateOf(false) }
+    var linksOpen by rememberSaveable { mutableStateOf(false) }
+    val blogsLinks = remember { BlogsLinksRepository(appCtx).load() }
     var bbFindingId by rememberSaveable { mutableStateOf(0L) }
     var bbProgramId by rememberSaveable { mutableStateOf(0L) }
     var bbPrefillTitle by rememberSaveable { mutableStateOf("") }
@@ -114,7 +118,7 @@ fun CyberOSApp() {
     val overlayOpen = editingId != 0L || notesGraphOpen || openTopicId.isNotEmpty() ||
         methListOpen || methOpenId != 0L || aiSettingsOpen || settingsOpen || graphOpen ||
         taskEditId != 0L || projectOpenId != 0L || searchOpen || focusOpen ||
-        cardGenOpen || quizOpen != null || challengeOpen || researchOpenId != 0L || bbOpen || bbFindingId != 0L || bbProgramId != 0L || bbChecklistOpen || bbAssetsProgramId != 0L || briefOpen || reviewOpen || tasksOpen || startTodayOpen
+        cardGenOpen || quizOpen != null || challengeOpen || researchOpenId != 0L || bbOpen || linksOpen || bbFindingId != 0L || bbProgramId != 0L || bbChecklistOpen || bbAssetsProgramId != 0L || briefOpen || reviewOpen || tasksOpen || startTodayOpen
 
     LaunchedEffect(Unit) { if (tab !in 0..4) tab = 0 }
 
@@ -339,6 +343,7 @@ fun CyberOSApp() {
                             tab = 0
                         }
                     )
+                    linksOpen -> BlogsLinksScreen(snapshot = blogsLinks, onBack = { linksOpen = false })
                     tab == 0 -> HomeScreen(
                         progress = progressState, cardStore = cardStore,
                         tasks = taskState.tasks,
@@ -351,6 +356,9 @@ fun CyberOSApp() {
                         onOpenQuiz = { quizState.startMixed(); quizOpen = "mixed" },
                         onOpenChallenge = { challengeOpen = true },
                         onOpenBugBounty = { bbOpen = true },
+                        hubOptions = listOf(
+                            HubOption("blogs_links", Lang.t("Blogs and Links", "المدونات والروابط"), "${blogsLinks.entries.size} saved") { linksOpen = true }
+                        ),
                         onOpenBrief = { briefOpen = true },
                         onStartToday = { startTodayOpen = true },
                         onOpenAiTutor = {
