@@ -98,4 +98,17 @@ class HackerOneCollectorTest {
         assertEquals(listOf("b"), c.highValue(reports, 500).map { it.id })
         assertEquals(listOf("b", "c"), c.trending(reports, 2).map { it.id })
     }
+
+    @Test
+    fun nonArrayReportsKey_returnsEmpty() {
+        assertTrue(c.parseHacktivity("""{"reports":"nope"}""").isEmpty())
+        assertTrue(c.parseHacktivity("{}").isEmpty())
+    }
+
+    @Test
+    fun rewardZeroIsKeptAsZero_missingRewardIsNull() {
+        val r = c.parseHacktivity("""{"reports":[{"id":"z","reward":0},{"id":"m"}]}""")
+        assertEquals(0, r.first { it.id == "z" }.reward)
+        assertNull(r.first { it.id == "m" }.reward)
+    }
 }

@@ -56,4 +56,10 @@ class ResearchDigestTest {
         assertTrue(ResearchDigest.buildDaily(items, maxItems = 2).contains("...and 2 more"))
         assertTrue(ResearchDigest.buildDaily(items, maxItems = 0).contains("...and 4 more"))
     }
+
+    @Test
+    fun negativeMax_meansNoCap() {
+        val items = (1..30).map { "item$it" to result(ContentType.NEWS, 0.5, emptyList()) }
+        assertTrue(ResearchDigest.buildDaily(items, maxItems = -1).contains("30. item30"))
+    }
 }
