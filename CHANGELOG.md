@@ -25,3 +25,6 @@ GitHub Actions/Findings UI, token entry via the on-device vault, Projects dashbo
 - The app never selects or starts a target; Radar is a queue of authorized targets only.
 - Blog vs link split is derived from the URL host (an assumption, not Notion data).
 - Ranking weights are a judgment call, not measured.
+
+## 2026-11-29 SECURITY.md
+- Added SECURITY.md with rules and checklist status.
