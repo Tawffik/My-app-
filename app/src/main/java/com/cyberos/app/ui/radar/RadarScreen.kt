@@ -41,12 +41,11 @@ fun RadarScreen(loaded: RadarRepository.Loaded, onBack: () -> Unit) {
                 else -> {}
             }
             if (loaded.state == RadarState.EMPTY || loaded.state == RadarState.TAMPERED) {
-                EmptyState(Lang.t("No radar snapshot. Run the agent and place radar_snapshot.json + radar_manifest.json in the app's radar folder.", "مفيش لقطة رادار. شغّل الـagent وحط الملفين."))
-                return@Column
-            }
+                EmptyState(if (loaded.state == RadarState.TAMPERED) Lang.t("Nothing is shown from a file that fails its pinned hash. Re-export the snapshot.", "مش هنعرض ملف بصمته غلط. صدّر اللقطة تاني.") else Lang.t("No radar snapshot. Run the agent and place radar_snapshot.json + radar_manifest.json in the app's radar folder.", "مفيش لقطة رادار. شغّل الـagent وحط الملفين."))
+            } else {
             val c = loaded.snapshot.counts
             Text(
-                "${c["ready"] ?: 0} ready · ${c["conflict"] ?: 0} conflict · ${c["policy_unreadable"] ?: 0} unreadable · ${loaded.snapshot.generatedAt}",
+                "${c["ready"] ?: 0} ready · ${c["conflict"] ?: 0} conflict · ${c["policy_platform_only"] ?: 0} platform-only · ${c["no_policy"] ?: 0} no policy\n${loaded.snapshot.generatedAt}",
                 style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(16.dp, 8.dp)
             )
             Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -70,6 +69,7 @@ fun RadarScreen(loaded: RadarRepository.Loaded, onBack: () -> Unit) {
                         }
                     }
                 }
+            }
             }
         }
     }
