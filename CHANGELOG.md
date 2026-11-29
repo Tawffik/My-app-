@@ -36,3 +36,4 @@ GitHub Actions/Findings UI, token entry via the on-device vault, Projects dashbo
 - Added data/library/notion_writeups_export.json (337 deduped writeups, vuln types + tip_category, published dates where known, read flags), notion_resources_export.json (164 resources, 9 sections, live link status) and LIBRARY_SNAPSHOT.md (taxonomy: 18 tip categories, 4 new: AI/LLM, Cloud, Business Logic, Supply Chain).
 - Verified against the app asset: 0 URLs missing (2 URL-less rows in the export skipped).
 - Preventive .gitignore: signing files (jks, keystore, signing.properties), apk/aab, IDE and build output.
+- 2026-11-29: data/library/STATUS.md and data/library/CHANGELOG.md from the Notion library bundle (exports and snapshot were already identical).
