@@ -1781,6 +1781,138 @@
 "http": "200",
 "checked": "2026-11-29",
 "id": "r157"
+},
+{
+"section": "labs-training",
+"title": "PortSwigger Web Security Academy — GraphQL",
+"url": "https://portswigger.net/web-security/graphql",
+"note": "Learning pages and labs for GraphQL testing.",
+"source": "Notion Resources Hub export 2026-11-29",
+"status": "ok",
+"http": "",
+"checked": "2026-11-29",
+"id": "r158"
+},
+{
+"section": "labs-training",
+"title": "PortSwigger Web Security Academy — Race conditions",
+"url": "https://portswigger.net/web-security/race-conditions",
+"note": "Learning pages and labs for race conditions.",
+"source": "Notion Resources Hub export 2026-11-29",
+"status": "ok",
+"http": "",
+"checked": "2026-11-29",
+"id": "r159"
+},
+{
+"section": "labs-training",
+"title": "PortSwigger Web Security Academy — SSRF",
+"url": "https://portswigger.net/web-security/ssrf",
+"note": "Learning pages and labs for SSRF.",
+"source": "Notion Resources Hub export 2026-11-29",
+"status": "ok",
+"http": "",
+"checked": "2026-11-29",
+"id": "r160"
+},
+{
+"section": "core-sources",
+"title": "PortSwigger Research — articles index",
+"url": "https://portswigger.net/research/articles",
+"note": "Index of PortSwigger research articles.",
+"source": "Notion Resources Hub export 2026-11-29",
+"status": "ok",
+"http": "",
+"checked": "2026-11-29",
+"id": "r161"
+},
+{
+"section": "core-sources",
+"title": "PortSwigger Research — cross-site scripting",
+"url": "https://portswigger.net/research/cross-site-scripting-research",
+"note": "Collected XSS research.",
+"source": "Notion Resources Hub export 2026-11-29",
+"status": "ok",
+"http": "",
+"checked": "2026-11-29",
+"id": "r162"
+},
+{
+"section": "core-sources",
+"title": "PortSwigger Research — request smuggling",
+"url": "https://portswigger.net/research/request-smuggling",
+"note": "Collected request smuggling research.",
+"source": "Notion Resources Hub export 2026-11-29",
+"status": "ok",
+"http": "",
+"checked": "2026-11-29",
+"id": "r163"
+},
+{
+"section": "core-sources",
+"title": "PortSwigger Research — server-side prototype pollution",
+"url": "https://portswigger.net/research/server-side-prototype-pollution",
+"note": "Collected server-side prototype pollution research.",
+"source": "Notion Resources Hub export 2026-11-29",
+"status": "ok",
+"http": "",
+"checked": "2026-11-29",
+"id": "r164"
+},
+{
+"section": "extended-sources",
+"title": "PortSwigger paper — Splitting the Email Atom (PDF)",
+"url": "https://portswigger.net/kb/papers/rclapqr/splitting-the-email-atom.pdf",
+"note": "Paper on email parser discrepancies.",
+"source": "Notion Resources Hub export 2026-11-29",
+"status": "ok",
+"http": "",
+"checked": "2026-11-29",
+"id": "r165"
+},
+{
+"section": "core-sources",
+"title": "Abdulaziz Al-Dhubaib — blog",
+"url": "https://blog.abdulaziz-d.com/",
+"note": "Researcher blog (linked from Top Writeups).",
+"source": "Notion Resources Hub export 2026-11-29",
+"status": "ok",
+"http": "",
+"checked": "2026-11-29",
+"id": "r166"
+},
+{
+"section": "community-indexes",
+"title": "Bug Bounty Daily",
+"url": "https://bugbountydaily.com/",
+"note": "Daily writeup hub used as a feed source in CyberOS.",
+"source": "Notion Resources Hub export 2026-11-29",
+"status": "ok",
+"http": "",
+"checked": "2026-11-29",
+"id": "r167"
+},
+{
+"section": "community-indexes",
+"title": "Awesome Bug Bounty Writeups (GitHub)",
+"url": "https://github.com/devanshbatham/Awesome-Bugbounty-Writeups",
+"note": "Community writeup list, aggregated in CyberOS.",
+"source": "Notion Resources Hub export 2026-11-29",
+"status": "ok",
+"http": "",
+"checked": "2026-11-29",
+"id": "r168"
+},
+{
+"section": "community-indexes",
+"title": "HolyTips (GitHub)",
+"url": "https://github.com/HolyBugx/HolyTips",
+"note": "Notes and checklists for bug bounty testing.",
+"source": "Notion Resources Hub export 2026-11-29",
+"status": "ok",
+"http": "",
+"checked": "2026-11-29",
+"id": "r169"
 }
 ],
 "droppedCount": 6

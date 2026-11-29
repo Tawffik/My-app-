@@ -59,7 +59,7 @@ fun ResourcesScreen(snapshot: ResourcesSnapshot, onBack: () -> Unit) {
                             Card(Modifier.fillMaxWidth().clickable { BrowserLauncher.open(ctx, e.url) }) {
                                 Column(Modifier.padding(12.dp)) {
                                     Text(e.title, style = MaterialTheme.typography.titleSmall)
-                                    Text(BlogsLinksFilter.host(e.url) + " · " + (if (ResourcesCodec.isVerified(e)) "HTTP ${e.http} ${e.checked}" else Lang.t("may need a browser", "قد يحتاج متصفحا") + " (${e.http})"),
+                                    Text(BlogsLinksFilter.host(e.url) + " · " + (if (ResourcesCodec.isVerified(e)) "HTTP ${e.http.ifBlank { "2xx" }} ${e.checked}" else Lang.t("may need a browser", "قد يحتاج متصفحا") + " (${e.http})"),
                                         style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                     if (e.note.isNotBlank()) Text(e.note, style = MaterialTheme.typography.bodySmall)
                                     Text(Lang.t("From: ", "المصدر: ") + e.source, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)

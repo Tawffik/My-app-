@@ -5,6 +5,7 @@ Status: 171 JVM unit tests pass. Nothing has run on a real device or emulator ye
 
 - Emulator smoke now navigates Resources, Blogs and Links and Target Radar and asserts text (`scripts/emu_navigate.sh`); first emulator run passed (monkey 300 events, 0 crashes) after fixing a workflow bug.
 - Docs: FEATURES.md lists the new Home options.
+- Notion export merge (2026-11-29): Blogs and Links 312 -> 339 (28 new URLs, merged by normalized URL, one empty-URL row dropped; blog/link kind inferred from host/path, an assumption); Resources 158 -> 170 (12 new; 6 dead/unreachable skipped; entries without an exact HTTP code show 2xx). Unit tests (166) caught one dropped row, fixed.
 - Resources hub: 25 links in 6 sections, each with source, HTTP status and check date (`assets/resources.json`, `data/Resources.kt`, `ui/links/ResourcesScreen.kt`).
 - Blogs and Links ranked by Notion tier, own posts, recency and summary, with a visible "Why" line (`BlogsLinksRank`).
 - Emulator smoke workflow `.github/workflows/emulator-smoke.yml` (debug APK, Android 34 emulator, monkey 300 events, fails on FATAL EXCEPTION or ANR).
