@@ -1,0 +1,13 @@
+{
+ "snapshot": "radar_snapshot.json",
+ "sha256": "628b10967649c292f55a2a073ed95d972768c745ef5d45fdd40f1a014b6c0337",
+ "bytes": 278776,
+ "generated_at": "2026-11-29T00:34:19+00:00",
+ "counts": {
+  "ready": 52,
+  "conflict": 38,
+  "policy_platform_only": 46,
+  "policy_dead": 1,
+  "no_policy": 488
+ }
+}
