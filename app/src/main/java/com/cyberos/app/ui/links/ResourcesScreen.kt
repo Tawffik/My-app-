@@ -14,16 +14,6 @@ import com.cyberos.app.data.*
 import com.cyberos.app.ui.EmptyState
 import com.cyberos.app.ui.lang.Lang
 
-private fun sectionTitle(s: String) = when (s) {
-    "Mine" -> Lang.t("My sites and repos", "مواقعي ومستودعاتي")
-    "Labs" -> Lang.t("Labs and training", "المعامل والتدريب")
-    "Learning" -> Lang.t("Learning paths", "مسارات التعلم")
-    "Platforms" -> Lang.t("Platforms", "المنصات")
-    "Programs" -> Lang.t("Program directories", "أدلة البرامج")
-    "Research" -> Lang.t("Research and tools", "أبحاث وأدوات")
-    else -> s
-}
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ResourcesScreen(snapshot: ResourcesSnapshot, onBack: () -> Unit) {
@@ -34,7 +24,7 @@ fun ResourcesScreen(snapshot: ResourcesSnapshot, onBack: () -> Unit) {
         val f = if (q.isEmpty()) snapshot.entries else snapshot.entries.filter {
             it.title.lowercase().contains(q) || it.note.lowercase().contains(q) || it.url.lowercase().contains(q)
         }
-        ResourcesCodec.grouped(f)
+        ResourcesCodec.grouped(f, snapshot.sections)
     }
     Scaffold(topBar = {
         TopAppBar(
@@ -60,16 +50,16 @@ fun ResourcesScreen(snapshot: ResourcesSnapshot, onBack: () -> Unit) {
                 EmptyState(if (snapshot.entries.isEmpty()) Lang.t("No resources bundled.", "لا توجد مصادر.") else Lang.t("Nothing matches.", "لا نتائج."))
             } else {
                 LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    groups.forEach { (section, list) ->
+                    groups.forEach { (section, label, list) ->
                         item(key = "h-$section") {
-                            Text("${sectionTitle(section)} (${list.size})", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp))
+                            Text("$label (${list.size})", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp))
                         }
                         items(list.size, key = { "$section-${list[it].url}" }) { i ->
                             val e = list[i]
                             Card(Modifier.fillMaxWidth().clickable { BrowserLauncher.open(ctx, e.url) }) {
                                 Column(Modifier.padding(12.dp)) {
                                     Text(e.title, style = MaterialTheme.typography.titleSmall)
-                                    Text(BlogsLinksFilter.host(e.url) + " · " + (if (ResourcesCodec.isVerified(e)) "HTTP ${e.status} ${e.checked}" else Lang.t("unverified", "غير مؤكد")),
+                                    Text(BlogsLinksFilter.host(e.url) + " · " + (if (ResourcesCodec.isVerified(e)) "HTTP ${e.http} ${e.checked}" else Lang.t("may need a browser", "قد يحتاج متصفحا") + " (${e.http})"),
                                         style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                     if (e.note.isNotBlank()) Text(e.note, style = MaterialTheme.typography.bodySmall)
                                     Text(Lang.t("From: ", "المصدر: ") + e.source, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)

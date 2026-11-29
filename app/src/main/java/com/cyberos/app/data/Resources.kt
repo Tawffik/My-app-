@@ -5,18 +5,18 @@ import org.json.JSONObject
 
 data class ResourceEntry(
     val id: String, val section: String, val title: String, val url: String,
-    val note: String, val source: String, val status: Int, val checked: String
+    val note: String, val source: String, val status: String, val http: String, val checked: String
 )
 
-data class ResourcesSnapshot(val generatedAt: String, val entries: List<ResourceEntry>) {
+data class ResourceSection(val id: String, val label: String)
+
+data class ResourcesSnapshot(val generatedAt: String, val entries: List<ResourceEntry>, val sections: List<ResourceSection> = emptyList()) {
     companion object { val EMPTY = ResourcesSnapshot("", emptyList()) }
 }
 
 /** Resources hub data. Every link was taken from the user's own data or is an official platform home,
  *  and was GET-checked by the build script (status and date stored per entry). */
 object ResourcesCodec {
-    /** Display order of sections. Unknown sections go last. */
-    val SECTION_ORDER = listOf("Mine", "Labs", "Learning", "Platforms", "Programs", "Research")
 
     fun parse(text: String): ResourcesSnapshot {
         val root = JSONObject(text)
@@ -28,19 +28,25 @@ object ResourcesCodec {
             val url = o.optString("url").trim()
             val title = o.optString("title").trim()
             if (title.isEmpty() || !BlogsLinksCodec.isSafeUrl(url) || !seen.add(url)) continue
-            out.add(ResourceEntry(o.optString("id"), o.optString("section").ifBlank { "Other" }, title, url,
-                o.optString("note"), o.optString("source"), o.optInt("status", 0), o.optString("checked")))
+            out.add(ResourceEntry(o.optString("id"), o.optString("section").ifBlank { "other" }, title, url,
+                o.optString("note"), o.optString("source"), o.optString("status"), o.optString("http"), o.optString("checked")))
         }
-        return ResourcesSnapshot(root.optString("generatedAt"), out)
+        val sa = root.optJSONArray("sections")
+        val secs = ArrayList<ResourceSection>()
+        if (sa != null) for (i in 0 until sa.length()) { val o = sa.optJSONObject(i) ?: continue; secs.add(ResourceSection(o.optString("id"), o.optString("label"))) }
+        return ResourcesSnapshot(root.optString("generatedAt"), out, secs)
     }
 
-    /** Only entries whose last GET returned 2xx are shown as verified; others are kept but flagged. */
-    fun isVerified(e: ResourceEntry) = e.status in 200..299
+    /** ok = GET returned 2xx (redirects followed). blocked/auth-wall = the server refused a bot, so it may need a browser. */
+    fun isVerified(e: ResourceEntry) = e.status == "ok"
+    fun needsBrowser(e: ResourceEntry) = e.status == "blocked" || e.status == "auth-wall"
 
-    fun grouped(entries: List<ResourceEntry>): List<Pair<String, List<ResourceEntry>>> {
+    fun grouped(entries: List<ResourceEntry>, sections: List<ResourceSection>): List<Triple<String, String, List<ResourceEntry>>> {
         val by = entries.groupBy { it.section }
-        val order = SECTION_ORDER + by.keys.filter { it !in SECTION_ORDER }.sorted()
-        return order.mapNotNull { s -> by[s]?.let { s to it.sortedWith(compareBy({ !isVerified(it) }, { it.title.lowercase() })) } }
+        val order = sections.map { it.id } + by.keys.filter { k -> sections.none { it.id == k } }.sorted()
+        return order.mapNotNull { id ->
+            by[id]?.let { Triple(id, sections.firstOrNull { it.id == id }?.label ?: id, it.sortedWith(compareBy({ !isVerified(it) }))) }
+        }
     }
 }
 
