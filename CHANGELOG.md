@@ -28,3 +28,6 @@ GitHub Actions/Findings UI, token entry via the on-device vault, Projects dashbo
 
 ## 2026-11-29 SECURITY.md
 - Added SECURITY.md with rules and checklist status.
+
+## 2026-11-29 Actions pinning
+- Workflows pinned to commit SHAs (tag kept as comment). Dependabot for actions and gradle. build.yml keeps contents: write (release upload); review whether that can be narrowed to the release job.
