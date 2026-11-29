@@ -68,6 +68,38 @@ object BlogsLinksCodec {
     }
 }
 
+/** One entry with its global rank and the reasons behind it (shown in the UI). */
+data class RankedEntry(val entry: BlogLinkEntry, val rank: Int, val score: Int, val reasons: List<String>)
+
+/**
+ * Ranking by strength and importance, from signals present in the data only (no invented source reputation):
+ * the owner's own Notion priority tier (S 300, A 200, B 100), own post (+60), blog over link (+20),
+ * recency (published within 1 y +15, within 2 y +8), has a summary (+5). Ties: newer first, then title.
+ */
+object BlogsLinksRank {
+    private val tier = mapOf("S" to 300, "A" to 200, "B" to 100)
+
+    fun score(e: BlogLinkEntry, nowYear: Int): Pair<Int, List<String>> {
+        var sc = 0; val why = ArrayList<String>()
+        tier[e.priority]?.let { sc += it; why.add("Notion tier ${e.priority}") }
+        if (e.own) { sc += 60; why.add("your own post") }
+        if (e.kind == BlogLinkKind.BLOG) { sc += 20; why.add("blog") }
+        val y = e.published.take(4).toIntOrNull()
+        if (y != null) when {
+            nowYear - y <= 1 -> { sc += 15; why.add("recent (${e.published.take(7)})") }
+            nowYear - y <= 2 -> { sc += 8; why.add("published ${e.published.take(4)}") }
+        }
+        if (e.summary.isNotBlank()) { sc += 5; why.add("has summary") }
+        return sc to why
+    }
+
+    fun rank(entries: List<BlogLinkEntry>, nowYear: Int = java.time.Year.now().value): List<RankedEntry> =
+        entries.map { it to score(it, nowYear) }
+            .sortedWith(compareByDescending<Pair<BlogLinkEntry, Pair<Int, List<String>>>> { it.second.first }
+                .thenByDescending { it.first.published }.thenBy { it.first.title })
+            .mapIndexed { i, (e, sw) -> RankedEntry(e, i + 1, sw.first, sw.second) }
+}
+
 object BlogsLinksFilter {
     fun apply(
         entries: List<BlogLinkEntry>,

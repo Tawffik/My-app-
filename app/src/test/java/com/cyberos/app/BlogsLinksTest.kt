@@ -83,3 +83,23 @@ class BlogsLinksTest {
         assertFalse(raw.contains("fbclid"))
     }
 }
+
+class BlogsLinksRankTest {
+    private fun e(id: String, prio: String, own: Boolean = false, kind: BlogLinkKind = BlogLinkKind.BLOG, pub: String = "", sum: String = "") =
+        BlogLinkEntry(id, kind, own, id, "https://x.example/$id", "", "", prio, sum, pub)
+
+    @Test fun `tier dominates, own post and recency break ties, reasons are listed`() {
+        val r = BlogsLinksRank.rank(listOf(e("b", "B", pub = "2026-01-01"), e("s", "S"), e("a-own", "A", own = true), e("a", "A")), 2026)
+        assertEquals(listOf("s", "a-own", "a", "b"), r.map { it.entry.id })
+        assertEquals(listOf(1, 2, 3, 4), r.map { it.rank })
+        assertTrue(r[1].reasons.contains("your own post"))
+        assertTrue(r[0].reasons.contains("Notion tier S"))
+    }
+
+    @Test fun `ranking is deterministic and total over all entries`() {
+        val l = (1..50).map { e("e$it", listOf("S", "A", "B", "")[it % 4], pub = "202${it % 7}-01-01") }
+        val a = BlogsLinksRank.rank(l, 2026); val b = BlogsLinksRank.rank(l.reversed(), 2026)
+        assertEquals(a.map { it.entry.id }, b.map { it.entry.id })
+        assertEquals(50, a.size)
+    }
+}

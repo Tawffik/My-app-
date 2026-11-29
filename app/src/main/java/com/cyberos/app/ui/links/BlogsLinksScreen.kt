@@ -23,7 +23,11 @@ fun BlogsLinksScreen(snapshot: BlogsLinksSnapshot, onBack: () -> Unit) {
     var tab by remember { mutableStateOf<BlogLinkKind?>(null) }
     var query by remember { mutableStateOf("") }
     var prio by remember { mutableStateOf("") }
-    val shown = remember(snapshot, tab, query, prio) { BlogsLinksFilter.apply(snapshot.entries, tab, query, prio) }
+    val ranked = remember(snapshot) { BlogsLinksRank.rank(snapshot.entries) }
+    val shown = remember(ranked, tab, query, prio) {
+        val keep = BlogsLinksFilter.apply(snapshot.entries, tab, query, prio).map { it.url }.toSet()
+        ranked.filter { it.entry.url in keep }
+    }
     val blogs = snapshot.entries.count { it.kind == BlogLinkKind.BLOG }
     val links = snapshot.entries.size - blogs
 
@@ -65,10 +69,11 @@ fun BlogsLinksScreen(snapshot: BlogsLinksSnapshot, onBack: () -> Unit) {
                 )
             } else {
                 LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    items(shown, key = { it.url }) { e ->
+                    items(shown, key = { it.entry.url }) { r ->
+                        val e = r.entry
                         Card(Modifier.fillMaxWidth().clickable { BrowserLauncher.open(ctx, e.url) }) {
                             Column(Modifier.padding(12.dp)) {
-                                Text(e.title, style = MaterialTheme.typography.titleSmall, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                                Text("#${r.rank}  ${e.title}", style = MaterialTheme.typography.titleSmall, maxLines = 3, overflow = TextOverflow.Ellipsis)
                                 val meta = listOfNotNull(
                                     if (e.own) Lang.t("Mine", "لي") else null,
                                     e.priority.ifBlank { null },
@@ -76,6 +81,7 @@ fun BlogsLinksScreen(snapshot: BlogsLinksSnapshot, onBack: () -> Unit) {
                                     e.category.ifBlank { null }
                                 ).joinToString(" · ")
                                 Text(meta, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(Lang.t("Why: ", "السبب: ") + r.reasons.joinToString(" · "), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                                 if (e.summary.isNotBlank()) {
                                     Text(e.summary, style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                                 }
