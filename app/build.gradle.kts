@@ -1,6 +1,7 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+    id("app.cash.paparazzi")
 }
 
 android {
@@ -49,6 +50,7 @@ android {
 }
 
 dependencies {
+    testImplementation("com.google.guava:guava:33.2.1-jre")
     val composeBom = platform("androidx.compose:compose-bom:2024.04.01")
     implementation(composeBom)
 
