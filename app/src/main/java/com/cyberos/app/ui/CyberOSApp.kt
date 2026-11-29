@@ -30,6 +30,7 @@ import com.cyberos.app.ui.tasks.*
 import com.cyberos.app.ui.research.*
 import com.cyberos.app.ui.bugbounty.*
 import com.cyberos.app.ui.links.BlogsLinksScreen
+import com.cyberos.app.ui.links.ResourcesScreen
 import com.cyberos.app.ui.radar.RadarScreen
 import com.cyberos.app.ui.home.HubOption
 import com.cyberos.app.ui.brief.DailyBriefScreen
@@ -102,6 +103,8 @@ fun CyberOSApp() {
     var researchOpenId by rememberSaveable { mutableStateOf(0L) }
     var bbOpen by rememberSaveable { mutableStateOf(false) }
     var linksOpen by rememberSaveable { mutableStateOf(false) }
+    var resourcesOpen by rememberSaveable { mutableStateOf(false) }
+    val resources = remember { ResourcesRepository(appCtx).load() }
     var radarOpen by rememberSaveable { mutableStateOf(false) }
     val blogsLinks = remember { BlogsLinksRepository(appCtx).load() }
     var bbFindingId by rememberSaveable { mutableStateOf(0L) }
@@ -120,7 +123,7 @@ fun CyberOSApp() {
     val overlayOpen = editingId != 0L || notesGraphOpen || openTopicId.isNotEmpty() ||
         methListOpen || methOpenId != 0L || aiSettingsOpen || settingsOpen || graphOpen ||
         taskEditId != 0L || projectOpenId != 0L || searchOpen || focusOpen ||
-        cardGenOpen || quizOpen != null || challengeOpen || researchOpenId != 0L || bbOpen || linksOpen || radarOpen || bbFindingId != 0L || bbProgramId != 0L || bbChecklistOpen || bbAssetsProgramId != 0L || briefOpen || reviewOpen || tasksOpen || startTodayOpen
+        cardGenOpen || quizOpen != null || challengeOpen || researchOpenId != 0L || bbOpen || linksOpen || resourcesOpen || radarOpen || bbFindingId != 0L || bbProgramId != 0L || bbChecklistOpen || bbAssetsProgramId != 0L || briefOpen || reviewOpen || tasksOpen || startTodayOpen
 
     LaunchedEffect(Unit) { if (tab !in 0..4) tab = 0 }
 
@@ -345,6 +348,7 @@ fun CyberOSApp() {
                             tab = 0
                         }
                     )
+                    resourcesOpen -> ResourcesScreen(snapshot = resources, onBack = { resourcesOpen = false })
                     linksOpen -> BlogsLinksScreen(snapshot = blogsLinks, onBack = { linksOpen = false })
                     radarOpen -> RadarScreen(loaded = remember { RadarRepository(appCtx).load() }, onBack = { radarOpen = false })
                     tab == 0 -> HomeScreen(
@@ -361,7 +365,8 @@ fun CyberOSApp() {
                         onOpenBugBounty = { bbOpen = true },
                         hubOptions = listOf(
                             HubOption("blogs_links", Lang.t("Blogs and Links", "المدونات والروابط"), "${blogsLinks.entries.size} saved") { linksOpen = true },
-                            HubOption("radar", Lang.t("Target Radar", "رادار الأهداف"), "Authorized targets") { radarOpen = true }
+                            HubOption("radar", Lang.t("Target Radar", "رادار الأهداف"), "Authorized targets") { radarOpen = true },
+                            HubOption("resources", Lang.t("Resources", "المصادر"), "${resources.entries.size} links") { resourcesOpen = true }
                         ),
                         onOpenBrief = { briefOpen = true },
                         onStartToday = { startTodayOpen = true },

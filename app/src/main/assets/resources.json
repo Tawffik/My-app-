@@ -1,0 +1,256 @@
+{
+ "schema": 1,
+ "generatedAt": "2026-11-29",
+ "entries": [
+  {
+   "id": "r00",
+   "section": "Platforms",
+   "title": "HackerOne",
+   "url": "https://hackerone.com/",
+   "note": "Largest bounty platform; programs and Hacktivity.",
+   "source": "platform home",
+   "status": 200,
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "r01",
+   "section": "Platforms",
+   "title": "Bugcrowd",
+   "url": "https://www.bugcrowd.com/",
+   "note": "Bounty platform.",
+   "source": "platform home",
+   "status": 200,
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "r02",
+   "section": "Platforms",
+   "title": "Intigriti",
+   "url": "https://www.intigriti.com/",
+   "note": "European bounty platform.",
+   "source": "platform home",
+   "status": 200,
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "r03",
+   "section": "Platforms",
+   "title": "YesWeHack",
+   "url": "https://www.yeswehack.com/",
+   "note": "European bounty platform.",
+   "source": "platform home",
+   "status": 200,
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "r04",
+   "section": "Platforms",
+   "title": "Immunefi",
+   "url": "https://immunefi.com/",
+   "note": "Web3 bounties (used in his OKX/SSV work).",
+   "source": "his targets notes",
+   "status": 200,
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "r05",
+   "section": "Platforms",
+   "title": "disclose.io Platforms",
+   "url": "https://disclose.io/platforms/",
+   "note": "Directory of platforms; start here, then read the official policy.",
+   "source": "data repo 08",
+   "status": 200,
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "r06",
+   "section": "Platforms",
+   "title": "huntr (AI/ML bounties)",
+   "url": "https://huntr.com/challenges",
+   "note": "AI/ML bounty platform; challenges follow the contest rules.",
+   "source": "data repo 08",
+   "status": 200,
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "r07",
+   "section": "Platforms",
+   "title": "CertiK Hunt",
+   "url": "https://hunt.certik.com/",
+   "note": "Web3 challenges; invite-only per its page.",
+   "source": "data repo 08",
+   "status": 200,
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "r08",
+   "section": "Programs",
+   "title": "BBRadar",
+   "url": "https://bbradar.io/",
+   "note": "Program discovery and changes.",
+   "source": "data repo 08 / Notion",
+   "status": 200,
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "r09",
+   "section": "Programs",
+   "title": "KrazePlanet Programs",
+   "url": "https://programs.krazeplanet.com/",
+   "note": "Program list (dynamic page).",
+   "source": "data repo 08",
+   "status": 200,
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "r10",
+   "section": "Programs",
+   "title": "Bugbounty Directory",
+   "url": "https://www.bugbountydirectory.com/",
+   "note": "Program list.",
+   "source": "data repo 08",
+   "status": 200,
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "r11",
+   "section": "Research",
+   "title": "WebHackList",
+   "url": "https://webhacklist.com/",
+   "note": "Yearly index of top web hacking techniques.",
+   "source": "data repo 08",
+   "status": 200,
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "r12",
+   "section": "Research",
+   "title": "ZoomEye",
+   "url": "https://www.zoomeye.org/",
+   "note": "Internet asset search engine; authorized targets only.",
+   "source": "data repo 08",
+   "status": 200,
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "r13",
+   "section": "Labs",
+   "title": "PortSwigger Web Security Academy",
+   "url": "https://portswigger.net/web-security",
+   "note": "Free labs; his account has Access control done (13/13).",
+   "source": "his account",
+   "status": 200,
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "r14",
+   "section": "Labs",
+   "title": "OverTheWire Wargames",
+   "url": "https://overthewire.org/wargames/",
+   "note": "Bandit then Natas for web beginners.",
+   "source": "data repo 09",
+   "status": 200,
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "r15",
+   "section": "Labs",
+   "title": "PentestingHere",
+   "url": "https://pentestinghere.com/",
+   "note": "Community and labs (IDOR, SQLi, XSS, SSRF).",
+   "source": "data repo 09",
+   "status": 200,
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "r16",
+   "section": "Labs",
+   "title": "TryHackMe",
+   "url": "https://tryhackme.com/",
+   "note": "Training platform; Jr Penetration Tester path noted in Notion.",
+   "source": "data repo 09 / Notion",
+   "status": 200,
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "r17",
+   "section": "Learning",
+   "title": "Monke's bug bounty methodology",
+   "url": "https://www.monke.ie/p/monkes-guide-bug-bounty-methodology",
+   "note": "Methodology guide in his learning paths.",
+   "source": "data repo 10",
+   "status": 200,
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "r18",
+   "section": "Learning",
+   "title": "HackerOne docs",
+   "url": "https://docs.hackerone.com/",
+   "note": "Platform rules and report format.",
+   "source": "his blogs/links list",
+   "status": 200,
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "r19",
+   "section": "Mine",
+   "title": "Blog (Zero Track)",
+   "url": "https://tawffik.github.io/blog/",
+   "note": "His own blog, 3 posts.",
+   "source": "his site",
+   "status": 200,
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "r20",
+   "section": "Mine",
+   "title": "Web/API pentest portfolio",
+   "url": "https://tawffik.github.io/web-api-pentest-portfolio/platform/",
+   "note": "His portfolio platform page.",
+   "source": "his site",
+   "status": 200,
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "r21",
+   "section": "Mine",
+   "title": "Furniture Commerce OS (live)",
+   "url": "https://furniture-os.alwaysdata.net/",
+   "note": "His own furniture site (origin).",
+   "source": "his site",
+   "status": 200,
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "r22",
+   "section": "Mine",
+   "title": "Pola Furniture (live)",
+   "url": "https://polafurniture.dpdns.org/",
+   "note": "His own furniture site (production).",
+   "source": "his site",
+   "status": 200,
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "r23",
+   "section": "Mine",
+   "title": "Furniture Commerce OS demo",
+   "url": "https://tawffik.github.io/furniture-commerce-os/",
+   "note": "Static demo on GitHub Pages.",
+   "source": "his site",
+   "status": 200,
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "r24",
+   "section": "Mine",
+   "title": "GitHub profile",
+   "url": "https://github.com/Tawffik",
+   "note": "His repositories (private ones need sign-in).",
+   "source": "his account",
+   "status": 200,
+   "checked": "2026-11-29"
+  }
+ ]
+}
