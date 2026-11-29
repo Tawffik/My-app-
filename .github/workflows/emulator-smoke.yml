@@ -20,9 +20,37 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-      - uses: gradle/actions/setup-gradle@v4
+      - name: Set up Android SDK (licenses + platform 34)
+        run: |
+          set -x
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          export ANDROID_HOME="$SDK_ROOT"
+          export ANDROID_SDK_ROOT="$SDK_ROOT"
+          SDKM=""
+          if command -v sdkmanager >/dev/null 2>&1; then
+            SDKM="sdkmanager"
+          elif [ -x "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" ]; then
+            SDKM="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          elif [ -x "$SDK_ROOT/cmdline-tools/bin/sdkmanager" ]; then
+            SDKM="$SDK_ROOT/cmdline-tools/bin/sdkmanager"
+          fi
+          if [ -n "$SDKM" ]; then
+            yes | "$SDKM" --licenses > /dev/null 2>&1 || true
+            yes | "$SDKM" --install "platforms;android-34" "build-tools;34.0.0" > /dev/null 2>&1 || true
+          fi
+          mkdir -p "$SDK_ROOT/licenses" || true
+          printf '8933bad161af4178b1185d48a37abf3dab6c1d3d\nd56f5187479451eabf01fb78af6dfcb131a6481e\n24333f8a63b6825ea9c5514f83c2829b004d1fee\n' > "$SDK_ROOT/licenses/android-sdk-license" || true
+          echo "sdk.dir=$SDK_ROOT" > local.properties
+
+
+      - name: Set up Gradle 8.6
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.6'
+          cache-disabled: true
+
       - name: Build debug APK
-        run: ./gradlew --no-daemon :app:assembleDebug -x lint
+        run: gradle --no-daemon :app:assembleDebug -x lint
       - name: Emulator run
         uses: reactivecircus/android-emulator-runner@v2
         with:
