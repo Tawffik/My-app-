@@ -1122,91 +1122,91 @@ object NotionCuratedLibrary {
             "https://blog.abdulaziz-d.com/the-1000-ticket-idor-one-number-exposed-national-ids-and-government-staff-pii",
             "Authorization",
             listOf("idor", "information-disclosure", "notion", "priority-s", "writeup"),
-            "BOLA/IDOR | S | Tab: identifier → authorization → sensitive field → safe proof — undefined"
+            "BOLA/IDOR | S | Tab: identifier → authorization → sensitive field → safe proof"
         ),
         CuratedWriteupLibrary.Entry(
             "Real Bounty — API Key to Paid Medical Transcription",
             "https://blog.abdulaziz-d.com/a-2000-api-key-unauthorized-access-to-paid-medical-transcription",
             "AI Security",
             listOf("api-security", "cloud-credential-exposure", "notion", "priority-s", "writeup"),
-            "API Security | S | Tab: credential exposure → validate privilege → prove paid/data access — undefined"
+            "API Security | S | Tab: credential exposure → validate privilege → prove paid/data access"
         ),
         CuratedWriteupLibrary.Entry(
             "Real Bounty — ATO via Role Bypass from Passive Recon",
             "https://medium.com/%40vanshrathore64/ato-in-bug-bounty-from-passive-recon-to-an-ato-and-a-reward-8ab9cae4e90f",
             "Authentication",
             listOf("account-takeover", "invitation-flows", "notion", "priority-s", "writeup"),
-            "ATO / Role Bypass | S | Tab: invitation lifecycle + role transition — undefined"
+            "ATO / Role Bypass | S | Tab: invitation lifecycle + role transition"
         ),
         CuratedWriteupLibrary.Entry(
             "Real Bounty — Editor to Owner via Writable user_id",
             "https://blog.abdulaziz-d.com/from-editor-to-owner-one-writable-field-was-enough-to-take-over-an-organization",
             "Authentication",
             listOf("auth-bypass", "business-logic", "notion", "priority-s", "writeup"),
-            "Privilege Escalation | S | Tab: owner_id/user_id/role fields in state-changing requests — undefined"
+            "Privilege Escalation | S | Tab: owner_id/user_id/role fields in state-changing requests"
         ),
         CuratedWriteupLibrary.Entry(
             "Real Bounty — Privilege Escalation to Full ATO",
             "https://abhisec.tech/blogs/privilege-escalation-account-takeover/",
             "Authentication",
             listOf("account-takeover", "auth-bypass", "notion", "priority-s", "writeup"),
-            "Vertical Privilege Escalation | S | Tab: regular user → admin state transition — undefined"
+            "Vertical Privilege Escalation | S | Tab: regular user → admin state transition"
         ),
         CuratedWriteupLibrary.Entry(
             "Real Bounty — Profile IDOR to Zero-Click ATO",
             "https://blog.abdulaziz-d.com/from-profile-idor-to-zero-click-account-takeover-changing-one-userid-parameter-was-enough",
             "Authentication",
             listOf("account-takeover", "idor", "notion", "priority-s", "writeup"),
-            "IDOR → ATO | S | Tab: write-capable IDOR on authentication objects — undefined"
+            "IDOR → ATO | S | Tab: write-capable IDOR on authentication objects"
         ),
         CuratedWriteupLibrary.Entry(
             "Real Bounty — Protected Upload, Public Retrieval",
             "https://medium.com/%40kenjisubagja/bug-bounty-the-upload-was-protected-but-the-file-was-public-fc02ed6b292a",
             "Authorization",
             listOf("file-upload", "idor", "notion", "priority-a", "writeup"),
-            "File Upload / Access Control | A | Tab: upload auth ≠ download authorization — undefined"
+            "File Upload / Access Control | A | Tab: upload auth ≠ download authorization"
         ),
         CuratedWriteupLibrary.Entry(
             "Real Bounty — Race Condition + Broken Access Control \$10,800",
             "https://abhisec.tech/blogs/race-condition-business-impact/",
             "Authorization",
             listOf("business-logic", "notion", "priority-s", "race-condition", "writeup"),
-            "Race Condition + BAC | S | Tab: race window + authorization + business invariant — undefined"
+            "Race Condition + BAC | S | Tab: race window + authorization + business invariant"
         ),
         CuratedWriteupLibrary.Entry(
             "Real Bounty — Zero-Click Stored XSS in Chat",
             "https://blog.abdulaziz-d.com/zero-click-stored-xss-in-chat-when-just-open-the-window-is-enough",
             "Web Security",
             listOf("notion", "priority-a", "writeup", "xss"),
-            "Stored XSS | A | Tab: execution trigger + victim reachability + privilege — undefined"
+            "Stored XSS | A | Tab: execution trigger + victim reachability + privilege"
         ),
         CuratedWriteupLibrary.Entry(
             "Real Bug Bounty — 3 IDORs Paid \$113K Combined",
             "https://medium.com/@rajnamdev/3-idor-bugs-that-paid-113-000-combined-heres-the-5-minute-pattern-behind-all-of-them",
             "AI Security",
             listOf("idor", "notion", "priority-s", "writeup"),
-            "IDOR / Pattern Recognition | S | Tab: repeatable object-reference patterns across real programs — undefined"
+            "IDOR / Pattern Recognition | S | Tab: repeatable object-reference patterns across real programs"
         ),
         CuratedWriteupLibrary.Entry(
             "Real Bug Bounty — IDOR to ATO Chain",
             "https://medium.com/%40pwnpilot/from-idor-to-account-takeover-understanding-the-exploitation-chain-8a70f2b8d309",
             "AI Security",
             listOf("account-takeover", "idor", "notion", "priority-a", "writeup"),
-            "IDOR → ATO | A | Tab: write IDOR → auth object → recovery/session weakness — undefined"
+            "IDOR → ATO | A | Tab: write IDOR → auth object → recovery/session weakness"
         ),
         CuratedWriteupLibrary.Entry(
             "Real Research — Race Condition Patch Bypass",
             "https://abhisec.tech/blogs/race-condition-bypass/",
             "Bug Bounty",
             listOf("notion", "priority-a", "race-condition", "writeup"),
-            "Race Condition | A | Tab: retest the invariant after a patch — undefined"
+            "Race Condition | A | Tab: retest the invariant after a patch"
         ),
         CuratedWriteupLibrary.Entry(
             "Real Research — Race Conditions Bypass Platform Limits",
             "https://medium.com/%40montaser_mohsen/exploiting-race-conditions-to-bypass-platform-limits-06ccc9c9c03a",
             "Bug Bounty",
             listOf("business-logic", "notion", "priority-a", "race-condition", "writeup"),
-            "Business Logic + Race | A | Tab: define invariant → test atomicity — undefined"
+            "Business Logic + Race | A | Tab: define invariant → test atomicity"
         ),
         CuratedWriteupLibrary.Entry(
             "Regular Expression Injection — حقن Regex خارجي",
