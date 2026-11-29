@@ -119,4 +119,4 @@ Complete inventory of shipped capabilities (v1.1.0). Useful for README readers, 
 - **Resources** (158 links, 10 sections): own sites and repos, labs and training, learning paths, platforms and program directories, research. Every link has its source, HTTP status and check date. Links that returned 403 or an auth wall are marked "may need a browser"; dead links were dropped. Data: `assets/resources.json`.
 - **GitHub triage client** (code only, no UI yet): owner repos only, drafts only, never merge, no PUT/DELETE/PATCH. Token only from the on-device vault.
 
-Tests: 171 JVM unit tests. CI: `Emulator smoke (manual)` builds the debug APK, boots an Android 34 emulator, opens Resources, Blogs and Links and Target Radar (`scripts/emu_navigate.sh`, asserts expected text, saves screenshots), runs 300 monkey events and fails on any FATAL EXCEPTION or ANR.
+Tests: 166 JVM unit tests. CI: `Emulator smoke (manual)` builds the debug APK, boots an Android 34 emulator, opens Resources, Blogs and Links and Target Radar (`scripts/emu_navigate.sh`, asserts expected text, saves screenshots), runs 300 monkey events and fails on any FATAL EXCEPTION or ANR.
