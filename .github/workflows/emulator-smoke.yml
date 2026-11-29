@@ -67,9 +67,11 @@ jobs:
             adb shell monkey -p com.cyberos.app -c android.intent.category.LAUNCHER 1
             sleep 8
             adb exec-out screencap -p > launch.png
+            sh scripts/emu_navigate.sh | tee navigate.txt
             adb shell monkey -p com.cyberos.app --throttle 300 --pct-syskeys 0 -s 7 -v 300 > monkey.txt 2>&1 || true
             adb exec-out screencap -p > after-monkey.png
             adb logcat -d > logcat.txt
+            ! grep -q FAIL navigate.txt
             ! grep -E "FATAL EXCEPTION|ANR in" logcat.txt
       - uses: actions/upload-artifact@v4
         if: always()
@@ -79,4 +81,6 @@ jobs:
             launch.png
             after-monkey.png
             monkey.txt
+            navigate.txt
+            shot-*.png
             logcat.txt

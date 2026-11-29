@@ -112,3 +112,11 @@ Complete inventory of shipped capabilities (v1.1.0). Useful for README readers, 
 - Scraping Telegram/X without official APIs
 - Silent auto-submit of bounty reports
 - Local LLM runtime in-app (optional future)
+
+## Home "More" options (branch feature/blogs-links)
+- **Blogs and Links** (312 entries): read-only copy of the owner's Notion Writeups Library, ranked by Notion tier, own posts, recency and summary, with a visible "Why" line per card. Blog vs link split comes from the URL host (assumption). Search and S/A/B filters.
+- **Target Radar**: authorization-aware queue of targets from pinned, hash-checked fixtures. The app never selects or starts a target. Empty, stale and tampered states are rendered.
+- **Resources** (158 links, 10 sections): own sites and repos, labs and training, learning paths, platforms and program directories, research. Every link has its source, HTTP status and check date. Links that returned 403 or an auth wall are marked "may need a browser"; dead links were dropped. Data: `assets/resources.json`.
+- **GitHub triage client** (code only, no UI yet): owner repos only, drafts only, never merge, no PUT/DELETE/PATCH. Token only from the on-device vault.
+
+Tests: 171 JVM unit tests. CI: `Emulator smoke (manual)` builds the debug APK, boots an Android 34 emulator, opens Resources, Blogs and Links and Target Radar (`scripts/emu_navigate.sh`, asserts expected text, saves screenshots), runs 300 monkey events and fails on any FATAL EXCEPTION or ANR.

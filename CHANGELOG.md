@@ -1,8 +1,10 @@
 # Changelog
 
 ## Unreleased (branch `feature/blogs-links`, not merged to main)
-Status: 165 JVM unit tests pass. Nothing has run on a real device or emulator yet (the emulator workflow exists but its first run is unconfirmed).
+Status: 171 JVM unit tests pass. Nothing has run on a real device or emulator yet (the emulator workflow exists but its first run is unconfirmed).
 
+- Emulator smoke now navigates Resources, Blogs and Links and Target Radar and asserts text (`scripts/emu_navigate.sh`); first emulator run passed (monkey 300 events, 0 crashes) after fixing a workflow bug.
+- Docs: FEATURES.md lists the new Home options.
 - Resources hub: 25 links in 6 sections, each with source, HTTP status and check date (`assets/resources.json`, `data/Resources.kt`, `ui/links/ResourcesScreen.kt`).
 - Blogs and Links ranked by Notion tier, own posts, recency and summary, with a visible "Why" line (`BlogsLinksRank`).
 - Emulator smoke workflow `.github/workflows/emulator-smoke.yml` (debug APK, Android 34 emulator, monkey 300 events, fails on FATAL EXCEPTION or ANR).
