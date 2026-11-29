@@ -31,3 +31,7 @@ GitHub Actions/Findings UI, token entry via the on-device vault, Projects dashbo
 
 ## 2026-11-29 Actions pinning
 - Workflows pinned to commit SHAs (tag kept as comment). Dependabot for actions and gradle. build.yml keeps contents: write (release upload); review whether that can be narrowed to the release job.
+
+## 2026-11-29 library snapshot
+- Added data/library/notion_writeups_export.json (337 deduped writeups, vuln types + tip_category, published dates where known, read flags), notion_resources_export.json (164 resources, 9 sections, live link status) and LIBRARY_SNAPSHOT.md (taxonomy: 18 tip categories, 4 new: AI/LLM, Cloud, Business Logic, Supply Chain).
+- Verified against the app asset: 0 URLs missing (2 URL-less rows in the export skipped).

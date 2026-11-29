@@ -207,3 +207,9 @@ Repo: [github.com/Tawffik/My-app-](https://github.com/Tawffik/My-app-)
 ## License
 
 Personal / educational project. Add an explicit open-source license if you invite public contributions.
+
+### Curated library snapshot
+- 337 deduped writeups and 164 verified resources ship as JSON under `data/library/` (source: Notion, read-only export, 2026-11-29; see `data/library/LIBRARY_SNAPSHOT.md`).
+- Each writeup carries vuln types plus a computed `tip_category` (18 categories) so a Research screen can filter the same way the Tips screen does.
+- `status` on resources is a live HTTP result (ok/blocked/dead/down/unreachable/auth-wall); blocked means bot-protected, not broken.
+- The JSON is the contract, do not hand-edit. The app asset `blogs_links.json` already contains every URL in the writeups export (checked: the only 2 export rows missing from it have no URL: one test row and one empty row, both skipped).
