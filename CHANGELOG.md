@@ -37,3 +37,4 @@ GitHub Actions/Findings UI, token entry via the on-device vault, Projects dashbo
 - Verified against the app asset: 0 URLs missing (2 URL-less rows in the export skipped).
 - Preventive .gitignore: signing files (jks, keystore, signing.properties), apk/aab, IDE and build output.
 - 2026-11-29: data/library/STATUS.md and data/library/CHANGELOG.md from the Notion library bundle (exports and snapshot were already identical).
+- 2026-11-29: refreshed data/library/notion_writeups_export.json (13 broken writeup slugs fixed, 12 dates filled; from the Notion agent).

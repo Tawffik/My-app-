@@ -278,7 +278,7 @@
   },
   {
    "title": "A novel technique for SQL injection in PDO prepared statements",
-   "url": "https://slcyber.io/assetnote-security-research-center/a-novel-technique-for-sql-injection-in-pdos-prepared-statements/",
+   "url": "https://www.slcyber.io/research/a-novel-technique-for-sql-injection-in-pdos-prepared-statements",
    "source": "Assetnote / Searchlight Cyber",
    "published": "2025-01-01",
    "vuln_types": [
@@ -404,7 +404,7 @@
   },
   {
    "title": "Opening the unopenable — a Google Cloud SSRF story",
-   "url": "https://bugs.xdavidhu.me/google/2021/12/31/opening-the-unopenable-story-of-a-google-cloud-ssrf/",
+   "url": "https://bugs.xdavidhu.me/google/2021/12/31/fixing-the-unfixable-story-of-a-google-cloud-ssrf",
    "source": "bugs.xdavidhu.me",
    "published": "2021-12-31",
    "vuln_types": [
@@ -443,7 +443,7 @@
    "title": "From MCP to Shell",
    "url": "https://verialabs.com/blog/from-mcp-to-shell/",
    "source": "Veria Labs",
-   "published": null,
+   "published": "2025-09-23",
    "vuln_types": [
     "AI/Prompt Injection",
     "RCE",
@@ -708,7 +708,7 @@
    "title": "How a GraphQL Bug Resulted in Authentication Bypass",
    "url": "https://www.hackerone.com/blog/how-graphql-bug-resulted-authentication-bypass",
    "source": "HackerOne — Haoxi Tan / researcher report",
-   "published": null,
+   "published": "2024-07-29",
    "vuln_types": [
     "GraphQL",
     "Auth Bypass",
@@ -996,7 +996,7 @@
   },
   {
    "title": "Cross-Site ETag Length Leak",
-   "url": "https://arkark.dev/blog/cross-site-etag-length-leak/",
+   "url": "https://blog.arkark.dev/2025/12/26/etag-length-leak",
    "source": "Takeshi Kaneko (arkark) — Research Blog",
    "published": "2025-12-26",
    "vuln_types": [
@@ -1806,7 +1806,7 @@
   },
   {
    "title": "How To Find Broken Access Control Vulnerabilities in the Wild",
-   "url": "https://www.hackerone.com/blog/how-to-find-broken-access-control-vulnerabilities-in-the-wild",
+   "url": "https://www.hackerone.com/blog/how-find-broken-access-control-vulnerabilities-wild",
    "source": "HackerOne Security Research — 2024",
    "published": null,
    "vuln_types": [
@@ -1881,7 +1881,7 @@
   },
   {
    "title": "WebSocket Turbo Intruder: Unearthing the WebSocket Goldmine",
-   "url": "https://portswigger.net/research/websocket-turbo-intruder",
+   "url": "https://portswigger.net/research/websocket-turbo-intruder-unearthing-the-websocket-goldmine",
    "source": "PortSwigger Research — 2025",
    "published": null,
    "vuln_types": [
@@ -1919,7 +1919,7 @@
   },
   {
    "title": "CRLF-Powered Desync Attacks: Beheading HTTP Streams",
-   "url": "https://portswigger.net/research/crlf-powered-desync-attacks-beheading-http-streams",
+   "url": "https://portswigger.net/research/crlf-powered-desync-attacks",
    "source": "PortSwigger Research — 2026",
    "published": null,
    "vuln_types": [
@@ -1974,7 +1974,7 @@
   },
   {
    "title": "Gotta cache 'em all: bending the rules of web cache exploitation",
-   "url": "https://portswigger.net/research/gotta-cache-em-all-bending-the-rules-of-web-cache-exploitation",
+   "url": "https://portswigger.net/research/gotta-cache-em-all",
    "source": "PortSwigger Research — 2024",
    "published": null,
    "vuln_types": [
@@ -1992,7 +1992,7 @@
   },
   {
    "title": "Splitting the email atom: exploiting parsers to bypass access controls",
-   "url": "https://portswigger.net/research/splitting-the-email-atom-exploiting-parsers-to-bypass-access-controls",
+   "url": "https://portswigger.net/research/splitting-the-email-atom",
    "source": "PortSwigger Research — 2024",
    "published": null,
    "vuln_types": [
@@ -2030,7 +2030,7 @@
   },
   {
    "title": "The Fragile Lock: Novel Bypasses For SAML Authentication",
-   "url": "https://portswigger.net/research/the-fragile-lock-novel-bypasses-for-saml-authentication",
+   "url": "https://portswigger.net/research/the-fragile-lock",
    "source": "PortSwigger Research — 2026",
    "published": null,
    "vuln_types": [
@@ -2594,7 +2594,7 @@
    "title": "Business Logic → Financial Abuse — Turning Flows Into Real Money Impact",
    "url": "https://medium.com/bug-bounty-hunting-a-comprehensive-guide-in/business-logic-financial-abuse-turning-flows-into-real-money-impact-f0638a8c4549",
    "source": "Medium — Bug Bounty Hunting: A Comprehensive Guide",
-   "published": null,
+   "published": "2026-04-25",
    "vuln_types": [
     "Business Logic",
     "Methodology"
@@ -2865,7 +2865,7 @@
   },
   {
    "title": "Real Research — Race Condition Patch Bypass",
-   "url": "https://abhisec.tech/blogs/race-condition-bypass/",
+   "url": "https://abhisec.tech/blogs/race-condition-after-fix/",
    "source": "Real-world research / bounty writeup",
    "published": null,
    "vuln_types": [
@@ -2900,7 +2900,7 @@
   },
   {
    "title": "Real Bounty — Race Condition + Broken Access Control $10,800",
-   "url": "https://abhisec.tech/blogs/race-condition-business-impact/",
+   "url": "https://abhisec.tech/blogs/10800-business-impact-race-condition/",
    "source": "Real-world research / bounty writeup",
    "published": null,
    "vuln_types": [
@@ -3282,7 +3282,7 @@
    "title": "Hacking Google with A.I. for $500,000",
    "url": "https://brutecat.com/articles/hacking-google-with-ai/",
    "source": "Brutecat",
-   "published": null,
+   "published": "2026-06-11",
    "vuln_types": [
     "Methodology",
     "GCP",
@@ -3304,7 +3304,7 @@
    "title": "Task Reframing Breaks LLM Guardrails",
    "url": "https://ibsecurity.medium.com/task-reframing-breaks-llm-guardrails-how-summarization-translation-and-few-shot-attacks-leak-73d8767ff6e6",
    "source": "IB Security",
-   "published": null,
+   "published": "2026-03-12",
    "vuln_types": [
     "AI/Prompt Injection",
     "AI Agent Security",
@@ -3323,7 +3323,7 @@
    "title": "Critical Unauthenticated LLM Prompt Editor in AI Infrastructure",
    "url": "https://0xzyo.medium.com/how-i-found-a-critical-unauthenticated-llm-prompt-editor-in-ai-infrastructure-bfca98d68e1f",
    "source": "Ziad / Zierax",
-   "published": null,
+   "published": "2026-02-18",
    "vuln_types": [
     "AI/Prompt Injection",
     "AI Agent Security",
@@ -3343,7 +3343,7 @@
    "title": "How I Hacked an AI Agent for a Bug Bounty",
    "url": "https://medium.com/@manan_sanghvi/how-i-hacked-ai-agent-and-worth-bounty-of-d339060de9f1",
    "source": "Manan Sanghvi",
-   "published": null,
+   "published": "2026-03-16",
    "vuln_types": [
     "AI/Prompt Injection",
     "AI Agent Security",
@@ -3382,7 +3382,7 @@
    "title": "StubZero — $148,337 RCE in Google Cloud Production",
    "url": "https://brutecat.com/articles/google-cloud-rce/",
    "source": "Brutecat",
-   "published": null,
+   "published": "2026-05-22",
    "vuln_types": [
     "RCE",
     "Cloud Security",
@@ -3403,7 +3403,7 @@
    "title": "Google API Keys Weren't Secrets — Gemini Changed the Rules",
    "url": "https://trufflesecurity.com/blog/google-api-keys-werent-secrets-but-then-gemini-changed-the-rules",
    "source": "Truffle Security",
-   "published": null,
+   "published": "2026-02-25",
    "vuln_types": [
     "Cloud Credential Exposure",
     "GCP",
@@ -3441,7 +3441,7 @@
    "title": "8 Million Requests Later — Abandoned S3 Buckets & Supply Chain Risk",
    "url": "https://labs.watchtowr.com/8-million-requests-later-we-made-the-solarwinds-supply-chain-attack-look-amateur/",
    "source": "watchTowr Labs",
-   "published": null,
+   "published": "2025-02-04",
    "vuln_types": [
     "AWS",
     "Cloud Security",
@@ -3460,7 +3460,7 @@
    "title": "Google Bard Prompt Injection → Data Exfiltration",
    "url": "https://www.hackerone.com/blog/how-prompt-injection-vulnerability-led-data-exfiltration",
    "source": "HackerOne",
-   "published": null,
+   "published": "2024-04-29",
    "vuln_types": [
     "AI/Prompt Injection",
     "AI Agent Security",
@@ -3498,7 +3498,7 @@
    "title": "AI Agent Prompt Injection — CI/CD Supply Chain Threat",
    "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-claude-code-github-action-prompt-injection/",
    "source": "Cloud Security Alliance",
-   "published": null,
+   "published": "2026-06-05",
    "vuln_types": [
     "AI/Prompt Injection",
     "AI Agent Security",
@@ -3980,7 +3980,7 @@
   },
   {
    "title": "Novel SSRF Technique via HTTP Redirect Loops",
-   "url": "https://slcyber.io/assetnote-security-research-center/novel-ssrf-technique-involving-http-redirect-loops/",
+   "url": "https://www.slcyber.io/research/novel-ssrf-technique-involving-http-redirect-loops",
    "source": "Assetnote (SL Cyber)",
    "published": "2025-06-25",
    "vuln_types": [
@@ -5559,7 +5559,7 @@
   },
   {
    "title": "Next.js Middleware Bypass — CVE-2025-29927 Analysis",
-   "url": "https://www.assetnote.io/resources/research/doing-the-due-diligence-analyzing-the-next-js-middleware-bypass-cve-2025-29927",
+   "url": "https://www.slcyber.io/research/doing-the-due-diligence-analysing-the-next-js-middleware-bypass-cve-2025-29927",
    "source": "Assetnote",
    "published": "2025-03-24",
    "vuln_types": [
