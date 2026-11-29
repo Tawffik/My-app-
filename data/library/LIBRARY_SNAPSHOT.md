@@ -52,3 +52,15 @@ Everything else -> **General**
 - Notion: Library Hub https://app.notion.com/p/Library-Hub-Writeups-Tips-Sources-29-Nov-2026-427dac31e88081b58672cb8669d0e7bf
 - Notion: Taxonomy Map https://app.notion.com/p/Taxonomy-Map-Writeup-Types-Tip-Categories-427dac31e880818b9da4f29a604b0448
 - Reading manifest: Tawffik/data-for-agent-training-and-improvement `meta/manifest.csv`
+
+## Link health (pass 2, 29 Nov 2026)
+- Writeups Library: 335 links checked. 224 -> 200, 90 -> 403 (bot protection, not dead), 14 -> 404, 4 -> 429, 3 -> timeout.
+- 13 of the 14 404s were wrong slugs (extra words appended to a real path), fixed to the verified 200 URL: 5 PortSwigger, 3 Assetnote/SecurityLab (now slcyber.io/research), 1 HackerOne, 2 abhisec.tech, 1 arkark.dev, 1 bugs.xdavidhu.me.
+- The 14th 404 is a HackerOne row already marked as a duplicate of a working row.
+- Those fixes created 5 duplicate groups; each extra row is marked "🔁 نسخة مكررة من: …" in Summary. Total marked duplicates: 14. Nothing deleted or archived.
+- Published dates: 12 more filled from page metadata (article:published_time / datePublished). 324/360 dated; the remaining 26 pages publish no date.
+- Resources Hub: 1 real fix (Bugcrowd CrowdStream /hackers/crowdstream/ 404 -> bugcrowd.com/crowdstream 200). 5 rows are bot-blocked 403, 1 is an account dashboard (auth-wall), all annotated in Why.
+
+## Content Category fill (29 Nov 2026)
+- 148 rows had Content Category filled by a stated rule: research/report outlets (PortSwigger, Assetnote/SecurityLab, HackerOne/Bugcrowd, GitHub, labs/research hosts, researcher blogs) -> "تقرير ثغرة / بحث متخصص"; general article platforms (Medium, dev.to, Substack, YouTube, Reddit) -> "مقالات".
+- 245 of the 337 exported rows now carry it. The rest were left empty on purpose rather than guessed. No other property changed and nothing was deleted.

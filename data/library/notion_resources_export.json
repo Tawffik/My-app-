@@ -617,9 +617,9 @@
   },
   {
    "name": "Bugcrowd CrowdStream",
-   "url": "https://www.bugcrowd.com/hackers/crowdstream/",
+   "url": "https://bugcrowd.com/crowdstream",
    "section": "Community and discovery indexes",
-   "status": "dead",
+   "status": "ok",
    "why": "[Bug bounty writeups — كيف وصل الباحث للثغرة؟] **A/B / اكتشاف تقارير** — افتح التقرير الأصلي وتأكد من تفاصيله بدل الاكتفاء بالعنوان."
   },
   {
