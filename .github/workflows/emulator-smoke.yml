@@ -1,9 +1,11 @@
 name: Emulator smoke (manual)
 
-# Manual only. Builds the debug APK, boots a free-runner emulator, installs, launches, injects random UI events,
+# Manual, plus automatic on pushes to feature/blogs-links only (manual dispatch needs the file on the default branch). Builds the debug APK, boots a free-runner emulator, installs, launches, injects random UI events,
 # fails on any FATAL EXCEPTION in logcat, uploads screenshots. No secrets, no signing, nothing is published.
 on:
   workflow_dispatch:
+  push:
+    branches: [ feature/blogs-links ]
 
 permissions:
   contents: read
