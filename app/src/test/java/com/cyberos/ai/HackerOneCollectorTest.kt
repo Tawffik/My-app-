@@ -1,10 +1,8 @@
 package com.cyberos.ai
 
-import org.json.JSONException
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
-import org.junit.Assert.fail
 import org.junit.Test
 
 /** Characterization tests for HackerOneCollector.parseHacktivity. Synthetic JSON only. */
@@ -41,15 +39,20 @@ class HackerOneCollectorTest {
     }
 
     @Test
-    fun malformedJson_currentlyThrows_documentedGap() {
-        // Today a malformed payload throws JSONException instead of returning an empty list.
-        // If the collector is hardened to return emptyList(), change this test in the same commit.
-        try {
-            c.parseHacktivity("{not json")
-            fail("expected JSONException")
-        } catch (e: JSONException) {
-            // current behaviour
-        }
+    fun malformedJson_returnsEmpty() {
+        assertTrue(c.parseHacktivity("{not json").isEmpty())
+    }
+
+    @Test
+    fun emptyString_returnsEmpty() {
+        assertTrue(c.parseHacktivity("").isEmpty())
+        assertTrue(c.parseHacktivity("[1,2]").isEmpty())   // non-object root
+    }
+
+    @Test
+    fun badNode_skippedOthersKept() {
+        val r = c.parseHacktivity("""{"reports":[{"id":"a"},"oops",7,null,{"id":"b"}]}""")
+        assertEquals(setOf("a", "b"), r.map { it.id }.toSet())
     }
 
     @Test
@@ -59,10 +62,31 @@ class HackerOneCollectorTest {
     }
 
     @Test
-    fun duplicateReportIds_currentlyKeptTwice_documentedGap() {
-        val r = c.parseHacktivity("""{"reports":[{"id":"d","reward":1},{"id":"d","reward":2}]}""")
-        assertEquals(2, r.size)
-        assertEquals(listOf(2, 1), r.map { it.reward })   // sorted by reward, no dedup
+    fun duplicateIds_keptOnce_firstWins() {
+        val r = c.parseHacktivity("""{"reports":[{"id":"d","reward":1,"title":"first"},{"id":"d","reward":2,"title":"second"}]}""")
+        assertEquals(1, r.size)
+        assertEquals("first", r.single().title)
+    }
+
+    @Test
+    fun differentIds_allKept_generatedIdsDoNotCollide() {
+        val r = c.parseHacktivity("""{"reports":[{"id":"x"},{"id":"y"},{},{}]}""")
+        assertEquals(4, r.size)
+        assertEquals(setOf("x", "y", "h1-2", "h1-3"), r.map { it.id }.toSet())
+    }
+
+    @Test
+    fun bySeverityThenReward_ordersSeverityFirstThenReward() {
+        val r = c.parseHacktivity("""{"reports":[
+            {"id":"l","severity":"low","reward":9000},{"id":"c1","severity":"critical","reward":10},
+            {"id":"c2","severity":"critical","reward":500},{"id":"n"},{"id":"h","severity":"high","reward":1}]}""")
+        assertEquals(listOf("c2", "c1", "h", "l", "n"), c.bySeverityThenReward(r).map { it.id })
+        assertEquals("l", r.first().id)   // default sort unchanged: reward desc
+    }
+
+    @Test
+    fun bySeverityThenReward_emptyAndStable() {
+        assertTrue(c.bySeverityThenReward(emptyList()).isEmpty())
     }
 
     @Test
@@ -73,5 +97,18 @@ class HackerOneCollectorTest {
             {"id":"c","published_at":"2026-02-01"}]}""")
         assertEquals(listOf("b"), c.highValue(reports, 500).map { it.id })
         assertEquals(listOf("b", "c"), c.trending(reports, 2).map { it.id })
+    }
+
+    @Test
+    fun nonArrayReportsKey_returnsEmpty() {
+        assertTrue(c.parseHacktivity("""{"reports":"nope"}""").isEmpty())
+        assertTrue(c.parseHacktivity("{}").isEmpty())
+    }
+
+    @Test
+    fun rewardZeroIsKeptAsZero_missingRewardIsNull() {
+        val r = c.parseHacktivity("""{"reports":[{"id":"z","reward":0},{"id":"m"}]}""")
+        assertEquals(0, r.first { it.id == "z" }.reward)
+        assertNull(r.first { it.id == "m" }.reward)
     }
 }

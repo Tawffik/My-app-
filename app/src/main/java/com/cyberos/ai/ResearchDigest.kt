@@ -4,7 +4,7 @@ object ResearchDigest {
 
     private val NL = Char(10).toString()
 
-    fun buildDaily(items: List<Pair<String, AnalysisResult>>): String {
+    fun buildDaily(items: List<Pair<String, AnalysisResult>>, maxItems: Int = 20): String {
         if (items.isEmpty()) {
             return "No research today. Save something from the browser share sheet."
         }
@@ -12,7 +12,9 @@ object ResearchDigest {
         sb.append("CYBEROS DAILY DIGEST").append(NL)
         sb.append("====================").append(NL)
         var index = 1
-        for (entry in items) {
+        // Caller order is kept (no reordering); only the length is capped.
+        val shown = if (maxItems >= 0 && items.size > maxItems) items.take(maxItems) else items
+        for (entry in shown) {
             val a = entry.second
             sb.append(index).append(". ").append(entry.first).append(NL)
             sb.append("   type: ").append(a.contentType.name)
@@ -22,6 +24,7 @@ object ResearchDigest {
             }
             index++
         }
+        if (shown.size < items.size) sb.append("...and ").append(items.size - shown.size).append(" more").append(NL)
         return sb.toString()
     }
 
