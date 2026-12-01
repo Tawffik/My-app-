@@ -29,6 +29,8 @@ import com.cyberos.app.ui.settings.SettingsScreen
 import com.cyberos.app.ui.tasks.*
 import com.cyberos.app.ui.research.*
 import com.cyberos.app.ui.bugbounty.*
+import com.cyberos.app.ui.radar.RadarScreen
+import com.cyberos.app.data.RadarRepository
 import com.cyberos.app.ui.brief.DailyBriefScreen
 import com.cyberos.app.ui.brief.DailyBriefModel
 import com.cyberos.app.ui.brief.StartTodayScreen
@@ -98,6 +100,8 @@ fun CyberOSApp() {
     var challengeOpen by rememberSaveable { mutableStateOf(false) }
     var researchOpenId by rememberSaveable { mutableStateOf(0L) }
     var bbOpen by rememberSaveable { mutableStateOf(false) }
+    var radarOpen by rememberSaveable { mutableStateOf(false) }
+    val radarRepo = remember { RadarRepository(appCtx) }
     var bbFindingId by rememberSaveable { mutableStateOf(0L) }
     var bbProgramId by rememberSaveable { mutableStateOf(0L) }
     var bbPrefillTitle by rememberSaveable { mutableStateOf("") }
@@ -114,7 +118,7 @@ fun CyberOSApp() {
     val overlayOpen = editingId != 0L || notesGraphOpen || openTopicId.isNotEmpty() ||
         methListOpen || methOpenId != 0L || aiSettingsOpen || settingsOpen || graphOpen ||
         taskEditId != 0L || projectOpenId != 0L || searchOpen || focusOpen ||
-        cardGenOpen || quizOpen != null || challengeOpen || researchOpenId != 0L || bbOpen || bbFindingId != 0L || bbProgramId != 0L || bbChecklistOpen || bbAssetsProgramId != 0L || briefOpen || reviewOpen || tasksOpen || startTodayOpen
+        cardGenOpen || quizOpen != null || challengeOpen || researchOpenId != 0L || bbOpen || radarOpen || bbFindingId != 0L || bbProgramId != 0L || bbChecklistOpen || bbAssetsProgramId != 0L || briefOpen || reviewOpen || tasksOpen || startTodayOpen
 
     LaunchedEffect(Unit) { if (tab !in 0..4) tab = 0 }
 
@@ -351,6 +355,7 @@ fun CyberOSApp() {
                         onOpenQuiz = { quizState.startMixed(); quizOpen = "mixed" },
                         onOpenChallenge = { challengeOpen = true },
                         onOpenBugBounty = { bbOpen = true },
+                        onOpenRadar = { radarOpen = true },
                         onOpenBrief = { briefOpen = true },
                         onStartToday = { startTodayOpen = true },
                         onOpenAiTutor = {
@@ -502,6 +507,7 @@ fun CyberOSApp() {
                         programId = bbAssetsProgramId,
                         onBack = { bbAssetsProgramId = 0L; bbOpen = true }
                     )
+                    radarOpen -> RadarScreen(repo = radarRepo, onBack = { radarOpen = false })
                     bbOpen -> BugBountyScreen(
                         state = bugBountyState,
                         onBack = { bbOpen = false },
