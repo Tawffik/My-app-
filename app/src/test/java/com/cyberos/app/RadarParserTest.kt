@@ -35,4 +35,14 @@ class RadarParserTest {
     @Test(expected = IllegalArgumentException::class) fun rejectsNewerSchema() {
         RadarParser.parse("""{"schema_version":2}""")
     }
+
+    @Test fun parsesRealBoardFixture() {
+        val text = javaClass.classLoader!!.getResourceAsStream("radar_board_fixture.json")!!
+            .readBytes().toString(Charsets.UTF_8)
+        val f = RadarParser.parse(text)
+        assertTrue(f.sourcesTotal > 0)
+        assertTrue(f.queue.isNotEmpty() && f.queue.all { it.id.isNotEmpty() && it.sourceUrl.startsWith("https://") })
+        assertTrue(f.queueB.isNotEmpty() && f.wp.isNotEmpty() && f.silentFix.isNotEmpty())
+        assertEquals(0, f.failedIds.size)
+    }
 }
