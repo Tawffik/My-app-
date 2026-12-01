@@ -34,6 +34,7 @@ fun HomeScreen(
     onOpenQuiz: () -> Unit,
     onOpenChallenge: () -> Unit,
     onOpenBugBounty: () -> Unit = {},
+    onOpenRadar: () -> Unit = {},
     onOpenBrief: () -> Unit = {},
     onStartToday: () -> Unit = {},
     onOpenAiTutor: () -> Unit = {},
@@ -134,6 +135,12 @@ fun HomeScreen(
         }
         Spacer(Modifier.height(8.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            HubCard(
+                title = "Radar",
+                subtitle = "Targets feed",
+                onClick = onOpenRadar,
+                modifier = Modifier.weight(1f)
+            )
             HubCard(
                 title = "AI Tutor",
                 subtitle = "Learn safely",
