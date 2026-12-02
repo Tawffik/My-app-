@@ -1,5 +1,6 @@
 package com.cyberos.app.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -124,6 +125,49 @@ fun CyberOSApp() {
         methListOpen || methOpenId != 0L || aiSettingsOpen || settingsOpen || graphOpen ||
         taskEditId != 0L || projectOpenId != 0L || searchOpen || focusOpen ||
         cardGenOpen || quizOpen != null || challengeOpen || researchOpenId != 0L || bbOpen || linksOpen || resourcesOpen || radarOpen || bbFindingId != 0L || bbProgramId != 0L || bbChecklistOpen || bbAssetsProgramId != 0L || briefOpen || reviewOpen || tasksOpen || startTodayOpen
+
+    // System BACK pops the visible overlay instead of finishing the activity.
+    // The order mirrors the display chain below: the first true branch is what
+    // is on screen, so one press closes exactly the visible surface.
+    BackHandler(enabled = overlayOpen) {
+        when {
+            editingId != 0L -> { editingId = 0L; noteTemplateId = "" }
+            notesGraphOpen -> notesGraphOpen = false
+            taskEditId != 0L -> taskEditId = 0L
+            openTopicId.isNotEmpty() -> openTopicId = ""
+            quizOpen != null -> quizOpen = null
+            challengeOpen -> challengeOpen = false
+            cardGenOpen -> cardGenOpen = false
+            projectOpenId != 0L -> projectOpenId = 0L
+            searchOpen -> searchOpen = false
+            focusOpen -> focusOpen = false
+            graphOpen -> graphOpen = false
+            methOpenId != 0L -> methOpenId = 0L
+            methListOpen -> methListOpen = false
+            aiSettingsOpen -> aiSettingsOpen = false
+            settingsOpen -> settingsOpen = false
+            startTodayOpen -> startTodayOpen = false
+            resourcesOpen -> resourcesOpen = false
+            linksOpen -> linksOpen = false
+            radarOpen -> radarOpen = false
+            briefOpen -> briefOpen = false
+            reviewOpen -> reviewOpen = false
+            tasksOpen -> tasksOpen = false
+            researchOpenId != 0L -> researchOpenId = 0L
+            bbFindingId != 0L -> {
+                bbFindingId = 0L
+                bbPrefillTitle = ""
+                bbPrefillVuln = ""
+                bbLinkedResearchId = 0L
+                bbOpen = true
+            }
+            bbProgramId != 0L -> { bbProgramId = 0L; bbOpen = true }
+            bbChecklistOpen -> { bbChecklistOpen = false; bbOpen = true }
+            bbAssetsProgramId != 0L -> { bbAssetsProgramId = 0L; bbOpen = true }
+            bbOpen -> bbOpen = false
+            else -> { }
+        }
+    }
 
     LaunchedEffect(Unit) { if (tab !in 0..4) tab = 0 }
 
