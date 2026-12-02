@@ -72,7 +72,11 @@ jobs:
             adb exec-out screencap -p > after-monkey.png
             adb logcat -d > logcat.txt
             ! grep -q FAIL navigate.txt
-            ! grep -E "FATAL EXCEPTION|ANR in" logcat.txt
+            # Crash check scoped to the app: loaded emulators log ANRs for system
+            # processes (e.g. com.google.android.gms.persistent); that is infra noise,
+            # not an app crash.
+            ! grep -E "ANR in com\.cyberos\.app" logcat.txt
+            ! grep -A2 "FATAL EXCEPTION" logcat.txt | grep -q "Process: com.cyberos.app"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
