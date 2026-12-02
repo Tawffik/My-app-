@@ -3,9 +3,26 @@
 # Exit 1 on any missing screen. Needs adb and python3 on the runner.
 set -u
 FAIL=0
-dump() { adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull /sdcard/u.xml u.xml >/dev/null 2>&1; }
+dump() {
+  # uiautomator dump is flaky on API 34 emulators ("null root node"): retry with errors
+  # visible, and only accept a pull that yields a non-empty hierarchy file.
+  i=1
+  while [ "$i" -le 4 ]; do
+    rm -f u.xml
+    adb shell uiautomator dump /sdcard/u.xml
+    adb pull /sdcard/u.xml u.xml >/dev/null
+    if [ -s u.xml ] && grep -q 'hierarchy' u.xml; then
+      return 0
+    fi
+    echo "uiautomator dump attempt $i failed; retrying in 3s"
+    sleep 3
+    i=$((i+1))
+  done
+  echo "uiautomator dump failed after 4 attempts"
+  return 1
+}
 tap_text() { # label
-  dump
+  dump || return 1
   XY=$(python3 - "$1" <<'PY'
 import sys,re
 x=open('u.xml',encoding='utf-8',errors='ignore').read()
@@ -17,7 +34,7 @@ PY
   [ -n "$XY" ] && adb shell input tap $XY
   [ -n "$XY" ]
 }
-has_text() { dump; grep -q "$1" u.xml; }
+has_text() { dump && grep -q "$1" u.xml; }
 check() { # option expected shotname
   if tap_text "$1"; then sleep 3; if has_text "$2"; then echo "PASS $1 -> $2"; else echo "FAIL $1: expected text '$2' missing"; FAIL=1; fi; else echo "FAIL $1: option not found on Home"; FAIL=1; fi
   adb exec-out screencap -p > "shot-$3.png"
