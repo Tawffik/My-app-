@@ -1,0 +1,8 @@
+{"generated_at":"2026-11-29T00:05:04Z","source_ledger_sha256":"abc","counts":{"ready":2,"policy_unreadable":1,"conflict":1},
+ "targets":[
+ {"key":"h1:fanduel","platform":"h1","name":"FanDuel","url":"https://hackerone.com/fanduel","priority":87.9,"gate":"ready","authz":0.85,"dupe":0.01,"fit":1.0,"size_factor":0.9,"freshness_h":0.2,"policy_url":"https://www.fanduel.com/security","policy_status":"alive","safe_harbor":"full","policy_text_chars":6234,"policy_sha":"47fa0a94d6837b88","in_scope":20,"out_scope":3,"carve_outs":1,"conflict_examples":[],"top_class":"IDOR"},
+ {"key":"h1:hyatt","platform":"h1","name":"Hyatt","url":"https://hackerone.com/hyatt","priority":60.0,"gate":"policy_unreadable","authz":0.5,"dupe":0.1,"fit":0.8,"size_factor":0.5,"freshness_h":0.2,"policy_url":"https://hackerone.com/hyatt","policy_status":"alive","safe_harbor":"","policy_text_chars":9,"policy_sha":"","in_scope":5,"out_scope":0,"carve_outs":0,"conflict_examples":[],"top_class":""},
+ {"key":"h1:indrive","platform":"h1","name":"inDrive","url":"https://hackerone.com/indrive","priority":70.0,"gate":"conflict","authz":0.4,"dupe":0.1,"fit":0.8,"size_factor":0.5,"freshness_h":0.2,"policy_url":"javascript:alert(1)","policy_status":"alive","safe_harbor":"","policy_text_chars":900,"policy_sha":"x","in_scope":5,"out_scope":1,"carve_outs":0,"conflict_examples":["in: indrive.com | out: indrive.com"],"top_class":""},
+ {"key":"h1:fanduel","platform":"h1","name":"dup key","url":"https://x.example","priority":1.0,"gate":"ready"},
+ {"key":"","name":"no key"}
+ ]}

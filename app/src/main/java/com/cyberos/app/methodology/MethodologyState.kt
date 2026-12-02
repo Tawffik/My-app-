@@ -20,6 +20,18 @@ class MethodologyState(private val store: MethodologyStore) {
         return id
     }
 
+    /** Create a methodology pre-filled from a built-in template (steps editable afterwards). */
+    fun createFromTemplate(template: MethodologyTemplates.Template): Long {
+        val id = store.nextId()
+        val now = System.currentTimeMillis()
+        val steps = template.steps.mapIndexed { i, text ->
+            MethodologyStep(id = now + i, objective = text)
+        }
+        store.save(Methodology(id = id, title = template.title, steps = steps, createdAt = now, updatedAt = now))
+        refresh()
+        return id
+    }
+
     fun rename(id: Long, title: String) {
         val m = store.get(id) ?: return
         val t = title.trim()

@@ -1,5 +1,6 @@
 package com.cyberos.app.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -29,6 +30,10 @@ import com.cyberos.app.ui.settings.SettingsScreen
 import com.cyberos.app.ui.tasks.*
 import com.cyberos.app.ui.research.*
 import com.cyberos.app.ui.bugbounty.*
+import com.cyberos.app.ui.links.BlogsLinksScreen
+import com.cyberos.app.ui.links.ResourcesScreen
+import com.cyberos.app.ui.radar.RadarScreen
+import com.cyberos.app.ui.home.HubOption
 import com.cyberos.app.ui.brief.DailyBriefScreen
 import com.cyberos.app.ui.brief.DailyBriefModel
 import com.cyberos.app.ui.brief.StartTodayScreen
@@ -98,6 +103,11 @@ fun CyberOSApp() {
     var challengeOpen by rememberSaveable { mutableStateOf(false) }
     var researchOpenId by rememberSaveable { mutableStateOf(0L) }
     var bbOpen by rememberSaveable { mutableStateOf(false) }
+    var linksOpen by rememberSaveable { mutableStateOf(false) }
+    var resourcesOpen by rememberSaveable { mutableStateOf(false) }
+    val resources = remember { ResourcesRepository(appCtx).load() }
+    var radarOpen by rememberSaveable { mutableStateOf(false) }
+    val blogsLinks = remember { BlogsLinksRepository(appCtx).load() }
     var bbFindingId by rememberSaveable { mutableStateOf(0L) }
     var bbProgramId by rememberSaveable { mutableStateOf(0L) }
     var bbPrefillTitle by rememberSaveable { mutableStateOf("") }
@@ -114,7 +124,50 @@ fun CyberOSApp() {
     val overlayOpen = editingId != 0L || notesGraphOpen || openTopicId.isNotEmpty() ||
         methListOpen || methOpenId != 0L || aiSettingsOpen || settingsOpen || graphOpen ||
         taskEditId != 0L || projectOpenId != 0L || searchOpen || focusOpen ||
-        cardGenOpen || quizOpen != null || challengeOpen || researchOpenId != 0L || bbOpen || bbFindingId != 0L || bbProgramId != 0L || bbChecklistOpen || bbAssetsProgramId != 0L || briefOpen || reviewOpen || tasksOpen || startTodayOpen
+        cardGenOpen || quizOpen != null || challengeOpen || researchOpenId != 0L || bbOpen || linksOpen || resourcesOpen || radarOpen || bbFindingId != 0L || bbProgramId != 0L || bbChecklistOpen || bbAssetsProgramId != 0L || briefOpen || reviewOpen || tasksOpen || startTodayOpen
+
+    // System BACK pops the visible overlay instead of finishing the activity.
+    // The order mirrors the display chain below: the first true branch is what
+    // is on screen, so one press closes exactly the visible surface.
+    BackHandler(enabled = overlayOpen) {
+        when {
+            editingId != 0L -> { editingId = 0L; noteTemplateId = "" }
+            notesGraphOpen -> notesGraphOpen = false
+            taskEditId != 0L -> taskEditId = 0L
+            openTopicId.isNotEmpty() -> openTopicId = ""
+            quizOpen != null -> quizOpen = null
+            challengeOpen -> challengeOpen = false
+            cardGenOpen -> cardGenOpen = false
+            projectOpenId != 0L -> projectOpenId = 0L
+            searchOpen -> searchOpen = false
+            focusOpen -> focusOpen = false
+            graphOpen -> graphOpen = false
+            methOpenId != 0L -> methOpenId = 0L
+            methListOpen -> methListOpen = false
+            aiSettingsOpen -> aiSettingsOpen = false
+            settingsOpen -> settingsOpen = false
+            startTodayOpen -> startTodayOpen = false
+            resourcesOpen -> resourcesOpen = false
+            linksOpen -> linksOpen = false
+            radarOpen -> radarOpen = false
+            briefOpen -> briefOpen = false
+            reviewOpen -> reviewOpen = false
+            tasksOpen -> tasksOpen = false
+            researchOpenId != 0L -> researchOpenId = 0L
+            bbFindingId != 0L -> {
+                bbFindingId = 0L
+                bbPrefillTitle = ""
+                bbPrefillVuln = ""
+                bbLinkedResearchId = 0L
+                bbOpen = true
+            }
+            bbProgramId != 0L -> { bbProgramId = 0L; bbOpen = true }
+            bbChecklistOpen -> { bbChecklistOpen = false; bbOpen = true }
+            bbAssetsProgramId != 0L -> { bbAssetsProgramId = 0L; bbOpen = true }
+            bbOpen -> bbOpen = false
+            else -> { }
+        }
+    }
 
     LaunchedEffect(Unit) { if (tab !in 0..4) tab = 0 }
 
@@ -339,6 +392,9 @@ fun CyberOSApp() {
                             tab = 0
                         }
                     )
+                    resourcesOpen -> ResourcesScreen(snapshot = resources, onBack = { resourcesOpen = false })
+                    linksOpen -> BlogsLinksScreen(snapshot = blogsLinks, onBack = { linksOpen = false })
+                    radarOpen -> RadarScreen(loaded = remember { RadarRepository(appCtx).load() }, onBack = { radarOpen = false })
                     tab == 0 -> HomeScreen(
                         progress = progressState, cardStore = cardStore,
                         tasks = taskState.tasks,
@@ -351,6 +407,11 @@ fun CyberOSApp() {
                         onOpenQuiz = { quizState.startMixed(); quizOpen = "mixed" },
                         onOpenChallenge = { challengeOpen = true },
                         onOpenBugBounty = { bbOpen = true },
+                        hubOptions = listOf(
+                            HubOption("blogs_links", Lang.t("Blogs and Links", "المدونات والروابط"), "${blogsLinks.entries.size} saved") { linksOpen = true },
+                            HubOption("radar", Lang.t("Target Radar", "رادار الأهداف"), "Authorized targets") { radarOpen = true },
+                            HubOption("resources", Lang.t("Resources", "المصادر"), "${resources.entries.size} links") { resourcesOpen = true }
+                        ),
                         onOpenBrief = { briefOpen = true },
                         onStartToday = { startTodayOpen = true },
                         onOpenAiTutor = {

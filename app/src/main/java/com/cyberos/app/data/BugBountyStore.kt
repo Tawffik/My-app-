@@ -96,20 +96,7 @@ class BugBountyFindingStore(context: Context) {
 
     private fun persist() {
         try {
-            val a = JSONArray()
-            cache.forEach { f ->
-                a.put(JSONObject().apply {
-                    put("id", f.id); put("programId", f.programId); put("title", f.title)
-                    put("vulnerabilityType", f.vulnerabilityType); put("severity", f.severity)
-                    put("status", f.status); put("asset", f.asset); put("endpoint", f.endpoint)
-                    put("description", f.description); put("stepsToReproduce", f.stepsToReproduce)
-                    put("impact", f.impact); put("rootCause", f.rootCause)
-                    put("remediation", f.remediation); put("evidenceNotes", f.evidenceNotes)
-                    put("linkedResearchIds", JSONArray(f.linkedResearchIds))
-                    put("createdAt", f.createdAt); put("updatedAt", f.updatedAt)
-                })
-            }
-            file.writeText(a.toString())
+            file.writeText(BugBountyFindingCodec.listToJson(cache))
         } catch (_: Exception) {
         }
     }
@@ -117,37 +104,7 @@ class BugBountyFindingStore(context: Context) {
     private fun load(): MutableList<BugBountyFinding> {
         if (!file.exists()) return mutableListOf()
         return try {
-            val a = JSONArray(file.readText())
-            val out = mutableListOf<BugBountyFinding>()
-            for (i in 0 until a.length()) {
-                val o = a.getJSONObject(i)
-                val linked = mutableListOf<Long>()
-                o.optJSONArray("linkedResearchIds")?.let { arr ->
-                    for (j in 0 until arr.length()) linked.add(arr.optLong(j))
-                }
-                out.add(
-                    BugBountyFinding(
-                        o.getLong("id"),
-                        o.optLong("programId"),
-                        o.optString("title"),
-                        o.optString("vulnerabilityType", "Other"),
-                        o.optString("severity", "None"),
-                        o.optString("status", "Idea"),
-                        o.optString("asset"),
-                        o.optString("endpoint"),
-                        o.optString("description"),
-                        o.optString("stepsToReproduce"),
-                        o.optString("impact"),
-                        o.optString("rootCause"),
-                        o.optString("remediation"),
-                        o.optString("evidenceNotes"),
-                        linked,
-                        o.optLong("createdAt"),
-                        o.optLong("updatedAt")
-                    )
-                )
-            }
-            out
+            BugBountyFindingCodec.parseList(file.readText()).toMutableList()
         } catch (_: Exception) {
             mutableListOf()
         }

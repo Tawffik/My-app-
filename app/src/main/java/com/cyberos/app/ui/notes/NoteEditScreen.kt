@@ -138,15 +138,8 @@ fun NoteEditScreen(
                 Column(Modifier.padding(12.dp)) {
                     Text(Lang.t("Preview", "معاينة"), style = MaterialTheme.typography.titleSmall)
                     Spacer(Modifier.height(8.dp))
-                    body.lines().forEach { line ->
-                        when {
-                            line.startsWith("### ") -> Text(line.removePrefix("### "), style = MaterialTheme.typography.titleSmall)
-                            line.startsWith("## ") -> Text(line.removePrefix("## "), style = MaterialTheme.typography.titleMedium)
-                            line.startsWith("# ") -> Text(line.removePrefix("# "), style = MaterialTheme.typography.titleLarge)
-                            line.startsWith("- ") || line.startsWith("* ") -> Text("• " + line.drop(2), style = MaterialTheme.typography.bodyMedium)
-                            line.trim().startsWith("[[") && line.contains("]]") -> Text(line, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
-                            else -> Text(line.ifBlank { " " }, style = MaterialTheme.typography.bodyMedium)
-                        }
+                    MarkdownPreview(body) { target ->
+                        allNotes.firstOrNull { it.title.equals(target, ignoreCase = true) }?.let { onOpenNote(it.id) }
                     }
                 }
             }

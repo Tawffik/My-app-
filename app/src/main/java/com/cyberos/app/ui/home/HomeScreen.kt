@@ -39,7 +39,8 @@ fun HomeScreen(
     onOpenAiTutor: () -> Unit = {},
     onOpenResearch: () -> Unit = {},
     openFindingsCount: Int = 0,
-    researchPulse: Int = 0
+    researchPulse: Int = 0,
+    hubOptions: List<HubOption> = emptyList()
 ) {
     LaunchedEffect(Unit) { progress.touchDay() }
     val hour = remember { LocalTime.now().hour }
@@ -146,6 +147,19 @@ fun HomeScreen(
                 onClick = onGoNotes,
                 modifier = Modifier.weight(1f)
             )
+        }
+        if (hubOptions.isNotEmpty()) {
+            Spacer(Modifier.height(16.dp))
+            Text(Lang.t("More", "More"), style = MaterialTheme.typography.titleMedium)
+            hubOptions.chunked(2).forEach { rowOpts ->
+                Spacer(Modifier.height(8.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    rowOpts.forEach { o ->
+                        HubCard(title = o.title, subtitle = o.subtitle, onClick = o.onClick, modifier = Modifier.weight(1f))
+                    }
+                    if (rowOpts.size == 1) Spacer(Modifier.weight(1f))
+                }
+            }
         }
         Spacer(Modifier.height(16.dp))
 
