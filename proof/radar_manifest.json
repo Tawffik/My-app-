@@ -1,0 +1,9 @@
+{
+ "snapshot": "radar_snapshot.json",
+ "sha256": "bfb8c35943b86705becc4e8ecc5a57dc27aadaf9fee80e62171de51a34e8bd98",
+ "bytes": 316373,
+ "generated_at": "2026-12-05T19:14:15+00:00",
+ "counts": {
+  "policy_platform_only": 615
+ }
+}
