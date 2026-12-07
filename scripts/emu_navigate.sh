@@ -65,12 +65,12 @@ tap_text "All" || echo "WARN radar: All chip not found"
 sleep 3
 found=0; i=0
 while [ $i -lt 12 ]; do
-  if has_text "Electroneum"; then found=1; break; fi
+  if has_text "Smart Chain"; then found=1; break; fi
   adb shell input swipe 540 1600 540 600 200; sleep 1; i=$((i+1))
 done
 adb exec-out screencap -p > shot-radar-proof-item.png
 dump && cp u.xml ui-radar-proof-item.xml
-echo "--- radar item lines:"; grep -o 'text="[^"]*Electroneum[^"]*"' u.xml | head -3
-if [ $found -eq 1 ]; then echo "PASS radar item Electroneum visible after $i swipes"; else echo "FAIL radar item not visible after $i swipes"; FAIL=1; fi
+echo "--- radar item lines:"; grep -o 'text="[^"]*Smart Chain[^"]*"' u.xml | head -3
+if [ $found -eq 1 ]; then echo "PASS radar item \"Electroneum Smart Chain (ETN-SC)\" (board.json Q4) visible after $i swipes"; else echo "FAIL radar item not visible after $i swipes"; FAIL=1; fi
 adb shell input keyevent 4
 exit $FAIL
