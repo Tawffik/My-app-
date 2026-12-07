@@ -69,6 +69,9 @@ while [ $i -lt 12 ]; do
   adb shell input swipe 540 1600 540 600 200; sleep 1; i=$((i+1))
 done
 adb exec-out screencap -p > shot-radar-proof-item.png
+# the matched row lands at the bottom edge; nudge it into the middle so the shot is readable
+adb shell input swipe 540 1400 540 950 200; sleep 2
+adb exec-out screencap -p > shot-radar-proof-item2.png
 dump && cp u.xml ui-radar-proof-item.xml
 echo "--- radar item lines:"; grep -o 'text="[^"]*Smart Chain[^"]*"' u.xml | head -3
 if [ $found -eq 1 ]; then echo "PASS radar item \"Electroneum Smart Chain (ETN-SC)\" (board.json Q4) visible after $i swipes"; else echo "FAIL radar item not visible after $i swipes"; FAIL=1; fi
