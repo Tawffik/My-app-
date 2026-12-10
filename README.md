@@ -213,3 +213,10 @@ Personal / educational project. Add an explicit open-source license if you invit
 - Each writeup carries vuln types plus a computed `tip_category` (18 categories) so a Research screen can filter the same way the Tips screen does.
 - `status` on resources is a live HTTP result (ok/blocked/dead/down/unreachable/auth-wall); blocked means bot-protected, not broken.
 - The JSON is the contract, do not hand-edit. The app asset `blogs_links.json` already contains every URL in the writeups export (checked: the only 2 export rows missing from it have no URL: one test row and one empty row, both skipped).
+
+## How a change gets pushed
+
+- **The script.** This repository has none. The push route is `scripts/land.py` in `Tawffik/bounty-targets`, run by the landing lane.
+- **The credential.** The landing lane's box holds the git credential helper (`GIT_ASKPASS`). A working lane here has none, so it does not push and does not go looking for a token.
+- **The command.** `git format-patch <base>..HEAD --binary -o /tmp/patches`, then hand the landing lane the patches with the base sha they were cut from.
+- **Reach before the first commit.** `git ls-remote https://github.com/Tawffik/My-app-.git` answers, and the report says so. If it asks for a username, say that in the first report: on 2026-12-10 a lane produced ten commits that never left its clone and nothing failed, because nothing ever tried.
