@@ -12,7 +12,7 @@ It combines structured learning, research feeds, an Obsidian-style notes vault, 
 
 > **Loop:** Learn → Note → Review → Research → Apply → Report
 
-**Latest:** `v1.1.0` · Kotlin · Jetpack Compose · Offline-first
+**Latest:** the download page serves `CyberOS-v1.1.1.apk` (SHA-256 pinned in the worker). The `v1.1.0` in earlier revisions of this line referred to the release built before that APK; the served artefact is the 1.1.1 file.
 
 ---
 
