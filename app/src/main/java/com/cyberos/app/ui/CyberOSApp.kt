@@ -33,6 +33,7 @@ import com.cyberos.app.ui.bugbounty.*
 import com.cyberos.app.ui.links.BlogsLinksScreen
 import com.cyberos.app.ui.links.ResourcesScreen
 import com.cyberos.app.ui.radar.RadarScreen
+import com.cyberos.app.ui.system.SystemScreen
 import com.cyberos.app.ui.home.HubOption
 import com.cyberos.app.ui.brief.DailyBriefScreen
 import com.cyberos.app.ui.brief.DailyBriefModel
@@ -107,6 +108,9 @@ fun CyberOSApp() {
     var resourcesOpen by rememberSaveable { mutableStateOf(false) }
     val resources = remember { ResourcesRepository(appCtx).load() }
     var radarOpen by rememberSaveable { mutableStateOf(false) }
+    var systemOpen by rememberSaveable { mutableStateOf(false) }
+    var radarReloadKey by remember { mutableStateOf(0) }
+    var systemReloadKey by remember { mutableStateOf(0) }
     val blogsLinks = remember { BlogsLinksRepository(appCtx).load() }
     var bbFindingId by rememberSaveable { mutableStateOf(0L) }
     var bbProgramId by rememberSaveable { mutableStateOf(0L) }
@@ -124,7 +128,7 @@ fun CyberOSApp() {
     val overlayOpen = editingId != 0L || notesGraphOpen || openTopicId.isNotEmpty() ||
         methListOpen || methOpenId != 0L || aiSettingsOpen || settingsOpen || graphOpen ||
         taskEditId != 0L || projectOpenId != 0L || searchOpen || focusOpen ||
-        cardGenOpen || quizOpen != null || challengeOpen || researchOpenId != 0L || bbOpen || linksOpen || resourcesOpen || radarOpen || bbFindingId != 0L || bbProgramId != 0L || bbChecklistOpen || bbAssetsProgramId != 0L || briefOpen || reviewOpen || tasksOpen || startTodayOpen
+        cardGenOpen || quizOpen != null || challengeOpen || researchOpenId != 0L || bbOpen || linksOpen || resourcesOpen || radarOpen || systemOpen || bbFindingId != 0L || bbProgramId != 0L || bbChecklistOpen || bbAssetsProgramId != 0L || briefOpen || reviewOpen || tasksOpen || startTodayOpen
 
     // System BACK pops the visible overlay instead of finishing the activity.
     // The order mirrors the display chain below: the first true branch is what
@@ -150,6 +154,7 @@ fun CyberOSApp() {
             resourcesOpen -> resourcesOpen = false
             linksOpen -> linksOpen = false
             radarOpen -> radarOpen = false
+            systemOpen -> systemOpen = false
             briefOpen -> briefOpen = false
             reviewOpen -> reviewOpen = false
             tasksOpen -> tasksOpen = false
@@ -394,7 +399,16 @@ fun CyberOSApp() {
                     )
                     resourcesOpen -> ResourcesScreen(snapshot = resources, onBack = { resourcesOpen = false })
                     linksOpen -> BlogsLinksScreen(snapshot = blogsLinks, onBack = { linksOpen = false })
-                    radarOpen -> RadarScreen(loaded = remember { RadarRepository(appCtx).load() }, onBack = { radarOpen = false })
+                    radarOpen -> RadarScreen(
+                        loaded = remember(radarReloadKey) { RadarRepository(appCtx).load() },
+                        onBack = { radarOpen = false },
+                        onImported = { radarReloadKey++ }
+                    )
+                    systemOpen -> SystemScreen(
+                        loaded = remember(systemReloadKey) { SystemRepository(appCtx).load() },
+                        onBack = { systemOpen = false },
+                        onImported = { systemReloadKey++ }
+                    )
                     tab == 0 -> HomeScreen(
                         progress = progressState, cardStore = cardStore,
                         tasks = taskState.tasks,
@@ -410,6 +424,7 @@ fun CyberOSApp() {
                         hubOptions = listOf(
                             HubOption("blogs_links", Lang.t("Blogs and Links", "المدونات والروابط"), "${blogsLinks.entries.size} saved") { linksOpen = true },
                             HubOption("radar", Lang.t("Target Radar", "رادار الأهداف"), "Authorized targets") { radarOpen = true },
+                            HubOption("system", Lang.t("System", "السيستم"), Lang.t("Stages and wiring", "المراحل والربط")) { systemOpen = true },
                             HubOption("resources", Lang.t("Resources", "المصادر"), "${resources.entries.size} links") { resourcesOpen = true }
                         ),
                         onOpenBrief = { briefOpen = true },
