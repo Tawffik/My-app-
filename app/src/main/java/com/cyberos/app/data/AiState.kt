@@ -105,7 +105,7 @@ class AiState(
         busy = true
         try {
             when (val r = client.chat(s.baseUrl, key, s.model, apiHistory, sys)) {
-                is AiResult.Success -> messages = messages + AiChatMessage("assistant", r.reply)
+                is AiResult.Success -> messages = messages + AiChatMessage("assistant", com.cyberos.ai.GuardrailFilter.apply(r.reply, false).text)
                 is AiResult.Failure -> error = r.userMessage
             }
         } finally { busy = false }
