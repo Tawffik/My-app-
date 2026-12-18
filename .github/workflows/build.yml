@@ -1,10 +1,15 @@
 name: Build CyberOS APK
 
+# Manual only, on purpose.
+#
+# This used to fire on every push to main. Private repositories in this account get no runner, so every
+# one of those runs was created and then failed at zero steps - a red mark that could never have been
+# green, and the reason the build history reads like a broken pipeline when the workflow was fine.
+# Dispatch it when you mean to build, and flip the repository public for that window.
+#
+# If a push trigger is ever restored, it must carry:
+#   paths-ignore: ['.github/**', 'docs/**', '**.md']
 on:
-  push:
-    branches: [ main, master ]
-    paths-ignore:
-      - '.github/**'
   workflow_dispatch:
 
 permissions:
