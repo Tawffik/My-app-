@@ -1,5 +1,7 @@
 package com.cyberos.app.ui.bugbounty
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -22,6 +24,7 @@ import com.cyberos.app.data.FindingSeverities
 import com.cyberos.app.data.FindingStatuses
 import com.cyberos.app.data.FindingNextAction
 import com.cyberos.app.ui.lang.Lang
+import com.cyberos.report.ReportExport
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -55,6 +58,32 @@ fun FindingEditScreen(
     var attackChain by remember { mutableStateOf(existing?.attackChain ?: "") }
     var scopeNote by remember { mutableStateOf(existing?.scopeNote ?: "") }
     var showDelete by remember { mutableStateOf(false) }
+    val ctx = LocalContext.current
+    var showExport by remember { mutableStateOf(false) }
+    var exportExt by remember { mutableStateOf("md") }
+    val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
+        val f = existing
+        if (uri != null && f != null) {
+            val built = ReportExport.build(
+                f,
+                programName = state.programs.firstOrNull { it.id == f.programId }?.name ?: "",
+                userVerified = true
+            )
+            val payload = when (exportExt) {
+                "html" -> ReportExport.toHtml(built.markdown, built.fileName)
+                "txt" -> ReportExport.toText(built.markdown)
+                else -> built.markdown
+            }
+            val ok = runCatching {
+                ctx.contentResolver.openOutputStream(uri)?.use { it.write(payload.toByteArray(Charsets.UTF_8)) }
+            }.isSuccess
+            Toast.makeText(
+                ctx,
+                if (ok) Lang.t("Report saved", "الريبورت اتحفظ") else Lang.t("Could not write the file", "مقدرتش أكتب الملف"),
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+    }
 
     var programMenu by remember { mutableStateOf(false) }
     var statusMenu by remember { mutableStateOf(false) }
@@ -214,7 +243,6 @@ fun FindingEditScreen(
         Spacer(Modifier.height(16.dp))
 
         val clipboard = LocalClipboardManager.current
-        val ctx = LocalContext.current
         Button(
             onClick = {
                 if (title.isBlank()) return@Button
@@ -266,6 +294,13 @@ fun FindingEditScreen(
             ) {
                 Text(Lang.t("Copy Markdown Report", "Copy Markdown Report"))
             }
+            Spacer(Modifier.height(8.dp))
+            OutlinedButton(
+                onClick = { showExport = true },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(Lang.t("Export report file", "صدّر الريبورت كملف"))
+            }
             if (onAiReview != null) {
                 Spacer(Modifier.height(8.dp))
                 OutlinedButton(
@@ -281,6 +316,41 @@ fun FindingEditScreen(
             }
         }
         Spacer(Modifier.height(24.dp))
+    }
+
+    if (showExport) {
+        AlertDialog(
+            onDismissRequest = { showExport = false },
+            title = { Text(Lang.t("Export report", "صدّر الريبورت")) },
+            text = {
+                Column {
+                    Text(
+                        Lang.t("The same report the app already builds, redacted and written as a file you can send.", "نفس الريبورت اللي الأب بيبنيه، متشال منه أي سر، ويتكتب ملف تقدر تبعته."),
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    listOf(
+                        "md" to Lang.t("Markdown (.md)", "ماركداون (.md)"),
+                        "html" to Lang.t("HTML page (.html)", "صفحة HTML (.html)"),
+                        "txt" to Lang.t("Plain text (.txt)", "نص عادي (.txt)")
+                    ).forEach { (ext, label) ->
+                        TextButton(onClick = {
+                            exportExt = ext
+                            val f = existing
+                            if (f != null) {
+                                val name = ReportExport.withExtension(
+                                    ReportExport.fileName(f.title, System.currentTimeMillis()), ext
+                                )
+                                exportLauncher.launch(name)
+                            }
+                            showExport = false
+                        }, modifier = Modifier.fillMaxWidth()) { Text(label) }
+                    }
+                }
+            },
+            confirmButton = {},
+            dismissButton = { TextButton(onClick = { showExport = false }) { Text(Lang.t("Cancel", "إلغاء")) } }
+        )
     }
 
     if (showDelete) {
