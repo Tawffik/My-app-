@@ -1,5 +1,7 @@
 package com.cyberos.app.ui.radar
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -9,6 +11,7 @@ import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.cyberos.app.data.*
@@ -23,9 +26,18 @@ import com.cyberos.app.ui.theme.CyberDangerText
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun RadarScreen(loaded: RadarRepository.Loaded, onBack: () -> Unit) {
+fun RadarScreen(loaded: RadarRepository.Loaded, onBack: () -> Unit, onImported: () -> Unit = {}) {
     var gate by remember { mutableStateOf("ready") }
     var open by remember { mutableStateOf<RadarTarget?>(null) }
+    val ctx = LocalContext.current
+    var importFailed by remember { mutableStateOf(false) }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            val ok = SnapshotImport.import(ctx, uri, "radar", "radar_snapshot.json", "radar_manifest.json")
+            importFailed = !ok
+            if (ok) onImported()
+        }
+    }
     val shown = remember(loaded, gate) { loaded.snapshot.targets.filter { gate == "all" || it.gate == gate } }
     Scaffold(topBar = {
         TopAppBar(
@@ -41,7 +53,28 @@ fun RadarScreen(loaded: RadarRepository.Loaded, onBack: () -> Unit) {
                 else -> {}
             }
             if (loaded.state == RadarState.EMPTY || loaded.state == RadarState.TAMPERED) {
-                EmptyState(if (loaded.state == RadarState.TAMPERED) Lang.t("Nothing is shown from a file that fails its pinned hash. Re-export the snapshot.", "مش هنعرض ملف بصمته غلط. صدّر اللقطة تاني.") else Lang.t("No radar snapshot. Run the agent and place radar_snapshot.json + radar_manifest.json in the app's radar folder.", "مفيش لقطة رادار. شغّل الـagent وحط الملفين."))
+                Column(
+                    Modifier.fillMaxSize().padding(32.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    Text(
+                        if (loaded.state == RadarState.TAMPERED) Lang.t("Nothing is shown from a file that fails its pinned hash. Import a fresh snapshot.", "مش هنعرض ملف بصمته غلط. استورد لقطة جديدة.") else Lang.t("No radar snapshot yet. Import radar_snapshot.json from the harness.", "مفيش لقطة رادار. استورد radar_snapshot.json من الهارنس."),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(Modifier.height(16.dp))
+                    Button(onClick = { picker.launch(arrayOf("application/json", "text/plain", "*/*")) }) {
+                        Text(Lang.t("Import snapshot", "استيراد لقطة"))
+                    }
+                    if (importFailed) {
+                        Text(
+                            Lang.t("That file was not a radar snapshot. Nothing was replaced.", "الملف ده مش لقطة رادار. محصلش تغيير."),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = CyberDangerText,
+                            modifier = Modifier.padding(top = 8.dp)
+                        )
+                    }
+                }
             } else {
             val c = loaded.snapshot.counts
             Text(
