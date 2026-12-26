@@ -40,6 +40,10 @@ check() { # option expected shotname
   adb exec-out screencap -p > "shot-$3.png"
   adb shell input keyevent 4; sleep 2
 }
+# Brief and Bug Bounty were dead screens (overlay branches shadowed by the
+# tab branches in CyberOSApp); these two checks are their regression smoke.
+check "Brief" "Daily Brief" brief
+check "Bug Bounty" "Findings" bugbounty
 adb shell input swipe 500 1500 500 700 300; sleep 1
 check "Resources" "Search resources" resources
 check "Blogs and Links" "Search title" blogs
