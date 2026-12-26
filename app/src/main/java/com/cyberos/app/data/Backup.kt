@@ -18,12 +18,19 @@ object Backup {
 
     const val VERSION = 3
 
+    // Every JSON store file in filesDir except the dedicated-API stores above.
+    // chats/council/research_sources were missing: "full" backup silently
+    // dropped chat archive, council state and research sources.
+    // API-key vault / AI settings prefs are deliberately NOT exported (secrets).
     private val EXTRA_FILES = listOf(
         "research_items.json",
+        "research_sources.json",
         "bb_programs.json",
         "bb_findings.json",
         "bb_assets.json",
         "custom_learning_paths.json",
+        "chats.json",
+        "council.json",
         "notes.json"
     )
 
