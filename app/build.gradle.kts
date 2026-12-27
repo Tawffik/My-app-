@@ -67,3 +67,17 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")
 }
+
+// Unit tests gate the debug build. The only workflow that runs
+// testDebugUnitTest (build.yml) also publishes a Release, and the
+// non-publishing emulator-smoke workflow only runs assembleDebug,
+// so without this dependency the unit tests never execute in CI.
+// testLogging makes each result visible in the CI log for counting.
+tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
+    testLogging {
+        events("passed", "failed", "skipped")
+    }
+}
+tasks.matching { it.name == "assembleDebug" }.configureEach {
+    dependsOn("testDebugUnitTest")
+}

@@ -227,6 +227,11 @@ fun CyberOSApp() {
             }
         ) { padding ->
             Box(Modifier.fillMaxSize().padding(padding)) {
+                // Tab branches are guarded with !overlayOpen: tab is always
+                // 0..4, so an unguarded tab branch would shadow every
+                // overlay branch below it (Brief/Review/Tasks/Research
+                // detail/Bug Bounty were dead that way). Guarded by
+                // scripts/check_nav_reachability.py.
                 when {
                     editingId != 0L -> NoteEditScreen(
                         note = when {
@@ -409,7 +414,7 @@ fun CyberOSApp() {
                         onBack = { systemOpen = false },
                         onImported = { systemReloadKey++ }
                     )
-                    tab == 0 -> HomeScreen(
+                    tab == 0 && !overlayOpen -> HomeScreen(
                         progress = progressState, cardStore = cardStore,
                         tasks = taskState.tasks,
                         onOpenTopic = { openTopicId = it },
@@ -474,7 +479,7 @@ fun CyberOSApp() {
                         onOpenNotes = { briefOpen = false; tab = 3 },
                         onStartToday = { briefOpen = false; startTodayOpen = true }
                     )
-                    tab == 1 -> LearningScreen(
+                    tab == 1 && !overlayOpen -> LearningScreen(
                         progress = progressState,
                         onOpenTopic = { openTopicId = it },
                         onOpenGraph = { graphOpen = true },
@@ -514,11 +519,11 @@ fun CyberOSApp() {
                             onOpenProject = { id -> projectOpenId = id }
                         )
                     }
-                    tab == 2 -> ResearchScreen(
+                    tab == 2 && !overlayOpen -> ResearchScreen(
                         state = researchState,
                         onOpenItem = { id -> researchOpenId = id }
                     )
-                    tab == 3 -> NotesScreen(
+                    tab == 3 && !overlayOpen -> NotesScreen(
                         state = notesState,
                         onOpen = { id -> editingId = id },
                         onOpenTemplate = { tid -> noteTemplateId = tid; editingId = -1L },
@@ -588,7 +593,7 @@ fun CyberOSApp() {
                         onOpenChecklists = { bbOpen = false; bbChecklistOpen = true },
                         onOpenAssets = { pid -> bbOpen = false; bbAssetsProgramId = pid }
                     )
-                    tab == 4 -> Column(Modifier.fillMaxSize()) {
+                    tab == 4 && !overlayOpen -> Column(Modifier.fillMaxSize()) {
                         Row(
                             Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 4.dp),
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
