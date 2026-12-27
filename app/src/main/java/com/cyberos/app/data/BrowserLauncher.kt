@@ -7,7 +7,10 @@ import androidx.browser.customtabs.CustomTabsIntent
 object BrowserLauncher {
 
     fun open(context: Context, url: String) {
-        if (url.isBlank()) return
+        // https-only: links arrive from RSS/shares/snapshots/backups, and a
+        // non-https scheme (intent:, tel:, file:, market:) would invoke
+        // another app on tap. See UrlPolicy.
+        if (!UrlPolicy.isHttpsUrl(url)) return
         try {
             val intent = CustomTabsIntent.Builder().build()
             intent.launchUrl(context, Uri.parse(url))

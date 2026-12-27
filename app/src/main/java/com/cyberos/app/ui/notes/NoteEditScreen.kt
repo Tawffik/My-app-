@@ -10,8 +10,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalClipboardManager
-import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.cyberos.app.data.*
@@ -46,7 +45,7 @@ fun NoteEditScreen(
         WikiLinks.backlinksTo(title, allNotes, note?.id)
     }
     val inlineTags = remember(body) { WikiLinks.extractInlineTags(body) }
-    val clipboard = LocalClipboardManager.current
+    val ctx = LocalContext.current
     val folderSuggestions = listOf(
         "Inbox", "Daily", "Bug Bounty", "Bug Bounty/IDOR", "Bug Bounty/XSS",
         "Web Fundamentals", "AI Security", "Labs", "MOC"
@@ -179,7 +178,7 @@ fun NoteEditScreen(
             ) { Text(if (studyHide) Lang.t("Edit", "تعديل") else Lang.t("Study", "مذاكرة")) }
             OutlinedButton(
                 onClick = {
-                    clipboard.setText(AnnotatedString("# $title\n\n$body"))
+                    SensitiveClipboard.copy(ctx, "CyberOS note", "# $title\n\n$body")
                 },
                 modifier = Modifier.weight(1f)
             ) { Text(Lang.t("Copy MD", "نسخ")) }

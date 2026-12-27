@@ -22,21 +22,24 @@ sealed class AiResult {
 
 class AiClient {
 
+    // No redirects: an https->http downgrade could retain Authorization.
     private val http = OkHttpClient.Builder()
         .connectTimeout(20, TimeUnit.SECONDS)
         .readTimeout(120, TimeUnit.SECONDS)
+        .followRedirects(false)
+        .followSslRedirects(false)
         .build()
+
+    companion object { const val MAX_BODY_BYTES = 2 * 1024 * 1024 }
 
     suspend fun chat(
         baseUrl: String, apiKey: String, model: String,
         history: List<AiChatMessage>,
         systemPrompt: String = Agents.CHAT_NORMAL
     ): AiResult = withContext(Dispatchers.IO) {
-        if (!baseUrl.startsWith("https://")) {
-            return@withContext AiResult.Failure(
-                Lang.t("Base URL must start with https:// — check Settings.", "عنوان الخدمة لازم يبدأ بـ https:// — راجع الإعدادات.")
-            )
-        }
+        val base = UrlPolicy.validBaseUrl(baseUrl) ?: return@withContext AiResult.Failure(
+            Lang.t("Base URL must be a valid https:// URL — check Settings.", "عنوان الخدمة لازم يكون https:// صحيح — راجع الإعدادات.")
+        )
         try {
             val messages = JSONArray()
             messages.put(JSONObject().put("role", "system").put("content", systemPrompt))
@@ -46,7 +49,7 @@ class AiClient {
             val body = JSONObject().put("model", model).put("messages", messages).put("temperature", 0.3)
 
             val req = Request.Builder()
-                .url("$baseUrl/chat/completions")
+                .url("$base/chat/completions")
                 .header("Authorization", "Bearer $apiKey")
                 .post(body.toString().toRequestBody("application/json".toMediaType()))
                 .build()
@@ -61,7 +64,9 @@ class AiClient {
                     !resp.isSuccessful ->
                         AiResult.Failure(Lang.t("Provider returned ${resp.code}.", "الخدمة ردت ${resp.code}."))
                     else -> {
-                        val text = resp.body?.string()
+                        val text = resp.body?.byteStream()?.let {
+                            BoundedRead.text(it, MAX_BODY_BYTES)
+                        }
                         if (text.isNullOrBlank()) {
                             AiResult.Failure(Lang.t("Empty response.", "رد فاضي."))
                         } else {

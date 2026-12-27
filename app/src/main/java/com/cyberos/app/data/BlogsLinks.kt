@@ -33,11 +33,8 @@ data class BlogsLinksSnapshot(
  */
 object BlogsLinksCodec {
 
-    /** Only plain web links open from this screen. Blocks javascript:, intent:, file:, data: etc. */
-    fun isSafeUrl(url: String): Boolean {
-        val u = url.trim().lowercase()
-        return (u.startsWith("https://") || u.startsWith("http://")) && u.length > 8 && !u.contains(' ')
-    }
+    /** https-only via the central policy. Blocks http:, javascript:, intent:, file:, data:, userinfo tricks. */
+    fun isSafeUrl(url: String): Boolean = UrlPolicy.isHttpsUrl(url)
 
     fun parse(text: String): BlogsLinksSnapshot {
         val root = JSONObject(text)
