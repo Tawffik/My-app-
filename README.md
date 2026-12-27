@@ -186,8 +186,12 @@ Educational / personal research only. Test systems you own or are authorized to 
 
 | Doc | Purpose |
 |-----|---------|
+| [docs/README.md](docs/README.md) | Documentation index (Arabic-first) |
+| [USER-GUIDE-AR.md](docs/USER-GUIDE-AR.md) | Daily user guide (Arabic) |
+| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Architecture, dataflow, screens, stores |
+| [DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md) | Design tokens, typography, reading comfort |
+| [GAP-ANALYSIS.md](docs/GAP-ANALYSIS.md) | Has / needs / missing, priorities, GitHub sync + self-update |
 | [USAGE.md](docs/USAGE.md) | How to use + demo script |
-| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Technical structure |
 | [FEATURES.md](docs/FEATURES.md) | Feature checklist |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Contribution rules |
 | [SECURITY.md](SECURITY.md) | Security expectations |
