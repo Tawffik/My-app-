@@ -14,6 +14,7 @@ class ResearchState(
 ) {
     private val syncPrefs = ResearchSyncPrefs(context.applicationContext)
     private val dailyStore = DailyReadingStore(context.applicationContext)
+    private val ideaChainStore = IdeaChainStore(context.applicationContext)
 
     /** Daily Reading study state (persisted; see [DailyReadingStore]). */
     var dailyDoneIds by mutableStateOf(dailyStore.doneIds())
@@ -143,6 +144,29 @@ class ResearchState(
         val ids = plan.ordered.map { it.item.id }
         if (ids.isNotEmpty() && ids != snapshot) dailyStore.saveQueue(dayKey, ids)
         return plan
+    }
+
+    /**
+     * Today's Idea Chains, auto-refreshed daily and whenever a sync changes
+     * the item pool (fingerprint), otherwise the stored chains are returned
+     * unchanged. Idempotent — safe to call from composition.
+     */
+    fun ideaChains(limit: Int = 5): List<IdeaChain> {
+        val dayKey = java.time.LocalDate.now().toString()
+        if (!IdeaChaining.shouldRefresh(
+                ideaChainStore.storedDayKey(), ideaChainStore.storedFingerprint(),
+                dayKey, items
+            )
+        ) {
+            return ideaChainStore.today()
+        }
+        val previous = ideaChainStore.history().filter { it.dayKey != dayKey }
+        val chains = IdeaChaining.generate(
+            items, sourceStore.all(), dayKey = dayKey,
+            limit = limit, previous = previous
+        )
+        ideaChainStore.save(dayKey, IdeaChaining.fingerprint(items), chains)
+        return chains
     }
 
     fun toggleDailyDone(id: Long) {

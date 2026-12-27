@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.cyberos.app.data.BugBountyFinding
 import com.cyberos.app.data.DailyReadingPlan
+import com.cyberos.app.data.IdeaChain
 import com.cyberos.app.data.ReadingLighting
 import com.cyberos.app.data.ReadingTextSize
 import com.cyberos.app.data.ResearchItem
@@ -31,7 +32,9 @@ data class DailyBriefModel(
     /** Ranked Daily Reading study plan; null hides the section. */
     val dailyReading: DailyReadingPlan? = null,
     val readingTextSize: ReadingTextSize = ReadingTextSize.COMFORTABLE,
-    val readingLighting: ReadingLighting = ReadingLighting.SOFT_DARK
+    val readingLighting: ReadingLighting = ReadingLighting.SOFT_DARK,
+    /** Today's ranked Idea Chains (auto-refreshed daily). */
+    val ideaChains: List<IdeaChain> = emptyList()
 )
 
 @Composable
@@ -81,7 +84,8 @@ fun DailyBriefScreen(
                 onOpenItem = onOpenDailyItem,
                 onToggleDone = onToggleDailyDone,
                 onTextSize = onReadingTextSize,
-                onLighting = onReadingLighting
+                onLighting = onReadingLighting,
+                ideaChains = model.ideaChains
             )
             Spacer(Modifier.height(12.dp))
         }

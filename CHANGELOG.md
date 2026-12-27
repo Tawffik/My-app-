@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased (branch `feature/blogs-links`, not merged to main)
+
+- Daily Idea Chaining (2026-12-27): synced research/writeups/tips clustered by mechanism × surface and chained 2–3 into ranked, stored, testable hunt hypotheses (consumer cell, falsifier, smallest test, duplicate note) inside Daily Reading; deterministic local engine, auto-refresh daily/on sync, +8 unit tests (`data/IdeaChain.kt`).
 Status: 171 JVM unit tests pass. Nothing has run on a real device or emulator yet (the emulator workflow exists but its first run is unconfirmed).
 
 - Emulator smoke now navigates Resources, Blogs and Links and Target Radar and asserts text (`scripts/emu_navigate.sh`); first emulator run passed (monkey 300 events, 0 crashes) after fixing a workflow bug.
