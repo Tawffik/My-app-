@@ -26,12 +26,12 @@ fun CouncilScreen(state: CouncilState, progress: ProgressState, onOpenSettings: 
 
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            Text(Lang.t("Agent Council", "مجلس الوكلاء"), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+            Text(Lang.t("Agent Council", "Agent Council"), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
             IconButton(onClick = onOpenSettings) { Icon(Icons.Filled.Settings, contentDescription = null) }
         }
         Text(
             Lang.t("3 stages: analyst → critic → synthesizer. Same model, different roles. Untrusted injection.",
-                "٣ مراحل: محلل ← ناقد ← مُخلِّص. نفس الموديل بأدوار مختلفة."),
+                "٣ مراحل: محلل ← ناقد ← مُخلِّص. نفس الـ model بأدوار مختلفة."),
             style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(Modifier.height(12.dp))

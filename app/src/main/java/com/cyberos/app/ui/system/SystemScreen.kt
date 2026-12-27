@@ -47,7 +47,7 @@ fun SystemScreen(loaded: SystemRepository.Loaded, onBack: () -> Unit, onImported
 
     Scaffold(topBar = {
         TopAppBar(
-            title = { Text(Lang.t("System", "السيستم")) },
+            title = { Text(Lang.t("System", "System")) },
             navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, contentDescription = "Back") } },
             actions = {
                 IconButton(onClick = { picker.launch(arrayOf("application/json", "text/plain", "*/*")) }) {
@@ -59,7 +59,7 @@ fun SystemScreen(loaded: SystemRepository.Loaded, onBack: () -> Unit, onImported
         Column(Modifier.padding(pad).fillMaxSize()) {
             when (loaded.state) {
                 SystemFileState.TAMPERED -> Banner(Lang.t("The file no longer matches its pinned hash. Nothing from it is shown.", "الملف اتغيّر عن بصمته. مش هيتعرض منه حاجة."), true)
-                SystemFileState.EXPIRED -> Banner(Lang.t("Snapshot older than 72 h. Ask the harness for a new one.", "اللقطة أقدم من 72 ساعة. اطلب لقطة جديدة من الهارنس."), true)
+                SystemFileState.EXPIRED -> Banner(Lang.t("Snapshot older than 72 h. Ask the harness for a new one.", "اللقطة أقدم من 72 ساعة. اطلب لقطة جديدة من الـ harness."), true)
                 SystemFileState.STALE -> Banner(Lang.t("Snapshot older than 24 h.", "اللقطة أقدم من 24 ساعة."), false)
                 else -> {}
             }
@@ -84,14 +84,14 @@ fun SystemScreen(loaded: SystemRepository.Loaded, onBack: () -> Unit, onImported
                         items(s.endpoints, key = { "ep-" + it.name }) { ep -> EndpointRow(ep) }
                     }
                     if (s.notes.isNotBlank()) {
-                        item { SectionTitle(Lang.t("Notes from the harness", "ملاحظات من الهارنس")) }
+                        item { SectionTitle(Lang.t("Notes from the harness", "ملاحظات من الـ harness")) }
                         item { Text(s.notes, style = MaterialTheme.typography.bodySmall) }
                     }
                     item {
                         Text(
                             Lang.t(
                                 "Read-only: this board reports the pipeline. Starting or stopping a stage needs a running endpoint and a token, and neither exists yet.",
-                                "الشاشة دي بتقرا بس. تشغيل أو إيقاف أي مرحلة محتاج endpoint شغّال وتوكن، والاتنين لسه مش موجودين."
+                                "الشاشة دي بتقرا بس. تشغيل أو إيقاف أي مرحلة محتاج endpoint شغّال وtoken، والاتنين لسه مش موجودين."
                             ),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -179,7 +179,7 @@ private fun EmptyBoard(onPick: () -> Unit) {
         Text(
             Lang.t(
                 "No system snapshot. The harness writes system_snapshot.json; import it here.",
-                "مفيش لقطة سيستم. الهارنس بيكتب system_snapshot.json، استوردها من هنا."
+                "مفيش لقطة System. الـ harness بيكتب system_snapshot.json، استوردها من هنا."
             ),
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -204,15 +204,15 @@ private fun Banner(text: String, danger: Boolean) {
 }
 
 private fun stageTitle(id: String): String = when (id) {
-    "radar" -> Lang.t("Radar", "الرادار")
-    "scope" -> Lang.t("Scope", "السكوب")
-    "recon" -> Lang.t("Recon", "الريكون")
-    "bugbounty" -> Lang.t("Bug bounty CI", "باج باونتي سي آي")
-    "hunt" -> Lang.t("Hunt", "الهنت")
-    "artex" -> Lang.t("ARTEX", "أرتكس")
-    "report" -> Lang.t("Reports", "الريبورتات")
-    "skills" -> Lang.t("Skills", "السكيلز")
-    "knowledge" -> Lang.t("Knowledge", "النولدج")
+    "radar" -> Lang.t("Radar", "Radar")
+    "scope" -> Lang.t("Scope", "Scope")
+    "recon" -> Lang.t("Recon", "Recon")
+    "bugbounty" -> Lang.t("Bug Bounty CI", "Bug Bounty CI")
+    "hunt" -> Lang.t("Hunt", "Hunt")
+    "artex" -> Lang.t("ARTEX", "ARTEX")
+    "report" -> Lang.t("Reports", "Reports")
+    "skills" -> Lang.t("Skills", "Skills")
+    "knowledge" -> Lang.t("Knowledge", "Knowledge")
     else -> id
 }
 

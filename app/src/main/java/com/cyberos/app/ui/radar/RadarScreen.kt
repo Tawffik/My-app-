@@ -41,7 +41,7 @@ fun RadarScreen(loaded: RadarRepository.Loaded, onBack: () -> Unit, onImported: 
     val shown = remember(loaded, gate) { loaded.snapshot.targets.filter { gate == "all" || it.gate == gate } }
     Scaffold(topBar = {
         TopAppBar(
-            title = { Text(Lang.t("Target Radar", "رادار الأهداف")) },
+            title = { Text(Lang.t("Target Radar", "Target Radar")) },
             navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, contentDescription = "Back") } }
         )
     }) { pad ->
@@ -59,7 +59,7 @@ fun RadarScreen(loaded: RadarRepository.Loaded, onBack: () -> Unit, onImported: 
                     verticalArrangement = Arrangement.Center
                 ) {
                     Text(
-                        if (loaded.state == RadarState.TAMPERED) Lang.t("Nothing is shown from a file that fails its pinned hash. Import a fresh snapshot.", "مش هنعرض ملف بصمته غلط. استورد لقطة جديدة.") else Lang.t("No radar snapshot yet. Import radar_snapshot.json from the harness.", "مفيش لقطة رادار. استورد radar_snapshot.json من الهارنس."),
+                        if (loaded.state == RadarState.TAMPERED) Lang.t("Nothing is shown from a file that fails its pinned hash. Import a fresh snapshot.", "مش هنعرض ملف بصمته غلط. استورد لقطة جديدة.") else Lang.t("No radar snapshot yet. Import radar_snapshot.json from the harness.", "مفيش لقطة radar. استورد radar_snapshot.json من الـ harness."),
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(Modifier.height(16.dp))
@@ -68,7 +68,7 @@ fun RadarScreen(loaded: RadarRepository.Loaded, onBack: () -> Unit, onImported: 
                     }
                     if (importFailed) {
                         Text(
-                            Lang.t("That file was not a radar snapshot. Nothing was replaced.", "الملف ده مش لقطة رادار. محصلش تغيير."),
+                            Lang.t("That file was not a radar snapshot. Nothing was replaced.", "الملف ده مش لقطة radar. محصلش تغيير."),
                             style = MaterialTheme.typography.labelSmall,
                             color = CyberDangerText,
                             modifier = Modifier.padding(top = 8.dp)

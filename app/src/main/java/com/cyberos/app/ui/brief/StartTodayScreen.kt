@@ -90,10 +90,10 @@ fun StartTodayScreen(
         Spacer(Modifier.height(8.dp))
         StepCard(
             index = 3,
-            title = Lang.t("Capture a study note", "سجّل نوت دراسة"),
+            title = Lang.t("Capture a study note", "سجّل note دراسة"),
             detail = Lang.t("Use a template: Observation → Hypothesis → Validation", "استخدم قالب: ملاحظة → فرضية → تحقق"),
             done = 3 in stepDone,
-            actionLabel = Lang.t("Open Notes", "افتح النوتس"),
+            actionLabel = Lang.t("Open Notes", "افتح Notes"),
             onAction = {
                 mark(3)
                 onOpenNotes()
@@ -108,14 +108,14 @@ fun StartTodayScreen(
                 focusFinding != null ->
                     "${focusFinding.title}\n→ ${FindingNextAction.forStatus(focusFinding.status)}"
                 recentWriteup != null ->
-                    Lang.t("Read one writeup: ", "اقرأ رايت أب: ") + recentWriteup.title
+                    Lang.t("Read one writeup: ", "اقرأ writeup واحد: ") + recentWriteup.title
                 else ->
-                    Lang.t("No open finding — skim Research writeups", "مفيش finding — تصفّح الأبحاث")
+                    Lang.t("No open finding — skim Research writeups", "مفيش finding — تصفّح Research")
             },
             done = 4 in stepDone,
             actionLabel = when {
                 focusFinding != null -> Lang.t("Open finding", "افتح الـ finding")
-                else -> Lang.t("Open Research", "افتح الأبحاث")
+                else -> Lang.t("Open Research", "افتح Research")
             },
             onAction = {
                 mark(4)

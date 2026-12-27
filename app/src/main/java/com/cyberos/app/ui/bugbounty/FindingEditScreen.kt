@@ -78,7 +78,7 @@ fun FindingEditScreen(
             }.isSuccess
             Toast.makeText(
                 ctx,
-                if (ok) Lang.t("Report saved", "الريبورت اتحفظ") else Lang.t("Could not write the file", "مقدرتش أكتب الملف"),
+                if (ok) Lang.t("Report saved", "الـ report اتحفظ") else Lang.t("Could not write the file", "مقدرتش أكتب الملف"),
                 Toast.LENGTH_SHORT
             ).show()
         }
@@ -297,7 +297,7 @@ fun FindingEditScreen(
                 onClick = { showExport = true },
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text(Lang.t("Export report file", "صدّر الريبورت كملف"))
+                Text(Lang.t("Export report file", "صدّر الـ report كملف"))
             }
             if (onAiReview != null) {
                 Spacer(Modifier.height(8.dp))
@@ -319,16 +319,16 @@ fun FindingEditScreen(
     if (showExport) {
         AlertDialog(
             onDismissRequest = { showExport = false },
-            title = { Text(Lang.t("Export report", "صدّر الريبورت")) },
+            title = { Text(Lang.t("Export report", "صدّر الـ report")) },
             text = {
                 Column {
                     Text(
-                        Lang.t("The same report the app already builds, redacted and written as a file you can send.", "نفس الريبورت اللي الأب بيبنيه، متشال منه أي سر، ويتكتب ملف تقدر تبعته."),
+                        Lang.t("The same report the app already builds, redacted and written as a file you can send.", "نفس الـ report اللي التطبيق بيبنيه، متشال منه أي سر، ويتكتب ملف تقدر تبعته."),
                         style = MaterialTheme.typography.bodySmall
                     )
                     Spacer(Modifier.height(12.dp))
                     listOf(
-                        "md" to Lang.t("Markdown (.md)", "ماركداون (.md)"),
+                        "md" to Lang.t("Markdown (.md)", "Markdown (.md)"),
                         "html" to Lang.t("HTML page (.html)", "صفحة HTML (.html)"),
                         "txt" to Lang.t("Plain text (.txt)", "نص عادي (.txt)")
                     ).forEach { (ext, label) ->

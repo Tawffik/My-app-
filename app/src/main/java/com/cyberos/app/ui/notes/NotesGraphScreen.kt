@@ -46,7 +46,7 @@ fun NotesGraphScreen(
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, contentDescription = null) }
             Column(Modifier.weight(1f)) {
-                Text(Lang.t("Notes graph", "شبكة النوتس"), style = MaterialTheme.typography.titleLarge)
+                Text(Lang.t("Notes graph", "شبكة Notes"), style = MaterialTheme.typography.titleLarge)
                 Text(
                     "${notes.size} notes · ${edges.size} links · ${orphans.size} orphans",
                     style = MaterialTheme.typography.labelSmall,

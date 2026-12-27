@@ -77,7 +77,7 @@ fun SettingsScreen(
                     Lang.t(
                         "Full export: notes, cards, progress, tasks, research, bug bounty. " +
                             "Plaintext JSON (API key excluded) — store it somewhere private.",
-                        "تصدير كامل: نوتس، كروت، تقدم، مهام، أبحاث، باج باونتي."
+                        "تصدير كامل: Notes، كروت، تقدم، مهام، Research، Bug Bounty. JSON نصي (من غير API key) — خزّنه في مكان خاص."
                     ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant

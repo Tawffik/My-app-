@@ -20,6 +20,7 @@ import com.cyberos.app.ui.challenge.ChallengeScreen
 import com.cyberos.app.ui.focus.FocusScreen
 import com.cyberos.app.ui.home.HomeScreen
 import com.cyberos.app.ui.lang.Lang
+import com.cyberos.app.ui.lang.Terms
 import com.cyberos.app.ui.learning.*
 import com.cyberos.app.ui.methodology.*
 import com.cyberos.app.ui.notes.*
@@ -35,6 +36,7 @@ import com.cyberos.app.ui.links.ResourcesScreen
 import com.cyberos.app.ui.radar.RadarScreen
 import com.cyberos.app.ui.system.SystemScreen
 import com.cyberos.app.ui.home.HubOption
+import com.cyberos.app.ui.home.HubOrder
 import com.cyberos.app.ui.brief.DailyBriefScreen
 import com.cyberos.app.ui.brief.DailyBriefModel
 import com.cyberos.app.ui.brief.StartTodayScreen
@@ -199,13 +201,13 @@ fun CyberOSApp() {
                             selected = tab == 2,
                             onClick = { tab = 2 },
                             icon = { Icon(Icons.Filled.Search, contentDescription = null) },
-                            label = { Text(Lang.t("Research", "أبحاث")) }
+                            label = { Text(Lang.t(Terms.RESEARCH, Terms.RESEARCH)) }
                         )
                         NavigationBarItem(
                             selected = tab == 3,
                             onClick = { tab = 3 },
                             icon = { Icon(Icons.Filled.Edit, contentDescription = null) },
-                            label = { Text(Lang.t("Notes", "نوتس")) }
+                            label = { Text(Lang.t(Terms.NOTES, Terms.NOTES)) }
                         )
                         NavigationBarItem(
                             selected = tab == 4,
@@ -426,11 +428,15 @@ fun CyberOSApp() {
                         onOpenQuiz = { quizState.startMixed(); quizOpen = "mixed" },
                         onOpenChallenge = { challengeOpen = true },
                         onOpenBugBounty = { bbOpen = true },
-                        hubOptions = listOf(
-                            HubOption("blogs_links", Lang.t("Blogs and Links", "المدونات والروابط"), "${blogsLinks.entries.size} saved") { linksOpen = true },
-                            HubOption("radar", Lang.t("Target Radar", "رادار الأهداف"), "Authorized targets") { radarOpen = true },
-                            HubOption("system", Lang.t("System", "السيستم"), Lang.t("Stages and wiring", "المراحل والربط")) { systemOpen = true },
-                            HubOption("resources", Lang.t("Resources", "المصادر"), "${resources.entries.size} links") { resourcesOpen = true }
+                        // Hub order by importance (HubOrder): radar (targets/scope)
+                        // -> blogs_links (writeups/tips/tricks) -> resources -> system.
+                        hubOptions = HubOrder.sort(
+                            listOf(
+                                HubOption("radar", Lang.t(Terms.TARGET_RADAR, Terms.TARGET_RADAR), "Authorized targets") { radarOpen = true },
+                                HubOption("blogs_links", Lang.t(Terms.BLOGS_AND_LINKS, "Blogs والروابط"), "${blogsLinks.entries.size} saved") { linksOpen = true },
+                                HubOption("resources", Lang.t("Resources", "المصادر"), "${resources.entries.size} links") { resourcesOpen = true },
+                                HubOption("system", Lang.t(Terms.SYSTEM, Terms.SYSTEM), Lang.t("Stages and wiring", "المراحل والربط")) { systemOpen = true }
+                            )
                         ),
                         onOpenBrief = { briefOpen = true },
                         onStartToday = { startTodayOpen = true },
@@ -599,7 +605,7 @@ fun CyberOSApp() {
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             FilterChip(selected = aiMode == 0, onClick = { aiMode = 0 }, label = { Text(Lang.t("Chat", "محادثة")) })
-                            FilterChip(selected = aiMode == 1, onClick = { aiMode = 1 }, label = { Text(Lang.t("Council", "مجلس")) })
+                            FilterChip(selected = aiMode == 1, onClick = { aiMode = 1 }, label = { Text(Lang.t("Council", "Council")) })
                         }
                         Box(Modifier.weight(1f).fillMaxWidth()) {
                             if (aiMode == 0) {

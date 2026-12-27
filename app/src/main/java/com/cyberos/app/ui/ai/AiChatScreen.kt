@@ -39,7 +39,7 @@ fun AiChatScreen(state: AiState, archiveState: ChatArchiveState, onOpenSettings:
 
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            Text(Lang.t("AI Assistant", "المساعد"), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+            Text(Lang.t("AI Assistant", "AI Assistant"), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
             IconButton(onClick = { showArchive = !showArchive }, enabled = archiveState.list.isNotEmpty() || state.messages.isNotEmpty()) { Icon(Icons.Filled.Star, contentDescription = null) }
             IconButton(onClick = { state.clearChat() }, enabled = state.messages.isNotEmpty()) { Icon(Icons.Filled.Clear, contentDescription = null) }
             IconButton(onClick = onOpenSettings) { Icon(Icons.Filled.Settings, contentDescription = null) }
