@@ -71,6 +71,10 @@ fun CyberOSApp() {
     val researchSourceStore = remember { ResearchSourceStore(appCtx).also { it.ensureSeeded() } }
     val researchFetcher = remember { ResearchFetcher(researchSourceStore, researchItemStore) }
     val researchState = remember { ResearchState(researchItemStore, researchSourceStore, researchFetcher, appCtx) }
+    // One Daily Reading plan shared by Home hero + Daily Brief + Research.
+    val dailyPlan = remember(
+        researchState.items, researchState.dailyDoneIds, researchState.dailyLastOpenedId
+    ) { researchState.dailyPlan(10) }
     val bbProgramStore = remember { BugBountyProgramStore(appCtx) }
     val bbFindingStore = remember { BugBountyFindingStore(appCtx) }
     val bbAssetStore = remember { BugBountyAssetStore(appCtx) }
@@ -445,6 +449,12 @@ fun CyberOSApp() {
                         },
                         researchPulse = researchState.items.count {
                             System.currentTimeMillis() - it.publishedAt < 72L * 3600_000L
+                        },
+                        dailyDone = dailyPlan.doneCount,
+                        dailyTotal = dailyPlan.total,
+                        dailyResumeTitle = dailyPlan.resume?.item?.title ?: "",
+                        onResumeDaily = {
+                            dailyPlan.resume?.let { researchOpenId = it.item.id }
                         }
                     )
                     briefOpen -> DailyBriefScreen(
@@ -456,14 +466,24 @@ fun CyberOSApp() {
                             openFindings = bugBountyState.findings.filter {
                                 it.status !in listOf("Closed", "Resolved", "Duplicate", "N/A", "Submitted", "Triaged")
                             },
-                            recentWriteups = researchState.items.filter {
-                                it.category == "Bug Bounty" || it.tags.contains("writeup")
-                            }.take(8),
-                            aiSecurityItems = researchState.items.filter {
-                                it.category == "AI Security" ||
-                                    it.title.contains("LLM", true) ||
-                                    it.title.contains("prompt injection", true)
-                            }.take(8)
+                            // Ranked like Space, not storage order: see DailyReadingRank.
+                            dailyReading = dailyPlan,
+                            readingTextSize = researchState.readingTextSize,
+                            readingLighting = researchState.readingLighting,
+                            recentWriteups = DailyReadingRank.rankToday(
+                                researchState.items.filter {
+                                    it.category == "Bug Bounty" || it.tags.contains("writeup")
+                                },
+                                limit = 8
+                            ).map { it.item },
+                            aiSecurityItems = DailyReadingRank.rankToday(
+                                researchState.items.filter {
+                                    it.category == "AI Security" ||
+                                        it.title.contains("LLM", true) ||
+                                        it.title.contains("prompt injection", true)
+                                },
+                                limit = 8
+                            ).map { it.item }
                         ),
                         onBack = { briefOpen = false },
                         onReview = { briefOpen = false; reviewOpen = true },
@@ -477,7 +497,11 @@ fun CyberOSApp() {
                             tab = 4
                         },
                         onOpenNotes = { briefOpen = false; tab = 3 },
-                        onStartToday = { briefOpen = false; startTodayOpen = true }
+                        onStartToday = { briefOpen = false; startTodayOpen = true },
+                        onOpenDailyItem = { id -> briefOpen = false; researchOpenId = id },
+                        onToggleDailyDone = { id -> researchState.toggleDailyDone(id) },
+                        onReadingTextSize = { researchState.setReadingTextSize(it) },
+                        onReadingLighting = { researchState.setReadingLighting(it) }
                     )
                     tab == 1 && !overlayOpen -> LearningScreen(
                         progress = progressState,
@@ -532,6 +556,7 @@ fun CyberOSApp() {
                     researchOpenId != 0L -> ResearchDetailScreen(
                         state = researchState, id = researchOpenId,
                         onBack = { researchOpenId = 0L },
+                        onOpenItem = { id -> researchOpenId = id },
                         onAddFinding = { title, vuln, rid ->
                             researchOpenId = 0L
                             bbPrefillTitle = title

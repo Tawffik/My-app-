@@ -147,18 +147,43 @@ fun ResearchScreen(state: ResearchState, onOpenItem: (Long) -> Unit) {
         }
 
         val list = state.filtered()
-        if (list.isEmpty() && !state.refreshing) {
-            EmptyState(
-                Lang.t(
-                    "No research items yet — tap refresh to pull daily writeups.",
-                    "مفيش عناصر بحث لسه — اضغط تحديث لجلب الـ writeups اليومية."
+        LazyColumn(
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            contentPadding = PaddingValues(bottom = 16.dp)
+        ) {
+            // Daily Reading first: ranked study queue, resume, progress.
+            item(key = "daily-reading") {
+                DailyReadingSection(
+                    plan = remember(state.items, state.dailyDoneIds, state.dailyLastOpenedId) {
+                        state.dailyPlan(10)
+                    },
+                    textSize = state.readingTextSize,
+                    lighting = state.readingLighting,
+                    onOpenItem = onOpenItem,
+                    onToggleDone = { state.toggleDailyDone(it) },
+                    onTextSize = { state.setReadingTextSize(it) },
+                    onLighting = { state.setReadingLighting(it) }
                 )
-            )
-        } else {
-            LazyColumn(
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-                contentPadding = PaddingValues(bottom = 16.dp)
-            ) {
+            }
+            item(key = "feed-heading") {
+                Text(
+                    Lang.t(
+                        "All research (newest first)",
+                        "كل الأبحاث (الأحدث الأول)"
+                    ),
+                    style = MaterialTheme.typography.titleMedium
+                )
+            }
+            if (list.isEmpty() && !state.refreshing) {
+                item(key = "empty") {
+                    EmptyState(
+                        Lang.t(
+                            "No research items yet — tap refresh to pull daily writeups.",
+                            "مفيش عناصر بحث لسه — اضغط تحديث لجلب الـ writeups اليومية."
+                        )
+                    )
+                }
+            } else {
                 items(list, key = { it.id }) { item ->
                     ResearchCard(
                         item = item,

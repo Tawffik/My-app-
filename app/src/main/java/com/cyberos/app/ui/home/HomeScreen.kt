@@ -40,7 +40,12 @@ fun HomeScreen(
     onOpenResearch: () -> Unit = {},
     openFindingsCount: Int = 0,
     researchPulse: Int = 0,
-    hubOptions: List<HubOption> = emptyList()
+    hubOptions: List<HubOption> = emptyList(),
+    /** Daily Reading study progress shown on the hero card. */
+    dailyDone: Int = 0,
+    dailyTotal: Int = 0,
+    dailyResumeTitle: String = "",
+    onResumeDaily: () -> Unit = {}
 ) {
     LaunchedEffect(Unit) { progress.touchDay() }
     val hour = remember { LocalTime.now().hour }
@@ -93,9 +98,30 @@ fun HomeScreen(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onPrimaryContainer
                 )
+                if (dailyTotal > 0) {
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        Lang.t(
+                            "Daily Reading progress: $dailyDone/$dailyTotal done",
+                            "Daily Reading: خلصت $dailyDone من $dailyTotal"
+                        ) + if (dailyResumeTitle.isNotBlank()) {
+                            Lang.t(" · resume: ", " · كمّل من: ") + dailyResumeTitle
+                        } else {
+                            ""
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        maxLines = 2
+                    )
+                }
                 Spacer(Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = onStartToday) { Text(Lang.t("Start today", "ابدأ اليوم")) }
+                    if (dailyResumeTitle.isNotBlank()) {
+                        OutlinedButton(onClick = onResumeDaily) {
+                            Text(Lang.t("Resume reading", "كمّل القراءة"))
+                        }
+                    }
                     OutlinedButton(onClick = onOpenBrief) { Text(Lang.t("Brief", "Brief")) }
                 }
             }

@@ -12,9 +12,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.cyberos.app.data.BugBountyFinding
+import com.cyberos.app.data.DailyReadingPlan
+import com.cyberos.app.data.ReadingLighting
+import com.cyberos.app.data.ReadingTextSize
 import com.cyberos.app.data.ResearchItem
 import com.cyberos.app.learning.TopicData
 import com.cyberos.app.ui.lang.Lang
+import com.cyberos.app.ui.research.DailyReadingSection
 
 data class DailyBriefModel(
     val cardsDue: Int,
@@ -23,7 +27,11 @@ data class DailyBriefModel(
     val nextTopic: TopicData?,
     val openFindings: List<BugBountyFinding>,
     val recentWriteups: List<ResearchItem>,
-    val aiSecurityItems: List<ResearchItem>
+    val aiSecurityItems: List<ResearchItem>,
+    /** Ranked Daily Reading study plan; null hides the section. */
+    val dailyReading: DailyReadingPlan? = null,
+    val readingTextSize: ReadingTextSize = ReadingTextSize.COMFORTABLE,
+    val readingLighting: ReadingLighting = ReadingLighting.SOFT_DARK
 )
 
 @Composable
@@ -36,7 +44,11 @@ fun DailyBriefScreen(
     onOpenResearch: () -> Unit,
     onOpenAiTutor: () -> Unit,
     onOpenNotes: () -> Unit,
-    onStartToday: () -> Unit = {}
+    onStartToday: () -> Unit = {},
+    onOpenDailyItem: (Long) -> Unit = {},
+    onToggleDailyDone: (Long) -> Unit = {},
+    onReadingTextSize: (ReadingTextSize) -> Unit = {},
+    onReadingLighting: (ReadingLighting) -> Unit = {}
 ) {
     Column(
         Modifier
@@ -59,7 +71,20 @@ fun DailyBriefScreen(
             Text(Lang.t("Start today — focused loop", "ابدأ اليوم — حلقة مركّزة"))
         }
         Spacer(Modifier.height(12.dp))
-Spacer(Modifier.height(12.dp))
+
+        // Daily Reading first: the primary study source, ranked like Space.
+        model.dailyReading?.let { plan ->
+            DailyReadingSection(
+                plan = plan,
+                textSize = model.readingTextSize,
+                lighting = model.readingLighting,
+                onOpenItem = onOpenDailyItem,
+                onToggleDone = onToggleDailyDone,
+                onTextSize = onReadingTextSize,
+                onLighting = onReadingLighting
+            )
+            Spacer(Modifier.height(12.dp))
+        }
 
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp)) {
