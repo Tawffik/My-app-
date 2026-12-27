@@ -23,8 +23,10 @@ class ResearchSyncWorker(
         return try {
             val sourceStore = ResearchSourceStore(applicationContext).also { it.ensureSeeded() }
             val itemStore = ResearchItemStore(applicationContext)
-            val fetcher = ResearchFetcher(sourceStore, itemStore)
-            val added = fetcher.refreshAll()
+            val fetcher = ResearchFetcher(sourceStore, itemStore, SourceSyncStore(applicationContext))
+            val report = fetcher.refreshAllReport()
+            val added = report.added
+            if (!report.anySuccess && report.totalSources > 0) return Result.retry()
             ResearchSyncPrefs(applicationContext).markSuccess(added)
             if (added > 0) {
                 CyberNotifier.show(

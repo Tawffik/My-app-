@@ -34,6 +34,7 @@ import com.cyberos.app.ui.links.BlogsLinksScreen
 import com.cyberos.app.ui.links.ResourcesScreen
 import com.cyberos.app.ui.radar.RadarScreen
 import com.cyberos.app.ui.system.SystemScreen
+import com.cyberos.app.ui.library.SyncLibraryScreen
 import com.cyberos.app.ui.home.HubOption
 import com.cyberos.app.ui.brief.DailyBriefScreen
 import com.cyberos.app.ui.brief.DailyBriefModel
@@ -69,7 +70,9 @@ fun CyberOSApp() {
     val quizState = remember { QuizState() }
     val researchItemStore = remember { ResearchItemStore(appCtx) }
     val researchSourceStore = remember { ResearchSourceStore(appCtx).also { it.ensureSeeded() } }
-    val researchFetcher = remember { ResearchFetcher(researchSourceStore, researchItemStore) }
+    val sourceSyncStore = remember { SourceSyncStore(appCtx) }
+    val localLibraryStore = remember { LocalLibraryStore(appCtx) }
+    val researchFetcher = remember { ResearchFetcher(researchSourceStore, researchItemStore, sourceSyncStore) }
     val researchState = remember { ResearchState(researchItemStore, researchSourceStore, researchFetcher, appCtx) }
     // One Daily Reading plan shared by Home hero + Daily Brief + Research.
     val dailyPlan = remember(
@@ -113,6 +116,7 @@ fun CyberOSApp() {
     val resources = remember { ResourcesRepository(appCtx).load() }
     var radarOpen by rememberSaveable { mutableStateOf(false) }
     var systemOpen by rememberSaveable { mutableStateOf(false) }
+    var libraryOpen by rememberSaveable { mutableStateOf(false) }
     var radarReloadKey by remember { mutableStateOf(0) }
     var systemReloadKey by remember { mutableStateOf(0) }
     val blogsLinks = remember { BlogsLinksRepository(appCtx).load() }
@@ -132,7 +136,7 @@ fun CyberOSApp() {
     val overlayOpen = editingId != 0L || notesGraphOpen || openTopicId.isNotEmpty() ||
         methListOpen || methOpenId != 0L || aiSettingsOpen || settingsOpen || graphOpen ||
         taskEditId != 0L || projectOpenId != 0L || searchOpen || focusOpen ||
-        cardGenOpen || quizOpen != null || challengeOpen || researchOpenId != 0L || bbOpen || linksOpen || resourcesOpen || radarOpen || systemOpen || bbFindingId != 0L || bbProgramId != 0L || bbChecklistOpen || bbAssetsProgramId != 0L || briefOpen || reviewOpen || tasksOpen || startTodayOpen
+        cardGenOpen || quizOpen != null || challengeOpen || researchOpenId != 0L || bbOpen || linksOpen || resourcesOpen || radarOpen || systemOpen || libraryOpen || bbFindingId != 0L || bbProgramId != 0L || bbChecklistOpen || bbAssetsProgramId != 0L || briefOpen || reviewOpen || tasksOpen || startTodayOpen
 
     // System BACK pops the visible overlay instead of finishing the activity.
     // The order mirrors the display chain below: the first true branch is what
@@ -159,6 +163,7 @@ fun CyberOSApp() {
             linksOpen -> linksOpen = false
             radarOpen -> radarOpen = false
             systemOpen -> systemOpen = false
+            libraryOpen -> libraryOpen = false
             briefOpen -> briefOpen = false
             reviewOpen -> reviewOpen = false
             tasksOpen -> tasksOpen = false
@@ -418,6 +423,13 @@ fun CyberOSApp() {
                         onBack = { systemOpen = false },
                         onImported = { systemReloadKey++ }
                     )
+                    libraryOpen -> SyncLibraryScreen(
+                        researchState = researchState,
+                        sourceStore = researchSourceStore,
+                        syncStore = sourceSyncStore,
+                        libraryStore = localLibraryStore,
+                        onBack = { libraryOpen = false }
+                    )
                     tab == 0 && !overlayOpen -> HomeScreen(
                         progress = progressState, cardStore = cardStore,
                         tasks = taskState.tasks,
@@ -434,7 +446,8 @@ fun CyberOSApp() {
                             HubOption("blogs_links", Lang.t("Blogs and Links", "المدونات والروابط"), "${blogsLinks.entries.size} saved") { linksOpen = true },
                             HubOption("radar", Lang.t("Target Radar", "رادار الأهداف"), "Authorized targets") { radarOpen = true },
                             HubOption("system", Lang.t("System", "السيستم"), Lang.t("Stages and wiring", "المراحل والربط")) { systemOpen = true },
-                            HubOption("resources", Lang.t("Resources", "المصادر"), "${resources.entries.size} links") { resourcesOpen = true }
+                            HubOption("resources", Lang.t("Resources", "المصادر"), "${resources.entries.size} links") { resourcesOpen = true },
+                            HubOption("sync_library", Lang.t("Sync & Library", "المزامنة والمكتبة"), "${localLibraryStore.all().size} local · offline") { libraryOpen = true }
                         ),
                         onOpenBrief = { briefOpen = true },
                         onStartToday = { startTodayOpen = true },
@@ -500,8 +513,8 @@ fun CyberOSApp() {
                         onStartToday = { briefOpen = false; startTodayOpen = true },
                         onOpenDailyItem = { id -> briefOpen = false; researchOpenId = id },
                         onToggleDailyDone = { id -> researchState.toggleDailyDone(id) },
-                        onReadingTextSize = { researchState.setReadingTextSize(it) },
-                        onReadingLighting = { researchState.setReadingLighting(it) }
+                        onReadingTextSize = { researchState.updateReadingTextSize(it) },
+                        onReadingLighting = { researchState.updateReadingLighting(it) }
                     )
                     tab == 1 && !overlayOpen -> LearningScreen(
                         progress = progressState,

@@ -23,7 +23,13 @@ Offline-first JSON under app private storage: notes, research, bug bounty entiti
 2. Fetch RSS/Atom, MARKDOWN lists, or LINKLIST archives  
 3. Categorize + vuln type + dedupe  
 4. One-time curated writeup seed  
-5. `ResearchSyncWorker` (~6h)  
+5. `ResearchSyncWorker` (~6h)
+6. Incremental cache (`SourceSync.kt`): conditional GET + SHA-256 body checksum per source; 304/unchanged skips parsing, failures keep cached items and record per-source error state (`source_sync.json`)
+
+## Sync & local library
+
+- `SelfUpdate.kt`: public GitHub Releases check for Tawffik/My-app- (version compare, APK asset/digest validation, cached offline answer, no silent install).
+- `LocalLibrary.kt` + `ui/library/SyncLibraryScreen.kt`: SAF picker import of local video/audio/course files by reference (persisted read permission, no copy/upload), metadata + validation, progress/resume via built-in VideoView. Detail: [SYNC-AND-LOCAL-LIBRARY.md](SYNC-AND-LOCAL-LIBRARY.md).  
 
 ## Learning model
 

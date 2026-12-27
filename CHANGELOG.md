@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased (branch `muse/cyberos-sync-upload-20261227`, base daily-reading 9404c37)
+- Sync & Library (Home): incremental source sync with ETag/Last-Modified + SHA-256 checksum cache (unchanged feeds skip parsing, failures keep offline cache, per-source error state); GitHub Releases self-update check (version/APK/digest validation, cached offline answer, owner-confirmed install); local video/course library via SAF picker (reference only, no upload/cloud, metadata + type/size/path validation, progress/resume). Docs: `docs/SYNC-AND-LOCAL-LIBRARY.md` incl. has/needs/missing vs bounty workflow. Also fixed a pre-existing compile break in base daily-reading 9404c37: `ResearchState.setReadingTextSize/setReadingLighting` clashed with the property setters (JVM signature) — renamed to `updateReading*` with callers updated.
+
 ## Unreleased (branch `feature/blogs-links`, not merged to main)
 Status: 171 JVM unit tests pass. Nothing has run on a real device or emulator yet (the emulator workflow exists but its first run is unconfirmed).
 

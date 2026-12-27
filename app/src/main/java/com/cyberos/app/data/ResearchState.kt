@@ -35,6 +35,9 @@ class ResearchState(
     var lastError by mutableStateOf<String?>(null)
     var lastSyncAt by mutableStateOf(syncPrefs.lastSuccessAt())
         private set
+    /** Last incremental-sync outcome (changed/unchanged/failed per source). */
+    var lastSyncReport by mutableStateOf<SyncReport?>(null)
+        private set
 
     init {
         try { itemStore.seedCuratedIfNeeded() } catch (_: Exception) {}
@@ -65,8 +68,11 @@ class ResearchState(
         refreshing = true
         lastError = null
         try {
-            val added = fetcher.refreshAll()
-            syncPrefs.markSuccess(added)
+            val report = fetcher.refreshAllReport()
+            lastSyncReport = report
+            // Only a sync where at least one source answered counts as success;
+            // an all-failed (offline) run must not reset the stale clock.
+            if (report.anySuccess) syncPrefs.markSuccess(report.added)
             refresh()
         } catch (_: Exception) {
             lastError = Lang.t(
@@ -149,12 +155,12 @@ class ResearchState(
         dailyDoneIds = dailyStore.setDone(id, id !in dailyDoneIds)
     }
 
-    fun setReadingTextSize(size: ReadingTextSize) {
+    fun updateReadingTextSize(size: ReadingTextSize) {
         readingTextSize = size
         dailyStore.setTextSize(size)
     }
 
-    fun setReadingLighting(lighting: ReadingLighting) {
+    fun updateReadingLighting(lighting: ReadingLighting) {
         readingLighting = lighting
         dailyStore.setLighting(lighting)
     }

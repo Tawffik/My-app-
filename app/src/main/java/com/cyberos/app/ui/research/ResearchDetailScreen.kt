@@ -142,7 +142,7 @@ fun ResearchDetailScreen(
             ReadingTextSize.values().forEach { size ->
                 FilterChip(
                     selected = textSize == size,
-                    onClick = { state.setReadingTextSize(size) },
+                    onClick = { state.updateReadingTextSize(size) },
                     label = { Text(size.labelEn) }
                 )
             }
@@ -160,7 +160,7 @@ fun ResearchDetailScreen(
             ReadingLighting.values().forEach { option ->
                 FilterChip(
                     selected = state.readingLighting == option,
-                    onClick = { state.setReadingLighting(option) },
+                    onClick = { state.updateReadingLighting(option) },
                     label = {
                         Text(
                             if (Lang.current == "ar") {

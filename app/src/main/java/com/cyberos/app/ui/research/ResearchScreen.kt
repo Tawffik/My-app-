@@ -161,8 +161,8 @@ fun ResearchScreen(state: ResearchState, onOpenItem: (Long) -> Unit) {
                     lighting = state.readingLighting,
                     onOpenItem = onOpenItem,
                     onToggleDone = { state.toggleDailyDone(it) },
-                    onTextSize = { state.setReadingTextSize(it) },
-                    onLighting = { state.setReadingLighting(it) }
+                    onTextSize = { state.updateReadingTextSize(it) },
+                    onLighting = { state.updateReadingLighting(it) }
                 )
             }
             item(key = "feed-heading") {
