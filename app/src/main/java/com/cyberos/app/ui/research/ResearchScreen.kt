@@ -170,7 +170,7 @@ fun ResearchScreen(state: ResearchState, onOpenItem: (Long) -> Unit) {
                 Text(
                     Lang.t(
                         "All research (newest first)",
-                        "كل الأبحاث (الأحدث الأول)"
+                        "كل Research (الأحدث الأول)"
                     ),
                     style = MaterialTheme.typography.titleMedium
                 )

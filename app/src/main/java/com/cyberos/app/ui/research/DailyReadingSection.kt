@@ -83,7 +83,7 @@ fun DailyReadingSection(
                 Text(
                     Lang.t(
                         "No reading yet — refresh Research to pull today's feeds.",
-                        "مفيش قراءة لسه — حدّث Research عشان تجيب فيدز النهاردة."
+                        "مفيش قراءة لسه — حدّث Research عشان تجيب feeds النهاردة."
                     ),
                     color = colors.muted,
                     style = MaterialTheme.typography.bodyMedium

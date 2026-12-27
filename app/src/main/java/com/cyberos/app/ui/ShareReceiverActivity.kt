@@ -35,7 +35,7 @@ class ShareReceiverActivity : Activity() {
                 if (already) {
                     Toast.makeText(
                         this,
-                        Lang.t("Already in CyberOS Research", "موجود أصلًا في أبحاث CyberOS"),
+                        Lang.t("Already in CyberOS Research", "موجود أصلًا في CyberOS Research"),
                         Toast.LENGTH_SHORT
                     ).show()
                     finish()
