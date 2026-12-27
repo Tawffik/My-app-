@@ -16,8 +16,11 @@ class ResearchItemStore(context: Context) {
 
     @Synchronized
     fun addAll(items: List<ResearchItem>) {
-        items.forEach { cache.add(it) }
-        while (cache.size > 800) { cache.removeAt(0) }
+        // Dedupe by link (share-flood / refetch) and evict oldest
+        // non-bookmarked first so flooding cannot evict bookmarks.
+        cache.addAll(ResearchItemCap.filterNewByLink(items, cache))
+        val capped = ResearchItemCap.evict(cache, 800)
+        cache.clear(); cache.addAll(capped)
         persist()
     }
 
@@ -125,7 +128,8 @@ class ResearchItemStore(context: Context) {
         }
         if (toAdd.isEmpty() && !updated) return
         if (toAdd.isNotEmpty()) cache.addAll(toAdd)
-        while (cache.size > 1200) cache.removeAt(0)
+        val capped = ResearchItemCap.evict(cache, 1200)
+        cache.clear(); cache.addAll(capped)
         persist()
     }
 

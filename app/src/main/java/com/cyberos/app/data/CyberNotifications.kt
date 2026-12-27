@@ -31,6 +31,8 @@ object CyberNotificationChannels {
             NotificationChannel(DIGEST, "Daily digest", NotificationManager.IMPORTANCE_DEFAULT),
             NotificationChannel(BUG_BOUNTY, "Bug Bounty", NotificationManager.IMPORTANCE_DEFAULT)
         )
+        // Bodies can carry finding titles: keep them off the lock screen.
+        channels.forEach { it.lockscreenVisibility = android.app.Notification.VISIBILITY_PRIVATE }
         channels.forEach { nm.createNotificationChannel(it) }
     }
 }
@@ -53,6 +55,11 @@ object CyberNotifier {
             launch,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
+        val publicVersion = NotificationCompat.Builder(context, channelId)
+            .setSmallIcon(android.R.drawable.ic_menu_info_details)
+            .setContentTitle("CyberOS")
+            .setContentText("New update")
+            .build()
         val notif = NotificationCompat.Builder(context, channelId)
             .setSmallIcon(android.R.drawable.ic_menu_info_details)
             .setContentTitle(title)
@@ -61,6 +68,8 @@ object CyberNotifier {
             .setContentIntent(pi)
             .setAutoCancel(true)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+            .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+            .setPublicVersion(publicVersion)
             .build()
         try {
             NotificationManagerCompat.from(context).notify(notificationId, notif)

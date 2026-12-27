@@ -49,5 +49,12 @@ class ApiKeyVault(context: Context) {
         } catch (_: Exception) { null }
     }
 
-    fun wipe() { prefs.edit().clear().apply() }
+    fun wipe() {
+        prefs.edit().clear().apply()
+        // Delete the Keystore key too, or a later save reuses the same key
+        // material the owner asked to remove.
+        try {
+            KeyStore.getInstance("AndroidKeyStore").apply { load(null) }.deleteEntry(alias)
+        } catch (_: Exception) { }
+    }
 }

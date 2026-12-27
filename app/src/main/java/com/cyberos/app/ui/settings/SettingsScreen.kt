@@ -75,7 +75,8 @@ fun SettingsScreen(
                 Text(Lang.t("Data & Backup", "البيانات"), style = MaterialTheme.typography.titleMedium)
                 Text(
                     Lang.t(
-                        "Full export: notes, cards, progress, tasks, research, bug bounty.",
+                        "Full export: notes, cards, progress, tasks, research, bug bounty. " +
+                            "Plaintext JSON (API key excluded) — store it somewhere private.",
                         "تصدير كامل: نوتس، كروت، تقدم، مهام، أبحاث، باج باونتي."
                     ),
                     style = MaterialTheme.typography.bodySmall,

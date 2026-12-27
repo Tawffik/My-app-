@@ -8,6 +8,32 @@ object Redactor {
         var count = 0
         var out = text
 
+        // PEM private-key blocks first: the body is base64 lines that the
+        // narrower patterns below would only partially catch.
+        val pemRe = Regex("(?s)-----BEGIN [A-Z ]*PRIVATE KEY-----.*?-----END [A-Z ]*PRIVATE KEY-----")
+        count += pemRe.findAll(out).count()
+        out = pemRe.replace(out, "[REDACTED:PRIVATE-KEY]")
+
+        // Cookie / Set-Cookie header lines carry session tokens.
+        val cookieRe = Regex("(?im)^\\s*(set-cookie|cookie)\\s*:.*$")
+        count += cookieRe.findAll(out).count()
+        out = cookieRe.replace(out) { m -> m.groupValues[1] + ": [REDACTED]" }
+
+        // Well-known provider token shapes.
+        val providerRe = Regex(
+            "\\b(?:ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|glpat-[A-Za-z0-9_-]{16,}" +
+                "|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{20,}|xox[baprs]-[A-Za-z0-9-]{10,})\\b"
+        )
+        count += providerRe.findAll(out).count()
+        out = providerRe.replace(out, "[REDACTED]")
+
+        // Secret-bearing URL query parameters (?token=..., &api_key=...).
+        val queryRe = Regex(
+            "(?i)([?&](?:access_token|api[_-]?key|apikey|token|secret|password|auth|sig|signature|key)=)[^&\\s\"']+"
+        )
+        count += queryRe.findAll(out).count()
+        out = queryRe.replace(out) { m -> m.groupValues[1] + "[REDACTED]" }
+
         val keyRe = Regex("\\b(?:sk|gsk|rk|xai|rsk)[-_][A-Za-z0-9_-]{16,}\\b")
         count += keyRe.findAll(out).count()
         out = keyRe.replace(out, "[REDACTED]")
@@ -24,7 +50,7 @@ object Redactor {
         count += jwtRe.findAll(out).count()
         out = jwtRe.replace(out, "[REDACTED:JWT]")
 
-        val labeledRe = Regex("(?i)\\b(api[_-]?key|apikey|secret|token|password|passwd|client[_-]?secret)\\b\\s*[:=]\\s*\"?([^\\s,\"']{6,})")
+        val labeledRe = Regex("(?i)\\b(api[_-]?key|apikey|secret|token|password|passwd|client[_-]?secret)\\b\\s*[:=]\\s*\"?(?!\\[REDACTED)([^\\s,\"']{6,})")
         count += labeledRe.findAll(out).count()
         out = labeledRe.replace(out) { m -> m.groupValues[1] + "=[REDACTED]" }
 

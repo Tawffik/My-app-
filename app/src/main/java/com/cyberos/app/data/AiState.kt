@@ -71,12 +71,12 @@ class AiState(
             return
         }
 
-        var ctx = pendingContext
+        var ctx = AiHistory.capContext(pendingContext)
         pendingContext = null
         if (ctx == null && messages.isEmpty()) {
             val hits = MiniRag.retrieve(q, ragSource())
             if (hits.isNotEmpty()) {
-                ctx = hits.joinToString("\n\n") { n -> "[${n.title}]\n${n.body}" }
+                ctx = AiHistory.capContext(hits.joinToString("\n\n") { n -> "[${n.title}]\n${n.body}" })
                 val titles = hits.joinToString(", ") { it.title.ifBlank { "Untitled" } }
                 ragNotice = Lang.t("🧠 Added ${hits.size} notes: $titles", "🧠 ضمّت ${hits.size} ملاحظات: $titles")
             }
@@ -93,11 +93,14 @@ class AiState(
         messages = messages + AiChatMessage("user", q)
         if (currentChatTitle == null) currentChatTitle = q.take(40)
 
-        val apiHistory = when {
-            rctx != null -> messages.dropLast(1) + AiChatMessage(
+        // Prior turns are stored as typed; redact every one at send time or
+        // a secret hidden on turn 1 is replayed in clear on turn 2.
+        val prior = AiHistory.redactHistory(messages.dropLast(1))
+        val apiHistory = if (rctx != null) {
+            prior + AiChatMessage(
                 "user", RagSanitizer.contextBlock("user_notes", rctx.text) + "\n\n" + rq.text)
-            rq.found > 0 -> messages.dropLast(1) + AiChatMessage("user", rq.text)
-            else -> messages
+        } else {
+            prior + AiChatMessage("user", rq.text)
         }
 
         val sys = if (ctx != null) mode.prompt + " " + RagSanitizer.GUARD else mode.prompt

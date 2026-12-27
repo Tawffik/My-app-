@@ -1,6 +1,8 @@
 package com.cyberos.app.github
 
+import com.cyberos.app.data.BoundedRead
 import org.json.JSONObject
+import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 
@@ -21,7 +23,12 @@ class UrlConnectionTransport : HttpTransport {
         headers.forEach { (k, v) -> c.setRequestProperty(k, v) }
         if (body != null) { c.doOutput = true; c.outputStream.use { it.write(body.toByteArray()) } }
         val code = c.responseCode
-        val bytes = (if (code in 200..299) c.inputStream else c.errorStream)?.use { it.readBytes() } ?: ByteArray(0)
+        // Hard stream cap (artifact limit + slack): metadata size claims
+        // are not trusted to bound memory.
+        val stream = if (code in 200..299) c.inputStream else c.errorStream
+        val bytes = if (stream == null) ByteArray(0) else stream.use {
+            BoundedRead.bytes(it, GitHubApi.MAX_RESPONSE_BYTES)
+        } ?: throw IOException("response too large")
         return HttpResult(code, bytes, c.getHeaderField("Location"))
     }
 }
@@ -42,8 +49,21 @@ class GitHubApi(
 ) {
     private val base = "https://api.github.com"
 
+    companion object {
+        const val MAX_RESPONSE_BYTES = 26 * 1024 * 1024
+        const val MAX_ARTIFACT_BYTES = 25L * 1024 * 1024
+        const val MAX_API_BYTES = 5 * 1024 * 1024
+    }
+
+    init {
+        // Owner becomes a URL path segment: validate it like the repo, or
+        // "../" in the owner traverses the API path.
+        require(Regex("^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$").matches(owner)) { "bad owner name" }
+    }
+
     private fun repoPath(repo: String): String {
         require(Regex("^[A-Za-z0-9._-]{1,100}$").matches(repo)) { "bad repo name" }
+        require(repo != "." && repo != ".." && !repo.contains("..")) { "bad repo name" }
         return "$base/repos/$owner/$repo"
     }
 
@@ -54,6 +74,7 @@ class GitHubApi(
             "X-GitHub-Api-Version" to "2022-11-28", "User-Agent" to "CyberOS-app"
         ), body)
         if (r.code !in 200..299 && !(allowRedirect && r.code == 302)) throw GitHubError(r.code, "GitHub ${r.code} for $method ${url.removePrefix(base)}")
+        if (r.body.size > MAX_API_BYTES && !allowRedirect) throw GitHubError(413, "response too large")
         return r
     }
 
@@ -87,14 +108,19 @@ class GitHubApi(
     /** Artifacts over 25 MB are refused: this runs on a phone and the triage only needs small result files. */
     fun downloadArtifact(repo: String, a: ArtifactRef): ByteArray {
         if (a.expired) throw GitHubError(410, "artifact expired")
-        if (a.sizeBytes > 25L * 1024 * 1024) throw GitHubError(413, "artifact too large for on-device triage")
+        if (a.sizeBytes > MAX_ARTIFACT_BYTES) throw GitHubError(413, "artifact too large for on-device triage")
         val first = call("GET", "${repoPath(repo)}/actions/artifacts/${a.id}/zip", allowRedirect = true)
-        if (first.code != 302) return first.body
+        if (first.code != 302) {
+            if (first.body.size > MAX_ARTIFACT_BYTES) throw GitHubError(413, "artifact too large for on-device triage")
+            return first.body
+        }
         // The signed blob URL is on another host: fetch it WITHOUT the GitHub token.
         val loc = first.location ?: throw GitHubError(502, "redirect without location")
         if (!loc.startsWith("https://")) throw GitHubError(502, "refusing non-https redirect")
         val second = http.request("GET", loc, mapOf("User-Agent" to "CyberOS-app"), null)
         if (second.code !in 200..299) throw GitHubError(second.code, "artifact blob ${second.code}")
+        // The blob host can lie about size: enforce the cap on actual bytes.
+        if (second.body.size > MAX_ARTIFACT_BYTES) throw GitHubError(413, "artifact too large for on-device triage")
         return second.body
     }
 

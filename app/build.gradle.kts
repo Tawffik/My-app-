@@ -16,6 +16,12 @@ android {
     }
 
     buildTypes {
+        // The published APK is the debug build type; it must not be
+        // debuggable or anyone with the device + adb run-as can read all
+        // app files (notes, findings, vault ciphertext).
+        debug {
+            isDebuggable = false
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true

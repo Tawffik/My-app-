@@ -982,7 +982,7 @@
 {
 "section": "extended-sources",
 "title": "disclose.io",
-"url": "http://disclose.io",
+"url": "https://disclose.io",
 "note": "[09 — طريقة الفلترة قبل اعتماد أي مصدر جديد] — **A \\| قاعدة بيانات منصات إفصاح ومكافآت** — كتالوج مفتوح ومجتمعي من مشروع disclose.io، مع تغييرات يمكن مراجعتها في GitHub. أضفه كمصدر لصيانة قائمة المنصا",
 "source": "Notion Sources Library / data repo",
 "status": "ok",

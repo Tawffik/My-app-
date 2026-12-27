@@ -28,6 +28,19 @@ class ShareReceiverActivity : Activity() {
             val parsed = ShareTextParser.parse(sharedText, sharedSubject)
             if (parsed.url.isNotBlank()) {
                 val store = ResearchItemStore(applicationContext)
+                val already = store.all().any {
+                    com.cyberos.app.data.ResearchItemCap.normalizeLink(it.link) ==
+                        com.cyberos.app.data.ResearchItemCap.normalizeLink(parsed.url)
+                }
+                if (already) {
+                    Toast.makeText(
+                        this,
+                        Lang.t("Already in CyberOS Research", "موجود أصلًا في أبحاث CyberOS"),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    finish()
+                    return
+                }
                 val now = System.currentTimeMillis()
                 store.addAll(
                     listOf(
