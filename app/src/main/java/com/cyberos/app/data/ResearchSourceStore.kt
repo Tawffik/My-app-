@@ -9,6 +9,7 @@ class ResearchSourceStore(context: Context) {
 
     private val file: File = File(context.filesDir, "research_sources.json")
     private var cache: MutableList<ResearchSource> = load()
+    @Synchronized fun reloadFromDisk() { cache = load() }
 
     fun all(): List<ResearchSource> = cache.sortedBy { it.name }
     fun enabled(): List<ResearchSource> = cache.filter { it.enabled }
@@ -136,7 +137,7 @@ class ResearchSourceStore(context: Context) {
 
     private fun persist() {
         try {
-            file.writeText(toJson())
+            file.writeTextAtomic(toJson())
         } catch (_: Exception) {
         }
     }

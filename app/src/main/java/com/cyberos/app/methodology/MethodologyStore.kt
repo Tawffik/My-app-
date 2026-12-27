@@ -1,5 +1,7 @@
 package com.cyberos.app.methodology
 
+import com.cyberos.app.data.writeTextAtomic
+
 import android.content.Context
 import com.cyberos.app.data.JsonCodec
 import java.io.File
@@ -8,6 +10,7 @@ class MethodologyStore(context: Context) {
 
     private val file: File = File(context.filesDir, "methodologies.json")
     private var cache: MutableList<Methodology> = load()
+    @Synchronized fun reloadFromDisk() { cache = load() }
 
     fun all(): List<Methodology> = cache.sortedByDescending { it.updatedAt }
     fun get(id: Long): Methodology? = cache.firstOrNull { it.id == id }
@@ -51,7 +54,7 @@ class MethodologyStore(context: Context) {
         persist()
     }
 
-    private fun persist() { try { file.writeText(toJson()) } catch (_: Exception) { } }
+    private fun persist() { try { file.writeTextAtomic(toJson()) } catch (_: Exception) { } }
     private fun load(): MutableList<Methodology> {
         if (!file.exists()) return mutableListOf()
         return try { JsonCodec.parseMethodologies(file.readText()).toMutableList() } catch (_: Exception) { mutableListOf() }

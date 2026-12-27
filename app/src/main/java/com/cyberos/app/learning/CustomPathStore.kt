@@ -1,5 +1,7 @@
 package com.cyberos.app.learning
 
+import com.cyberos.app.data.writeTextAtomic
+
 import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
@@ -11,6 +13,7 @@ import java.io.File
 class CustomPathStore(context: Context) {
     private val file = File(context.filesDir, "custom_learning_paths.json")
     private var cache: MutableList<PathData> = load()
+    @Synchronized fun reloadFromDisk() { cache = load() }
 
     fun all(): List<PathData> = cache.toList()
 
@@ -85,7 +88,7 @@ class CustomPathStore(context: Context) {
                         .put("topics", topics)
                 )
             }
-            file.writeText(arr.toString())
+            file.writeTextAtomic(arr.toString())
         } catch (_: Exception) {
         }
     }

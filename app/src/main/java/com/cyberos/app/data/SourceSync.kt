@@ -197,6 +197,7 @@ object SourceSyncLogic {
 class SourceSyncStore(context: Context) {
     private val file = File(context.filesDir, FILE_NAME)
     private var cache: MutableMap<Long, SourceSyncState> = load()
+    @Synchronized fun reloadFromDisk() { cache = load() }
 
     fun all(): List<SourceSyncState> = cache.values.sortedBy { it.sourceId }
     fun get(sourceId: Long): SourceSyncState? = cache[sourceId]

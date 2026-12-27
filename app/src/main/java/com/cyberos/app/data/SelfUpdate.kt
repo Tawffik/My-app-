@@ -39,7 +39,7 @@ data class UpdateCheck(
 
 object SelfUpdateLogic {
     const val REPO = "Tawffik/My-app-"
-    const val LATEST_RELEASE_API = "https://api.github.com/repos/$REPO/releases/latest"
+    const val LATEST_RELEASE_API = "https://api.github.com/repos/$REPO/releases?per_page=20"
     private const val RELEASE_PAGE_PREFIX = "https://github.com/$REPO/releases/"
     private const val DOWNLOAD_PREFIX = "https://github.com/$REPO/releases/download/"
     const val MAX_APK_BYTES = 500L * 1024 * 1024
@@ -126,6 +126,27 @@ object SelfUpdateLogic {
         null
     }
 
+    /**
+     * Parse the releases list (newest first from GitHub) and return the
+     * highest-version release with a valid APK, INCLUDING pre-releases.
+     * /releases/latest excludes pre-releases, and every CyberOS build is
+     * published as a pre-release, so latest-only could never see an update.
+     */
+    fun parseReleaseList(json: String): ReleaseInfo? = try {
+        val arr = org.json.JSONArray(json)
+        var best: ReleaseInfo? = null
+        for (i in 0 until arr.length()) {
+            val item = arr.optJSONObject(i) ?: continue
+            val r = parseRelease(item.toString()) ?: continue
+            val cur = best
+            if (cur == null || (compareVersions(r.version, cur.version) ?: 0) > 0) best = r
+        }
+        best
+    } catch (_: Exception) {
+        // Single-object payload (older cached shape) still parses.
+        parseRelease(json)
+    }
+
     fun encodeRelease(r: ReleaseInfo): String = JSONObject().apply {
         put("tag", r.tag); put("version", r.version); put("name", r.name)
         put("htmlUrl", r.htmlUrl); put("publishedAt", r.publishedAt)
@@ -187,7 +208,7 @@ class SelfUpdateChecker(context: Context) {
                         ?: UpdateCheck(null, false, true, now, "No cached release yet")
                     resp.isSuccessful -> {
                         val body = resp.body?.string().orEmpty()
-                        val release = SelfUpdateLogic.parseRelease(body)
+                        val release = SelfUpdateLogic.parseReleaseList(body)
                         if (release == null) {
                             cached(currentVersion)?.copy(error = "Latest release has no valid APK asset")
                                 ?: UpdateCheck(null, false, false, now, "Latest release has no valid APK asset")

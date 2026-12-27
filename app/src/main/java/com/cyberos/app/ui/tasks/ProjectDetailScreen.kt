@@ -48,7 +48,7 @@ fun ProjectDetailScreen(
 
         Spacer(Modifier.height(10.dp))
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedTextField(value = newTask, onValueChange = { newTask = it }, modifier = Modifier.weight(1f), placeholder = { Text("...") }, singleLine = true)
+            OutlinedTextField(value = newTask, onValueChange = { newTask = it }, modifier = Modifier.weight(1f), placeholder = { Text(Lang.t("New task", "مهمة جديدة")) }, singleLine = true)
             Button(onClick = {
                 taskState.upsert(-1L, newTask, "", TaskFields.TODO, TaskFields.MEDIUM, id, null)
                 newTask = ""
@@ -64,7 +64,7 @@ fun ProjectDetailScreen(
                         val wasDone = t.status == TaskFields.DONE
                         taskState.toggleDone(t.id)
                         if (!wasDone) progress.addXp(5)
-                    }, { })
+                    }, { taskState.delete(t.id) })
                 }
             }
         }

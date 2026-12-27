@@ -51,7 +51,8 @@ fun DailyBriefScreen(
     onOpenDailyItem: (Long) -> Unit = {},
     onToggleDailyDone: (Long) -> Unit = {},
     onReadingTextSize: (ReadingTextSize) -> Unit = {},
-    onReadingLighting: (ReadingLighting) -> Unit = {}
+    onReadingLighting: (ReadingLighting) -> Unit = {},
+    onOpenFinding: (Long) -> Unit = {}
 ) {
     Column(
         Modifier
@@ -62,9 +63,9 @@ fun DailyBriefScreen(
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, contentDescription = null) }
             Column(Modifier.weight(1f)) {
-                Text(Lang.t("Daily Brief", "Daily Brief"), style = MaterialTheme.typography.headlineSmall)
+                Text(Lang.t("Daily Brief", "Daily Brief — ملخص اليوم"), style = MaterialTheme.typography.headlineSmall)
                 Text(
-                    Lang.t("Learn · Research · Practice · Document", "Learn · Research · Practice · Document"),
+                    Lang.t("Learn · Research · Practice · Document", "تعلّم · Research · تدرّب · وثّق"),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -92,27 +93,27 @@ fun DailyBriefScreen(
 
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp)) {
-                Text(Lang.t("Today’s Focus", "Today’s Focus"), style = MaterialTheme.typography.titleMedium)
+                Text(Lang.t("Today’s Focus", "تركيز النهاردة"), style = MaterialTheme.typography.titleMedium)
                 Spacer(Modifier.height(8.dp))
-                FocusRow("1", Lang.t("Review flashcards", "Review flashcards"), "${model.cardsDue} due") {
+                FocusRow("1", Lang.t("Review flashcards", "راجع الـ flashcards"), "${model.cardsDue} due") {
                     onReview()
                 }
                 FocusRow(
                     "2",
-                    Lang.t("Continue learning", "Continue learning"),
-                    model.nextTopic?.title ?: Lang.t("All topics complete", "All topics complete")
+                    Lang.t("Continue learning", "كمّل تعلّم"),
+                    model.nextTopic?.title ?: Lang.t("All topics complete", "كل المواضيع خلصت")
                 ) {
                     model.nextTopic?.let { onOpenTopic(it.id) }
                 }
                 FocusRow(
                     "3",
-                    Lang.t("Findings needing attention", "Findings needing attention"),
+                    Lang.t("Findings needing attention", "Findings محتاجة انتباه"),
                     "${model.openFindings.size} open"
                 ) { onOpenBugBounty() }
                 FocusRow(
                     "4",
-                    Lang.t("AI Security session", "AI Security session"),
-                    Lang.t("Tutor mode", "Tutor mode")
+                    Lang.t("AI Security session", "جلسة AI Security"),
+                    Lang.t("Tutor mode", "وضع المدرّب")
                 ) { onOpenAiTutor() }
             }
         }
@@ -120,7 +121,7 @@ fun DailyBriefScreen(
 
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp)) {
-                Text(Lang.t("Progress", "Progress"), style = MaterialTheme.typography.titleMedium)
+                Text(Lang.t("Progress", "التقدم"), style = MaterialTheme.typography.titleMedium)
                 Spacer(Modifier.height(6.dp))
                 Text(
                     "Streak ${model.streak} · XP ${model.xp} · Cards due ${model.cardsDue}",
@@ -132,36 +133,36 @@ fun DailyBriefScreen(
         Spacer(Modifier.height(12.dp))
 
         if (model.openFindings.isNotEmpty()) {
-            SectionTitle(Lang.t("Open findings", "Open findings"))
+            SectionTitle(Lang.t("Open findings", "Findings مفتوحة"))
             model.openFindings.take(5).forEach { f ->
-                ListCard(f.title, "${f.status} · ${f.vulnerabilityType}") { onOpenBugBounty() }
+                ListCard(f.title, "${f.status} · ${f.vulnerabilityType}") { onOpenFinding(f.id) }
             }
             Spacer(Modifier.height(8.dp))
         }
 
         if (model.recentWriteups.isNotEmpty()) {
-            SectionTitle(Lang.t("Recent writeups", "Recent writeups"))
+            SectionTitle(Lang.t("Recent writeups", "أحدث writeups"))
             model.recentWriteups.take(5).forEach { w ->
-                ListCard(w.title, w.vulnerabilityType.ifBlank { w.category }) { onOpenResearch() }
+                ListCard(w.title, w.vulnerabilityType.ifBlank { w.category }) { onOpenDailyItem(w.id) }
             }
             Spacer(Modifier.height(8.dp))
         }
 
         if (model.aiSecurityItems.isNotEmpty()) {
-            SectionTitle(Lang.t("AI Security pulse", "AI Security pulse"))
+            SectionTitle(Lang.t("AI Security pulse", "نبض AI Security"))
             model.aiSecurityItems.take(5).forEach { w ->
-                ListCard(w.title, "AI Security") { onOpenResearch() }
+                ListCard(w.title, "AI Security") { onOpenDailyItem(w.id) }
             }
             Spacer(Modifier.height(8.dp))
         }
 
         Spacer(Modifier.height(8.dp))
         Button(onClick = onOpenNotes, modifier = Modifier.fillMaxWidth()) {
-            Text(Lang.t("Write a structured note", "Write a structured note"))
+            Text(Lang.t("Write a structured note", "اكتب note منظمة"))
         }
         Spacer(Modifier.height(8.dp))
         OutlinedButton(onClick = onOpenBugBounty, modifier = Modifier.fillMaxWidth()) {
-            Text(Lang.t("Open Bug Bounty Workspace", "Open Bug Bounty Workspace"))
+            Text(Lang.t("Open Bug Bounty Workspace", "افتح Bug Bounty Workspace"))
         }
         Spacer(Modifier.height(24.dp))
     }

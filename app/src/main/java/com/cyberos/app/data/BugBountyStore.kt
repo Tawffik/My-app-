@@ -11,6 +11,7 @@ import java.io.File
 class BugBountyProgramStore(context: Context) {
     private val file = File(context.filesDir, "bb_programs.json")
     private var cache: MutableList<BugBountyProgram> = load()
+    @Synchronized fun reloadFromDisk() { cache = load() }
 
     fun all(): List<BugBountyProgram> = cache.sortedByDescending { it.createdAt }
     fun get(id: Long): BugBountyProgram? = cache.firstOrNull { it.id == id }
@@ -39,7 +40,7 @@ class BugBountyProgramStore(context: Context) {
                     put("active", p.active); put("createdAt", p.createdAt)
                 })
             }
-            file.writeText(a.toString())
+            file.writeTextAtomic(a.toString())
         } catch (_: Exception) {
         }
     }
@@ -74,6 +75,7 @@ class BugBountyProgramStore(context: Context) {
 class BugBountyFindingStore(context: Context) {
     private val file = File(context.filesDir, "bb_findings.json")
     private var cache: MutableList<BugBountyFinding> = load()
+    @Synchronized fun reloadFromDisk() { cache = load() }
 
     fun all(): List<BugBountyFinding> = cache.sortedByDescending { it.updatedAt }
     fun get(id: Long): BugBountyFinding? = cache.firstOrNull { it.id == id }
@@ -96,7 +98,7 @@ class BugBountyFindingStore(context: Context) {
 
     private fun persist() {
         try {
-            file.writeText(BugBountyFindingCodec.listToJson(cache))
+            file.writeTextAtomic(BugBountyFindingCodec.listToJson(cache))
         } catch (_: Exception) {
         }
     }
@@ -252,6 +254,7 @@ class BugBountyState(
 class BugBountyAssetStore(context: Context) {
     private val file = File(context.filesDir, "bb_assets.json")
     private var cache: MutableList<BugBountyAsset> = load()
+    @Synchronized fun reloadFromDisk() { cache = load() }
 
     fun all(): List<BugBountyAsset> = cache.sortedByDescending { it.createdAt }
     fun forProgram(programId: Long): List<BugBountyAsset> =
@@ -282,7 +285,7 @@ class BugBountyAssetStore(context: Context) {
                     put("createdAt", a.createdAt)
                 })
             }
-            file.writeText(arr.toString())
+            file.writeTextAtomic(arr.toString())
         } catch (_: Exception) {
         }
     }

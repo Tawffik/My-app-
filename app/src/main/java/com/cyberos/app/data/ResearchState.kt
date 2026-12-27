@@ -78,7 +78,7 @@ class ResearchState(
         } catch (_: Exception) {
             lastError = Lang.t(
                 "Could not refresh research — check connection.",
-                "تعذر تحديث الأبحاث — تحقق من الاتصال."
+                "تعذر تحديث Research — تحقق من الاتصال."
             )
         } finally {
             refreshing = false
@@ -115,6 +115,7 @@ class ResearchState(
                     it.category == "Bug Bounty" ||
                     BugBountyFilters.looksLikeWriteup(it.title, it.summary)
             }
+            "Bookmarks" -> items.filter { it.bookmarked }
             "Curated" -> items.filter {
                 it.tags.contains("curated") || it.author.contains("Curated", ignoreCase = true)
             }
@@ -200,6 +201,7 @@ class ResearchState(
     companion object {
         val CATEGORIES = listOf(
             "Writeups",
+            "Bookmarks",
             "Curated",
             "Tips",
             "Bug Bounty",

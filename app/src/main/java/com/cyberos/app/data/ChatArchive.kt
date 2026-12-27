@@ -20,6 +20,7 @@ class ChatArchiveStore(context: Context) {
 
     private val file: File = File(context.filesDir, "chats.json")
     private var cache: MutableList<ChatArchive> = load()
+    @Synchronized fun reloadFromDisk() { cache = load() }
 
     fun all(): List<ChatArchive> = cache.sortedByDescending { it.createdAt }
     fun get(id: Long): ChatArchive? = cache.firstOrNull { it.id == id }
@@ -50,7 +51,7 @@ class ChatArchiveStore(context: Context) {
                     })
                 })
             }
-            file.writeText(a.toString())
+            file.writeTextAtomic(a.toString())
         } catch (_: Exception) { }
     }
 

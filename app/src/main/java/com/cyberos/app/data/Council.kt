@@ -18,6 +18,7 @@ class CouncilStore(context: Context) {
 
     private val file: File = File(context.filesDir, "council.json")
     private var cache: MutableList<CouncilSession> = load()
+    @Synchronized fun reloadFromDisk() { cache = load() }
 
     fun all(): List<CouncilSession> = cache.sortedByDescending { it.createdAt }
     fun nextId(): Long = (cache.maxOfOrNull { it.id } ?: 0L) + 1L
@@ -34,7 +35,7 @@ class CouncilStore(context: Context) {
                     put("critic", s.critic); put("synthesis", s.synthesis); put("createdAt", s.createdAt)
                 })
             }
-            file.writeText(a.toString())
+            file.writeTextAtomic(a.toString())
         } catch (_: Exception) { }
     }
 

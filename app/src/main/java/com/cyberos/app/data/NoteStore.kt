@@ -7,6 +7,7 @@ class NoteStore(context: Context) {
 
     private val file: File = File(context.filesDir, "notes.json")
     private var cache: MutableList<Note> = load()
+    @Synchronized fun reloadFromDisk() { cache = load() }
 
     fun all(): List<Note> = cache.sortedByDescending { it.updatedAt }
     fun get(id: Long): Note? = cache.firstOrNull { it.id == id }
@@ -30,7 +31,7 @@ class NoteStore(context: Context) {
         persist()
     }
 
-    private fun persist() { try { file.writeText(toJson()) } catch (_: Exception) { } }
+    private fun persist() { try { file.writeTextAtomic(toJson()) } catch (_: Exception) { } }
     private fun load(): MutableList<Note> {
         if (!file.exists()) return mutableListOf()
         return try { JsonCodec.parseNotes(file.readText()).toMutableList() } catch (_: Exception) { mutableListOf() }

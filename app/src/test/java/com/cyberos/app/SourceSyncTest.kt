@@ -156,6 +156,18 @@ class SourceSyncTest {
         assertNull(SelfUpdateLogic.parseRelease("""{"tag_name":"v9","html_url":"https://github.com/Tawffik/My-app-/releases/tag/v9","assets":[]}"""))
     }
 
+    @Test fun parseReleaseListPicksHighestIncludingPrerelease() {
+        // GitHub list is newest-first; every CyberOS build is a pre-release,
+        // so /releases/latest would miss it. Highest version must win.
+        val older = releaseJson().replace("v1.2.0", "v1.1.2").replace("1.2.0", "1.1.2")
+        val newer = releaseJson()
+        val r = SelfUpdateLogic.parseReleaseList("[$older,$newer]")
+        assertNotNull(r)
+        assertEquals("1.2.0", r!!.version)
+        assertNull(SelfUpdateLogic.parseReleaseList("[]"))
+        assertNull(SelfUpdateLogic.parseReleaseList("not json"))
+    }
+
     @Test fun verifyChecksum() {
         val sha = SourceSyncLogic.sha256Hex("apk-bytes")
         assertTrue(SelfUpdateLogic.verifyChecksum("apk-bytes".toByteArray(), sha))

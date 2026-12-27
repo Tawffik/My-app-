@@ -208,6 +208,7 @@ object LocalLibraryLogic {
 class LocalLibraryStore(context: Context) {
     private val file = File(context.filesDir, FILE_NAME)
     private var cache: MutableList<LocalMediaItem> = load()
+    @Synchronized fun reloadFromDisk() { cache = load() }
 
     fun all(): List<LocalMediaItem> = LocalLibraryLogic.sortLibrary(cache)
     fun get(id: Long): LocalMediaItem? = cache.firstOrNull { it.id == id }

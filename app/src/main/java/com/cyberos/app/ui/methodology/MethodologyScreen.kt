@@ -75,7 +75,7 @@ fun MethodologyListScreen(state: MethodologyState, onBack: () -> Unit, onOpen: (
         AlertDialog(
             onDismissRequest = { deleteTarget = null },
             title = { Text(Lang.t("Delete?", "حذف؟")) },
-            text = { Text("...") },
+            text = { Text(Lang.t("This cannot be undone.", "مش هيترجع بعد الحذف.")) },
             confirmButton = {
                 TextButton(onClick = {
                     deleteTarget?.let { state.delete(it.id) }
@@ -149,7 +149,7 @@ fun MethodologyEditScreen(state: MethodologyState, id: Long, progress: ProgressS
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
             title = { Text(Lang.t("Delete all?", "حذف الكل؟")) },
-            text = { Text("...") },
+            text = { Text(Lang.t("This cannot be undone.", "مش هيترجع بعد الحذف.")) },
             confirmButton = {
                 TextButton(onClick = { state.delete(id); confirmDelete = false; onBack() }) {
                     Text(Lang.t("Delete", "حذف"), color = MaterialTheme.colorScheme.error)
