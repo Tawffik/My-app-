@@ -13,6 +13,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.cyberos.app.data.DailyReadingPlan
+import com.cyberos.app.data.IdeaChain
 import com.cyberos.app.data.ReadingLighting
 import com.cyberos.app.data.ReadingTextSize
 import com.cyberos.app.ui.lang.Lang
@@ -48,7 +49,9 @@ fun DailyReadingSection(
     onToggleDone: (Long) -> Unit,
     onTextSize: (ReadingTextSize) -> Unit,
     onLighting: (ReadingLighting) -> Unit,
-    showOptions: Boolean = true
+    showOptions: Boolean = true,
+    /** Today's ranked Idea Chains; empty hides the chaining block. */
+    ideaChains: List<IdeaChain> = emptyList()
 ) {
     val colors = readingColors(lighting)
     Card(
@@ -85,6 +88,7 @@ fun DailyReadingSection(
                     color = colors.muted,
                     style = MaterialTheme.typography.bodyMedium
                 )
+                IdeaChainsBlock(ideaChains, colors, onOpenItem)
                 return@Column
             }
 
@@ -251,6 +255,98 @@ fun DailyReadingSection(
                 }
                 HorizontalDivider(color = colors.muted.copy(alpha = 0.25f))
             }
+
+            IdeaChainsBlock(ideaChains, colors, onOpenItem)
+        }
+    }
+}
+
+/**
+ * Idea Chaining block inside Daily Reading: today's ranked 2–3 item chains
+ * (auto-refreshed daily / on sync, stored). Each chain is a testable hunt
+ * hypothesis with consumer cell, falsifier, smallest test, duplicate note.
+ */
+@Composable
+private fun IdeaChainsBlock(
+    chains: List<IdeaChain>,
+    colors: ReadingColors,
+    onOpenItem: (Long) -> Unit
+) {
+    if (chains.isEmpty()) return
+    Spacer(Modifier.height(16.dp))
+    HorizontalDivider(color = colors.muted.copy(alpha = 0.4f))
+    Spacer(Modifier.height(12.dp))
+    Text(
+        Lang.t(
+            "Idea Chaining — today's hunt hypotheses",
+            "Idea Chaining — فرضيات hunt النهاردة"
+        ),
+        style = MaterialTheme.typography.titleMedium,
+        color = colors.text
+    )
+    Text(
+        Lang.t(
+            "2–3 synced writeups/tips chained by mechanism × surface, ranked, " +
+                "refreshed daily. Each chain names its consumer cell, falsifier " +
+                "and smallest test — kill it cheap or hunt it.",
+            "كل chain بتربط ٢–٣ writeups/tips بـ mechanism × surface، مرتبة " +
+                "وبتتجدد يوميًا، ومعاها consumer cell و falsifier وأصغر اختبار."
+        ),
+        style = MaterialTheme.typography.bodySmall,
+        color = colors.muted
+    )
+    chains.forEach { chain ->
+        Spacer(Modifier.height(12.dp))
+        Text(
+            "#${chain.rank} · ${chain.score}/100 · ${chain.mechanism} × ${chain.surface}",
+            style = MaterialTheme.typography.labelLarge,
+            color = colors.text
+        )
+        chain.itemIds.zip(chain.itemTitles).forEach { (id, title) ->
+            Text(
+                "→ $title",
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.text,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { onOpenItem(id) }
+                    .padding(vertical = 2.dp)
+            )
+        }
+        Text(
+            if (Lang.current == "ar") chain.hypothesisAr else chain.hypothesis,
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.muted
+        )
+        Text(
+            Lang.t("Consumer cell: ", "Consumer cell (الخلية المستهلكة): ") +
+                chain.consumerCell,
+            style = MaterialTheme.typography.labelSmall,
+            color = colors.muted
+        )
+        Text(
+            Lang.t("Falsifier: ", "Falsifier (إمتى تتنفي): ") + chain.falsifier,
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.muted
+        )
+        Text(
+            Lang.t("Smallest test: ", "أصغر اختبار: ") + chain.smallestTest,
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.muted
+        )
+        Text(
+            chain.duplicateNote,
+            style = MaterialTheme.typography.labelSmall,
+            color = colors.muted
+        )
+        if (chain.reasons.isNotEmpty()) {
+            Text(
+                chain.reasons.joinToString(" · "),
+                style = MaterialTheme.typography.labelSmall,
+                color = colors.muted
+            )
         }
     }
 }

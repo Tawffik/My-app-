@@ -15,6 +15,8 @@
 - Sync & Library (Home): incremental source sync with ETag/Last-Modified + SHA-256 checksum cache (unchanged feeds skip parsing, failures keep offline cache, per-source error state); GitHub Releases self-update check (version/APK/digest validation, cached offline answer, owner-confirmed install); local video/course library via SAF picker (reference only, no upload/cloud, metadata + type/size/path validation, progress/resume). Docs: `docs/SYNC-AND-LOCAL-LIBRARY.md` incl. has/needs/missing vs bounty workflow. Also fixed a pre-existing compile break in base daily-reading 9404c37: `ResearchState.setReadingTextSize/setReadingLighting` clashed with the property setters (JVM signature) — renamed to `updateReading*` with callers updated.
 
 ## Unreleased (branch `feature/blogs-links`, not merged to main)
+
+- Daily Idea Chaining (2026-12-27): synced research/writeups/tips clustered by mechanism × surface and chained 2–3 into ranked, stored, testable hunt hypotheses (consumer cell, falsifier, smallest test, duplicate note) inside Daily Reading; deterministic local engine, auto-refresh daily/on sync, +8 unit tests (`data/IdeaChain.kt`).
 Status: 171 JVM unit tests pass. Nothing has run on a real device or emulator yet (the emulator workflow exists but its first run is unconfirmed).
 
 - Emulator smoke now navigates Resources, Blogs and Links and Target Radar and asserts text (`scripts/emu_navigate.sh`); first emulator run passed (monkey 300 events, 0 crashes) after fixing a workflow bug.

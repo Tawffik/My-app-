@@ -80,6 +80,8 @@ fun CyberOSApp() {
     val dailyPlan = remember(
         researchState.items, researchState.dailyDoneIds, researchState.dailyLastOpenedId
     ) { researchState.dailyPlan(10) }
+    // Idea Chains auto-refresh daily / on sync (stored; see IdeaChaining).
+    val ideaChains = remember(researchState.items) { researchState.ideaChains() }
     val bbProgramStore = remember { BugBountyProgramStore(appCtx) }
     val bbFindingStore = remember { BugBountyFindingStore(appCtx) }
     val bbAssetStore = remember { BugBountyAssetStore(appCtx) }
@@ -489,6 +491,7 @@ fun CyberOSApp() {
                             dailyReading = dailyPlan,
                             readingTextSize = researchState.readingTextSize,
                             readingLighting = researchState.readingLighting,
+                            ideaChains = ideaChains,
                             recentWriteups = DailyReadingRank.rankToday(
                                 researchState.items.filter {
                                     it.category == "Bug Bounty" || it.tags.contains("writeup")
