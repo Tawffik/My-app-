@@ -12,7 +12,7 @@ package com.cyberos.app.ui.home
  * so adding a hub option never silently jumps it to the front.
  */
 object HubOrder {
-    val ORDER: List<String> = listOf("radar", "blogs_links", "resources", "system")
+    val ORDER: List<String> = listOf("radar", "blogs_links", "sync_library", "resources", "system")
 
     fun rank(id: String): Int {
         val i = ORDER.indexOf(id)

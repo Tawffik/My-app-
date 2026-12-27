@@ -53,9 +53,9 @@ class TerminologyNavTest {
             opt("future_a"), opt("future_b")
         )
         assertEquals(
-            listOf("radar", "blogs_links", "resources", "system", "future_a", "future_b"),
+            listOf("radar", "blogs_links", "sync_library", "resources", "system", "future_a", "future_b"),
             HubOrder.sort(shuffled).map { it.id }
         )
-        assertEquals(listOf("radar", "blogs_links", "resources", "system"), HubOrder.ORDER)
+        assertEquals(listOf("radar", "blogs_links", "sync_library", "resources", "system"), HubOrder.ORDER)
     }
 }
