@@ -41,7 +41,12 @@ object Backup {
         "custom_learning_paths.json",
         "chats.json",
         "council.json",
-        "notes.json"
+        "notes.json",
+        // Sync validators/checksums + local library metadata/progress.
+        // Library URIs are device-scoped: after a restore on another device
+        // the entries remain as a record but files must be re-picked.
+        "source_sync.json",
+        "local_library.json"
     )
 
     fun export(

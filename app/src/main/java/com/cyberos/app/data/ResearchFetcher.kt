@@ -6,12 +6,22 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.util.concurrent.TimeUnit
 
+/**
+ * Incremental research sync.
+ *
+ * Each source is fetched with its cached validators (ETag / Last-Modified).
+ * A 304, or a 200 whose SHA-256 matches the last processed body, skips
+ * parsing and merging entirely. A changed body is parsed and only genuinely
+ * new items (by the existing deduper) are added. Any failure — offline,
+ * HTTP error, oversized or empty body — leaves the cached items untouched
+ * and is recorded per source in [SourceSyncStore] instead of being
+ * swallowed, so the UI can show what actually happened.
+ */
 class ResearchFetcher(
     private val sourceStore: ResearchSourceStore,
-    private val itemStore: ResearchItemStore
+    private val itemStore: ResearchItemStore,
+    private val syncStore: SourceSyncStore? = null
 ) {
-    // Redirects are followed manually so a feed cannot bounce the fetcher
-    // to http:// or an internal URL (sources are backup-importable).
     private val http = OkHttpClient.Builder()
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(25, TimeUnit.SECONDS)
@@ -19,89 +29,153 @@ class ResearchFetcher(
         .followSslRedirects(false)
         .build()
 
-    companion object {
-        const val MAX_BODY_BYTES = 5 * 1024 * 1024
-        const val MAX_ITEMS = 200
-        const val MAX_REDIRECTS = 5
-    }
+    /** Back-compat: number of new items added. */
+    suspend fun refreshAll(): Int = refreshAllReport().added
 
-    suspend fun refreshAll(): Int = withContext(Dispatchers.IO) {
+    suspend fun refreshAllReport(): SyncReport = withContext(Dispatchers.IO) {
+        val sources = sourceStore.enabled()
         var added = 0
-        sourceStore.enabled().forEach { source -> added += refreshSource(source) }
-        added
+        var changed = 0
+        var unchanged = 0
+        var failed = 0
+        for (source in sources) {
+            when (val outcome = refreshSource(source)) {
+                is Outcome.Changed -> { changed++; added += outcome.added }
+                Outcome.Unchanged -> unchanged++
+                Outcome.Failed -> failed++
+            }
+        }
+        SyncReport(
+            added = added,
+            changedSources = changed,
+            unchangedSources = unchanged,
+            failedSources = failed,
+            totalSources = sources.size
+        )
     }
 
-    private fun refreshSource(source: ResearchSource): Int {
-        // Source URLs can arrive via backup import: https-only, or the
-        // fetcher becomes a request-forgery primitive against http/internal
-        // addresses.
-        if (!UrlPolicy.isHttpsUrl(source.url)) return 0
+    private sealed class Outcome {
+        data class Changed(val added: Int) : Outcome()
+        object Unchanged : Outcome()
+        object Failed : Outcome()
+    }
+
+    private fun refreshSource(source: ResearchSource): Outcome {
+        // Pentest fix: source URLs can arrive via backup import; https-only
+        // or the fetcher is a request-forgery primitive. Redirects are not
+        // followed (followRedirects=false); a 3xx keeps cache as failure.
+        if (!UrlPolicy.isHttpsUrl(source.url.trim())) {
+            syncStore?.put(SourceSyncLogic.afterFailure(syncStore?.get(source.id), source.id, source.url, "Non-https source refused", System.currentTimeMillis()))
+            return Outcome.Failed
+        }
+        val now = System.currentTimeMillis()
+        val state = syncStore?.get(source.id)
         return try {
-            val body = fetchBounded(source.url.trim()) ?: return 0
-            if (body.isBlank()) return 0
+            val builder = Request.Builder()
+                .url(source.url.trim())
+                .header("User-Agent", "CyberOS-Research/1.0")
+            SourceSyncLogic.conditionalHeaders(state, source.url)
+                .forEach { (k, v) -> builder.header(k, v) }
 
-            val parsed: List<RssAtomParser.ParsedItem> = when (source.type.uppercase()) {
-                "MARKDOWN" -> parseMarkdownWriteups(body, source.name)
-                "LINKLIST" -> parseLinkList(body, source.name)
-                else -> RssAtomParser.parse(body)
-            }
+            http.newCall(builder.build()).execute().use { resp ->
+                val etag = resp.header("ETag") ?: ""
+                val lastModified = resp.header("Last-Modified") ?: ""
+                // Do not read a body we already know is unchanged/absent.
+                val bodyBytes: ByteArray? = if (resp.code == 304) null else resp.body?.let { BoundedRead.bytes(it.byteStream(), (SourceSyncLogic.MAX_BODY_BYTES + 1).toInt()) }
 
-            val now = System.currentTimeMillis()
-            var nextId = itemStore.nextId()
-            val existing = itemStore.all()
-            val candidates = parsed.take(MAX_ITEMS).map { p ->
-                val category = when (source.category) {
-                    "Bug Bounty", "Tips", "AI Security", "Web Security", "Authentication" -> source.category
-                    else -> ResearchCategorizer.categorize(p.title, p.summary)
+                when (SourceSyncLogic.decide(state, resp.code, bodyBytes)) {
+                    SourceSyncLogic.Decision.NOT_MODIFIED,
+                    SourceSyncLogic.Decision.UNCHANGED_CHECKSUM -> {
+                        syncStore?.put(
+                            SourceSyncLogic.afterUnchanged(
+                                state, source.id, source.url, etag, lastModified, now
+                            )
+                        )
+                        Outcome.Unchanged
+                    }
+                    SourceSyncLogic.Decision.ERROR_KEEP_CACHE,
+                    SourceSyncLogic.Decision.EMPTY_KEEP_CACHE -> {
+                        val why = when {
+                            resp.code !in 200..299 && resp.code != 304 -> "HTTP ${resp.code}"
+                            (bodyBytes?.size ?: 0) > SourceSyncLogic.MAX_BODY_BYTES -> "Body too large"
+                            else -> "Empty response"
+                        }
+                        syncStore?.put(
+                            SourceSyncLogic.afterFailure(state, source.id, source.url, why, now)
+                        )
+                        Outcome.Failed
+                    }
+                    SourceSyncLogic.Decision.CHANGED -> {
+                        val body = String(bodyBytes!!, Charsets.UTF_8)
+                        val added = mergeParsed(source, body, now)
+                        if (added < 0) {
+                            // Non-empty body that parses to nothing: keep the old
+                            // checksum so the next sync retries instead of
+                            // caching a broken feed as "seen".
+                            syncStore?.put(
+                                SourceSyncLogic.afterFailure(
+                                    state, source.id, source.url, "No items parsed", now
+                                )
+                            )
+                            Outcome.Failed
+                        } else {
+                            syncStore?.put(
+                                SourceSyncLogic.afterChanged(
+                                    state, source.id, source.url, etag, lastModified,
+                                    bodyBytes, itemStore.all().count { it.sourceId == source.id }, now
+                                )
+                            )
+                            Outcome.Changed(added)
+                        }
+                    }
                 }
-                val vulnType = BugBountyFilters.detectVulnType(p.title, p.summary)
-                val tags = ResearchCategorizer.buildTags(p.title, p.summary)
-                ResearchItem(
-                    id = nextId++,
-                    sourceId = source.id,
-                    title = p.title.take(RssAtomParser.MAX_TITLE),
-                    link = UrlPolicy.httpsOrBlank(p.link),
-                    author = p.author.ifBlank { source.name }.take(RssAtomParser.MAX_AUTHOR),
-                    summary = p.summary.take(RssAtomParser.MAX_SUMMARY),
-                    category = category,
-                    tags = tags,
-                    vulnerabilityType = vulnType,
-                    publishedAt = if (p.publishedAt > 0) p.publishedAt else now,
-                    retrievedAt = now
-                )
             }
-            val fresh = ResearchDeduplicator.dedupe(candidates, existing)
-            if (fresh.isNotEmpty()) itemStore.addAll(fresh)
-            fresh.size
-        } catch (_: Exception) {
-            0
+        } catch (e: Exception) {
+            syncStore?.put(
+                SourceSyncLogic.afterFailure(
+                    state, source.id, source.url,
+                    e.message?.take(120) ?: e.javaClass.simpleName, now
+                )
+            )
+            Outcome.Failed
         }
     }
 
-    /** GET with https-only manual redirects and a hard body cap; null on any refusal. */
-    private fun fetchBounded(startUrl: String): String? {
-        var url = startUrl
-        repeat(MAX_REDIRECTS + 1) {
-            val req = Request.Builder()
-                .url(url)
-                .header("User-Agent", "CyberOS-Research/1.0")
-                .build()
-            http.newCall(req).execute().use { resp ->
-                if (resp.code in 300..399) {
-                    val location = resp.header("Location") ?: return null
-                    val next = try {
-                        java.net.URI(url).resolve(location).toString()
-                    } catch (_: Exception) { return null }
-                    if (!UrlPolicy.isHttpsUrl(next)) return null
-                    url = next
-                    return@use
-                }
-                if (!resp.isSuccessful) return null
-                val stream = resp.body?.byteStream() ?: return null
-                return BoundedRead.text(stream, MAX_BODY_BYTES)
-            }
+    /** Parse + dedupe + store. Returns new-item count, or -1 when nothing parsed. */
+    private fun mergeParsed(source: ResearchSource, body: String, now: Long): Int {
+        val parsed: List<RssAtomParser.ParsedItem> = when (source.type.uppercase()) {
+            "MARKDOWN" -> parseMarkdownWriteups(body, source.name)
+            "LINKLIST" -> parseLinkList(body, source.name)
+            else -> RssAtomParser.parse(body)
         }
-        return null
+        if (parsed.isEmpty()) return -1
+
+        var nextId = itemStore.nextId()
+        val existing = itemStore.all()
+        val candidates = parsed.take(200).map { p ->
+            val category = when (source.category) {
+                "Bug Bounty", "Tips", "AI Security", "Web Security", "Authentication" -> source.category
+                else -> ResearchCategorizer.categorize(p.title, p.summary)
+            }
+            val vulnType = BugBountyFilters.detectVulnType(p.title, p.summary)
+            val tags = ResearchCategorizer.buildTags(p.title, p.summary)
+            ResearchItem(
+                id = nextId++,
+                sourceId = source.id,
+                title = p.title.take(RssAtomParser.MAX_TITLE),
+                link = UrlPolicy.httpsOrBlank(p.link),
+                author = p.author.ifBlank { source.name }.take(RssAtomParser.MAX_AUTHOR),
+                summary = p.summary.take(RssAtomParser.MAX_SUMMARY),
+                category = category,
+                tags = tags,
+                vulnerabilityType = vulnType,
+                publishedAt = if (p.publishedAt > 0) p.publishedAt else now,
+                retrievedAt = now
+            )
+        }
+        val fresh = ResearchDeduplicator.dedupe(candidates, existing)
+        if (fresh.isNotEmpty()) itemStore.addAll(fresh)
+        return fresh.size
     }
 
     private fun parseMarkdownWriteups(markdown: String, sourceName: String): List<RssAtomParser.ParsedItem> {

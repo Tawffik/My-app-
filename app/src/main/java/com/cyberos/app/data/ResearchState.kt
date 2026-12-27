@@ -13,6 +13,17 @@ class ResearchState(
     context: Context
 ) {
     private val syncPrefs = ResearchSyncPrefs(context.applicationContext)
+    private val dailyStore = DailyReadingStore(context.applicationContext)
+
+    /** Daily Reading study state (persisted; see [DailyReadingStore]). */
+    var dailyDoneIds by mutableStateOf(dailyStore.doneIds())
+        private set
+    var dailyLastOpenedId by mutableStateOf(dailyStore.lastOpenedId())
+        private set
+    var readingTextSize by mutableStateOf(dailyStore.textSize())
+        private set
+    var readingLighting by mutableStateOf(dailyStore.lighting())
+        private set
 
     var items by mutableStateOf(itemStore.all())
         private set
@@ -23,6 +34,9 @@ class ResearchState(
         private set
     var lastError by mutableStateOf<String?>(null)
     var lastSyncAt by mutableStateOf(syncPrefs.lastSuccessAt())
+        private set
+    /** Last incremental-sync outcome (changed/unchanged/failed per source). */
+    var lastSyncReport by mutableStateOf<SyncReport?>(null)
         private set
 
     init {
@@ -54,8 +68,11 @@ class ResearchState(
         refreshing = true
         lastError = null
         try {
-            val added = fetcher.refreshAll()
-            syncPrefs.markSuccess(added)
+            val report = fetcher.refreshAllReport()
+            lastSyncReport = report
+            // Only a sync where at least one source answered counts as success;
+            // an all-failed (offline) run must not reset the stale clock.
+            if (report.anySuccess) syncPrefs.markSuccess(report.added)
             refresh()
         } catch (_: Exception) {
             lastError = Lang.t(
@@ -83,6 +100,9 @@ class ResearchState(
 
     fun markRead(id: Long) {
         itemStore.markRead(id)
+        // Opening an item sets the Daily Reading resume point.
+        dailyStore.recordOpened(id)
+        dailyLastOpenedId = id
         refresh()
     }
 
@@ -104,6 +124,51 @@ class ResearchState(
         }
         return base.sortedByDescending { it.publishedAt }
     }
+
+    /**
+     * Ranked Daily Reading list (like Space): importance + source strength
+     * + applicability + agentic + recency. See [DailyReadingRank].
+     */
+    fun dailyReading(limit: Int = 10): List<RankedDailyReading> =
+        DailyReadingRank.rankToday(items, sourceStore.all(), limit = limit)
+
+    /**
+     * Today's study plan: ranked list frozen into a daily queue so order
+     * never reshuffles mid-study, with resume / read-next / progress.
+     * Idempotent — safe to call from composition; writes only on change.
+     */
+    fun dailyPlan(limit: Int = 10): DailyReadingPlan {
+        val dayKey = java.time.LocalDate.now().toString()
+        val snapshot = dailyStore.queueIds(dayKey)
+        val plan = DailyReadingQueue.plan(
+            ranked = dailyReading(limit),
+            snapshotIds = snapshot,
+            doneIds = dailyDoneIds,
+            lastOpenedId = dailyLastOpenedId
+        )
+        val ids = plan.ordered.map { it.item.id }
+        if (ids.isNotEmpty() && ids != snapshot) dailyStore.saveQueue(dayKey, ids)
+        return plan
+    }
+
+    fun toggleDailyDone(id: Long) {
+        dailyDoneIds = dailyStore.setDone(id, id !in dailyDoneIds)
+    }
+
+    fun updateReadingTextSize(size: ReadingTextSize) {
+        readingTextSize = size
+        dailyStore.setTextSize(size)
+    }
+
+    fun updateReadingLighting(lighting: ReadingLighting) {
+        readingLighting = lighting
+        dailyStore.setLighting(lighting)
+    }
+
+    fun saveReadingScroll(id: Long, permille: Int) =
+        dailyStore.saveScroll(id, permille)
+
+    fun readingScrollPermille(id: Long): Int = dailyStore.scrollPermille(id)
 
     fun showVulnFilters(): Boolean =
         category == "Bug Bounty" || category == "Writeups"

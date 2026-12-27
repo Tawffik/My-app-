@@ -135,8 +135,14 @@ prefs في ملف واحد، مع `validate()` قبل الاستيراد (ملف
 5. **Sync**: `ResearchSyncWorker` (WorkManager، ~كل 6 ساعات) + إشعارات
    (`CyberNotifications`)، وحالة staleness واضحة في الواجهة.
 6. **Daily Reading** (branch `muse/cyberos-daily-reading-20261227`، `9404c37`،
-   لسه مش merged وقت كتابة الملف ده): ranked study queue مع resume/progress
+   merged 2026-12-27): ranked study queue مع resume/progress
    وخيارات قراءة فوق نفس الـ items.
+7. Incremental cache (`SourceSync.kt`): conditional GET + SHA-256 checksum; 304/unchanged skips parsing, failures keep cache + per-source error.
+
+## Sync & local library
+
+- `SelfUpdate.kt`: GitHub Releases check, APK/digest validation, no silent install.
+- `LocalLibrary.kt` + `ui/library/SyncLibraryScreen.kt`: SAF local video/course import by reference, validation, progress/resume. Detail: [SYNC-AND-LOCAL-LIBRARY.md](SYNC-AND-LOCAL-LIBRARY.md).
 
 ## AI boundary
 

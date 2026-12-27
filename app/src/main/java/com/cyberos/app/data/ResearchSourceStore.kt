@@ -99,7 +99,26 @@ class ResearchSourceStore(context: Context) {
         ResearchSource(17, "Medium IDOR tag", "https://medium.com/feed/tag/idor", "RSS", true, "Tier2", "Bug Bounty"),
         ResearchSource(18, "GitHub Blog Bug Bounty", "https://github.blog/tag/bug-bounty/feed/", "RSS", true, "Tier2", "Bug Bounty"),
         ResearchSource(19, "Medium Bug Bounty Tips", "https://medium.com/feed/tag/bug-bounty-tips", "RSS", true, "Tier2", "Tips"),
-        ResearchSource(20, "Embrace The Red", "https://embracethered.com/blog/index.xml", "RSS", true, "Tier1", "AI Security")
+        ResearchSource(20, "Embrace The Red", "https://embracethered.com/blog/index.xml", "RSS", true, "Tier1", "AI Security"),
+        // Owner strong sources (Space benchmark 2026-12-27): research blogs first,
+        // then the owner's Medium writers. Same list the daily Space refresh ranks,
+        // so phone reading and Space never diverge. ensureSeeded merges by URL.
+        ResearchSource(21, "Trail of Bits Blog", "https://blog.trailofbits.com/feed/", "RSS", true, "Tier1", "Research"),
+        ResearchSource(22, "watchTowr Labs", "https://labs.watchtowr.com/rss/", "RSS", true, "Tier1", "Research"),
+        ResearchSource(23, "ProjectDiscovery Blog", "https://projectdiscovery.io/blog/rss.xml", "RSS", true, "Tier1", "Research"),
+        ResearchSource(24, "Datadog Security Labs", "https://securitylabs.datadoghq.com/rss.xml", "RSS", true, "Tier1", "Research"),
+        ResearchSource(25, "Cloudflare Blog (security)", "https://blog.cloudflare.com/tag/security/rss/", "RSS", true, "Tier1", "Research"),
+        ResearchSource(26, "Detectify Labs", "https://labs.detectify.com/feed/", "RSS", true, "Tier1", "Bug Bounty"),
+        ResearchSource(27, "Sam Curry Blog", "https://blog.samcurry.net/feed", "RSS", true, "Tier1", "Bug Bounty"),
+        ResearchSource(28, "Medium @0xNotNull", "https://medium.com/feed/@0xNotNull", "RSS", true, "Tier2", "Bug Bounty"),
+        ResearchSource(29, "Medium @mahdisalhi0500", "https://medium.com/feed/@mahdisalhi0500", "RSS", true, "Tier2", "Bug Bounty"),
+        ResearchSource(30, "Medium @Tyrion404", "https://medium.com/feed/@Tyrion404", "RSS", true, "Tier2", "Bug Bounty"),
+        ResearchSource(31, "Medium @yosefmostef99", "https://medium.com/feed/@yosefmostef99", "RSS", true, "Tier2", "Bug Bounty"),
+        ResearchSource(32, "Medium @xploitert", "https://medium.com/feed/@xploitert", "RSS", true, "Tier2", "Bug Bounty"),
+        ResearchSource(33, "Medium @0xmekky", "https://medium.com/feed/@0xmekky", "RSS", true, "Tier2", "Bug Bounty"),
+        ResearchSource(34, "Medium @islamghandar", "https://medium.com/feed/@islamghandar", "RSS", true, "Tier2", "Bug Bounty"),
+        ResearchSource(35, "Medium @hgr00x", "https://medium.com/feed/@hgr00x", "RSS", true, "Tier2", "Bug Bounty"),
+        ResearchSource(36, "Medium @jedus0r", "https://medium.com/feed/@jedus0r", "RSS", true, "Tier2", "Bug Bounty")
     )
 
     private fun toJson(): String {

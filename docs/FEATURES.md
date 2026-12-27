@@ -70,6 +70,9 @@ Complete inventory of shipped capabilities (v1.1.0). Useful for README readers, 
 - [x] Share-into-app receiver
 - [x] Add Finding from research item
 - [x] Background ResearchSyncWorker
+- [x] Incremental source sync: ETag/Last-Modified + SHA-256 checksum cache, unchanged feeds skip parsing, failures keep offline cache, per-source error state (Home → Sync & Library)
+- [x] Self-update check vs GitHub Releases: version compare, APK asset + SHA-256 digest validation, cached offline answer, owner-confirmed install (no silent install)
+- [x] Local video/course library: SAF picker import (reference only, no upload/cloud), metadata + course name, type/size/path validation, progress + resume player, documents open externally
 - [x] Dedup + categorization helpers
 
 ## Bug Bounty workspace

@@ -96,7 +96,10 @@ Rules: hypotheses until reproduced · no silent “confirmed vuln” for bounty 
 ### 7. Review & practice
 SM-2-style flashcards · topic quizzes · card generation from notes (when AI configured)
 
-### 8. Notifications
+### 8. Sync & Library
+Home → **Sync & Library**: incremental source sync (ETag + SHA-256 checksum cache, offline-readable, per-source errors), GitHub Releases self-update check (owner-confirmed install), and a local video/course library — pick files on the device, track metadata/progress, resume where you stopped. Nothing is uploaded; no paid cloud.
+
+### 9. Notifications
 Research sync (~6h) · daily digest · Android 13+ permission required
 
 ---
