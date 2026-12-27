@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased (branch `muse/cyberos-docs-design-20261227`, 2026-12-27)
+- Design tokens: `ui/theme/Tokens.kt` (spacing/radius/reading/contrast),
+  semantic warning/info colors, reading-comfort typography (~1.6x body
+  leading, zero letter-spacing for Arabic) wired into `CyberTheme`.
+  `DesignTokensTest` gates every text pair at WCAG AA (6 tests).
+- Docs: Arabic-first index, full architecture/dataflow/screens/stores,
+  design system, Arabic user guide, gap analysis vs bounty system /
+  Space / sources / library with consumer priorities and the GitHub
+  sync + self-update design. Merge-clean vs Daily Reading `9404c37`
+  (theme + docs only, no shared files).
+
 ## Unreleased (branch `feature/blogs-links`, not merged to main)
 Status: 171 JVM unit tests pass. Nothing has run on a real device or emulator yet (the emulator workflow exists but its first run is unconfirmed).
 
