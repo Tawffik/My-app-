@@ -452,7 +452,7 @@ fun CyberOSApp() {
                             listOf(
                                 HubOption("radar", Lang.t(Terms.TARGET_RADAR, Terms.TARGET_RADAR), "Authorized targets") { radarOpen = true },
                                 HubOption("blogs_links", Lang.t(Terms.BLOGS_AND_LINKS, "Blogs والروابط"), "${blogsLinks.entries.size} saved") { linksOpen = true },
-                                HubOption("sync_library", Lang.t("Sync & Library", "المزامنة والمكتبة"), "${localLibraryStore.all().size} local · offline") { libraryOpen = true }
+                                HubOption("sync_library", Lang.t("Sync & Library", "المزامنة والمكتبة"), "${localLibraryStore.all().size} local · offline") { libraryOpen = true } ,
                                 HubOption("resources", Lang.t("Resources", "المصادر"), "${resources.entries.size} links") { resourcesOpen = true },
                                 HubOption("system", Lang.t(Terms.SYSTEM, Terms.SYSTEM), Lang.t("Stages and wiring", "المراحل والربط")) { systemOpen = true },
                             )
