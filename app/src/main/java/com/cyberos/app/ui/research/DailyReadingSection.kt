@@ -19,17 +19,17 @@ import com.cyberos.app.data.ReadingTextSize
 import com.cyberos.app.ui.lang.Lang
 
 /** Reading surface colors per lighting option (comfortable, low-glare). */
-data class ReadingColors(val container: Color, val text: Color, val muted: Color)
+data class ReadingColors(val container: Color, val text: Color, val muted: Color, val accent: Color, val onAccent: Color)
 
 fun readingColors(lighting: ReadingLighting): ReadingColors = when (lighting) {
     ReadingLighting.SOFT_DARK -> ReadingColors(
-        container = Color(0xFF15181D), text = Color(0xFFE8E6E1), muted = Color(0xFFA8B0B8)
+        container = Color(0xFF15181D), text = Color(0xFFE8E6E1), muted = Color(0xFFA8B0B8), accent = Color(0xFF34D399), onAccent = Color(0xFF04150F)
     )
     ReadingLighting.SEPIA -> ReadingColors(
-        container = Color(0xFFF4ECD8), text = Color(0xFF3B2F1E), muted = Color(0xFF7A6A52)
+        container = Color(0xFFF4ECD8), text = Color(0xFF3B2F1E), muted = Color(0xFF66563E), accent = Color(0xFF065F46), onAccent = Color(0xFFFFFFFF)
     )
     ReadingLighting.LIGHT -> ReadingColors(
-        container = Color(0xFFFFFFFF), text = Color(0xFF16181D), muted = Color(0xFF5A6270)
+        container = Color(0xFFFFFFFF), text = Color(0xFF16181D), muted = Color(0xFF475569), accent = Color(0xFF047857), onAccent = Color(0xFFFFFFFF)
     )
 }
 
@@ -114,7 +114,9 @@ fun DailyReadingSection(
             Spacer(Modifier.height(6.dp))
             LinearProgressIndicator(
                 progress = { plan.percent / 100f },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                color = colors.accent,
+                trackColor = colors.muted.copy(alpha = 0.3f)
             )
             Spacer(Modifier.height(10.dp))
 
@@ -123,14 +125,18 @@ fun DailyReadingSection(
                 Button(
                     onClick = { plan.resume?.let { onOpenItem(it.item.id) } },
                     enabled = plan.resume != null,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = colors.accent, contentColor = colors.onAccent
+                    )
                 ) {
                     Text(Lang.t("Resume reading", "كمّل من مكان ما وقفت"))
                 }
                 OutlinedButton(
                     onClick = { plan.readNext?.let { onOpenItem(it.item.id) } },
                     enabled = plan.readNext != null,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.accent)
                 ) {
                     Text(Lang.t("Read next", "اللي بعده"))
                 }
@@ -170,7 +176,12 @@ fun DailyReadingSection(
                         FilterChip(
                             selected = textSize == size,
                             onClick = { onTextSize(size) },
-                            label = { Text(size.labelEn) }
+                            label = { Text(size.labelEn) },
+                            colors = FilterChipDefaults.filterChipColors(
+                                labelColor = colors.text,
+                                selectedContainerColor = colors.accent,
+                                selectedLabelColor = colors.onAccent
+                            )
                         )
                     }
                 }
@@ -196,7 +207,12 @@ fun DailyReadingSection(
                                         option.labelEn
                                     }
                                 )
-                            }
+                            },
+                            colors = FilterChipDefaults.filterChipColors(
+                                labelColor = colors.text,
+                                selectedContainerColor = colors.accent,
+                                selectedLabelColor = colors.onAccent
+                            )
                         )
                     }
                 }
@@ -226,7 +242,7 @@ fun DailyReadingSection(
                             color = colors.muted
                         )
                         Spacer(Modifier.weight(1f))
-                        TextButton(onClick = { onToggleDone(ranked.item.id) }) {
+                        TextButton(onClick = { onToggleDone(ranked.item.id) }, colors = ButtonDefaults.textButtonColors(contentColor = colors.accent)) {
                             Text(
                                 if (done) Lang.t("Undo", "رجوع")
                                 else Lang.t("Mark done", "خلصته ✓")

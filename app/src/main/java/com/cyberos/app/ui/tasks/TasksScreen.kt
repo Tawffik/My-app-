@@ -131,7 +131,7 @@ fun TasksScreen(
         AlertDialog(
             onDismissRequest = { deleteTarget = null },
             title = { Text(Lang.t("Delete task?", "حذف؟")) },
-            text = { Text("...") },
+            text = { Text(Lang.t("This cannot be undone.", "مش هيترجع بعد الحذف.")) },
             confirmButton = {
                 TextButton(onClick = {
                     deleteTarget?.let { state.delete(it.id) }

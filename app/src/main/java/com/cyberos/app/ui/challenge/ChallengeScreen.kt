@@ -150,7 +150,7 @@ fun ChallengeScreen(
         AlertDialog(
             onDismissRequest = { confirmReveal = false },
             title = { Text(Lang.t("Reveal answer?", "تكشف؟")) },
-            text = { Text("...") },
+            text = { Text(Lang.t("This cannot be undone.", "مش هيترجع بعد الحذف.")) },
             confirmButton = {
                 TextButton(onClick = {
                     revealed = true; confirmReveal = false

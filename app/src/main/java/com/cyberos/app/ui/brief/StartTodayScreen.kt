@@ -7,6 +7,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -31,13 +32,11 @@ fun StartTodayScreen(
     onOpenNotes: () -> Unit,
     onOpenFinding: (Long) -> Unit,
     onOpenResearch: () -> Unit,
-    onDone: () -> Unit
+    onDone: () -> Unit,
+    stepDone: Set<Int> = emptySet(),
+    onMarkStep: (Int) -> Unit = {}
 ) {
-    var stepDone by remember { mutableStateOf(setOf<Int>()) }
-
-    fun mark(i: Int) {
-        stepDone = stepDone + i
-    }
+    fun mark(i: Int) = onMarkStep(i)
 
     Column(
         Modifier

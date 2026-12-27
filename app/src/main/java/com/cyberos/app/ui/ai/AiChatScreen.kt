@@ -40,7 +40,15 @@ fun AiChatScreen(state: AiState, archiveState: ChatArchiveState, onOpenSettings:
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             Text(Lang.t("AI Assistant", "AI Assistant"), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
-            IconButton(onClick = { showArchive = !showArchive }, enabled = archiveState.list.isNotEmpty() || state.messages.isNotEmpty()) { Icon(Icons.Filled.Star, contentDescription = null) }
+            TextButton(
+                onClick = {
+                    val title = state.messages.firstOrNull { it.role == "user" }?.content ?: "Chat"
+                    archiveState.save(title, state.messages, state.mode.name)
+                    showArchive = true
+                },
+                enabled = state.messages.isNotEmpty()
+            ) { Text(Lang.t("Save chat", "احفظ الشات")) }
+            IconButton(onClick = { showArchive = !showArchive }, enabled = archiveState.list.isNotEmpty()) { Icon(Icons.Filled.Star, contentDescription = Lang.t("Saved chats", "الشاتات المحفوظة")) }
             IconButton(onClick = { state.clearChat() }, enabled = state.messages.isNotEmpty()) { Icon(Icons.Filled.Clear, contentDescription = null) }
             IconButton(onClick = onOpenSettings) { Icon(Icons.Filled.Settings, contentDescription = null) }
         }
@@ -132,7 +140,7 @@ fun AiChatScreen(state: AiState, archiveState: ChatArchiveState, onOpenSettings:
         AlertDialog(
             onDismissRequest = { deleteArchiveTarget = null },
             title = { Text(Lang.t("Delete chat?", "حذف؟")) },
-            text = { Text("...") },
+            text = { Text(deleteArchiveTarget?.title ?: "") },
             confirmButton = {
                 TextButton(onClick = {
                     deleteArchiveTarget?.let { archiveState.delete(it.id) }

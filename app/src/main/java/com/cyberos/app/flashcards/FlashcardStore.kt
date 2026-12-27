@@ -1,5 +1,7 @@
 package com.cyberos.app.flashcards
 
+import com.cyberos.app.data.writeTextAtomic
+
 import android.content.Context
 import com.cyberos.app.data.JsonCodec
 import com.cyberos.app.learning.CyberCurriculum
@@ -9,6 +11,7 @@ class FlashcardStore(context: Context) {
 
     private val file: File = File(context.filesDir, "flashcards.json")
     private var cache: MutableList<Flashcard> = load()
+    @Synchronized fun reloadFromDisk() { cache = load() }
 
     fun all(): List<Flashcard> = cache.sortedBy { it.id }
     fun get(id: Long): Flashcard? = cache.firstOrNull { it.id == id }
@@ -53,7 +56,7 @@ class FlashcardStore(context: Context) {
         persist()
     }
 
-    private fun persist() { try { file.writeText(toJson()) } catch (_: Exception) { } }
+    private fun persist() { try { file.writeTextAtomic(toJson()) } catch (_: Exception) { } }
     private fun load(): MutableList<Flashcard> {
         if (!file.exists()) return mutableListOf()
         return try { JsonCodec.parseFlashcards(file.readText()).toMutableList() } catch (_: Exception) { mutableListOf() }

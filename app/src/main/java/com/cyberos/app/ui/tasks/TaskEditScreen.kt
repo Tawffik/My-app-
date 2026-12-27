@@ -99,7 +99,7 @@ fun TaskEditScreen(
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
             title = { Text(Lang.t("Delete?", "حذف؟")) },
-            text = { Text("...") },
+            text = { Text(Lang.t("This cannot be undone.", "مش هيترجع بعد الحذف.")) },
             confirmButton = {
                 TextButton(onClick = { onDelete(task.id); confirmDelete = false }) {
                     Text(Lang.t("Delete", "حذف"), color = MaterialTheme.colorScheme.error)

@@ -9,6 +9,7 @@ class ResearchItemStore(context: Context) {
 
     private val file: File = File(context.filesDir, "research_items.json")
     private var cache: MutableList<ResearchItem> = load()
+    @Synchronized fun reloadFromDisk() { cache = load() }
 
     fun all(): List<ResearchItem> = cache.sortedByDescending { it.publishedAt }
     fun get(id: Long): ResearchItem? = cache.firstOrNull { it.id == id }
@@ -133,7 +134,7 @@ class ResearchItemStore(context: Context) {
         persist()
     }
 
-    private fun persist() { try { file.writeText(toJson()) } catch (_: Exception) { } }
+    private fun persist() { try { file.writeTextAtomic(toJson()) } catch (_: Exception) { } }
 
     private fun load(): MutableList<ResearchItem> {
         if (!file.exists()) return mutableListOf()

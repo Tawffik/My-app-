@@ -1,5 +1,7 @@
 package com.cyberos.app.learning
 
+import com.cyberos.app.data.writeTextAtomic
+
 import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -97,7 +99,7 @@ class ProgressStore(context: Context) {
         persist()
     }
 
-    private fun persist() { try { file.writeText(toJson().toString()) } catch (_: Exception) { } }
+    private fun persist() { try { file.writeTextAtomic(toJson().toString()) } catch (_: Exception) { } }
     private fun load() {
         if (!file.exists()) return
         try { restore(JSONObject(file.readText())) } catch (_: Exception) { }

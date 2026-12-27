@@ -10,6 +10,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.cyberos.app.data.*
 import com.cyberos.app.flashcards.*
@@ -91,8 +93,21 @@ fun CyberOSApp() {
     aiState.ragSource = { notesState.notes }
 
     val refreshAll: () -> Unit = {
+        // Backup import rewrites files under live stores; reload every
+        // cache from disk first or the next persist overwrites the import.
+        listOf<() -> Unit>(
+            { noteStore.reloadFromDisk() }, { cardStore.reloadFromDisk() },
+            { methStore.reloadFromDisk() }, { taskStore.reloadFromDisk() },
+            { projectStore.reloadFromDisk() }, { customPathStore.reloadFromDisk() },
+            { researchItemStore.reloadFromDisk() }, { researchSourceStore.reloadFromDisk() },
+            { sourceSyncStore.reloadFromDisk() }, { localLibraryStore.reloadFromDisk() },
+            { bbProgramStore.reloadFromDisk() }, { bbFindingStore.reloadFromDisk() },
+            { bbAssetStore.reloadFromDisk() }
+        ).forEach { runCatching { it() } }
+        CyberCurriculum.dynamicPaths = customPathStore.all()
         notesState.reload(); methState.refresh(); progressState.refresh()
         reviewState.start(); taskState.refresh(); projectState.refresh(); chatArchiveState.refresh()
+        researchState.reloadFromStore(); bugBountyState.refresh()
     }
 
     var editingId by rememberSaveable { mutableStateOf(0L) }
@@ -135,6 +150,7 @@ fun CyberOSApp() {
     var reviewOpen by rememberSaveable { mutableStateOf(false) }
     var tasksOpen by rememberSaveable { mutableStateOf(false) }
     var startTodayOpen by rememberSaveable { mutableStateOf(false) }
+    var startTodayStepsCsv by rememberSaveable { mutableStateOf("") }
     var noteTemplateId by rememberSaveable { mutableStateOf("") }
 
     val overlayOpen = editingId != 0L || notesGraphOpen || openTopicId.isNotEmpty() ||
@@ -190,6 +206,9 @@ fun CyberOSApp() {
     LaunchedEffect(Unit) { if (tab !in 0..4) tab = 0 }
 
     CyberTheme {
+      CompositionLocalProvider(
+        LocalLayoutDirection provides if (Lang.current == "ar") LayoutDirection.Rtl else LayoutDirection.Ltr
+      ) {
         Scaffold(
             modifier = Modifier.fillMaxSize(),
             bottomBar = {
@@ -323,6 +342,7 @@ fun CyberOSApp() {
                         onSave = { t, n, s, p, pid, d -> taskState.upsert(taskEditId, t, n, s, p, pid, d); taskEditId = 0L },
                         onDelete = { id -> taskState.delete(id); taskEditId = 0L }
                     )
+                    quizOpen != null -> QuizScreen(state = quizState, progress = progressState, onClose = { quizOpen = null })
                     openTopicId.isNotEmpty() -> TopicScreen(
                         topicId = openTopicId, progress = progressState,
                         onBack = { openTopicId = "" },
@@ -338,10 +358,9 @@ fun CyberOSApp() {
                         onCreateNote = { title, body ->
                             notesState.upsert(-1L, title, body, listOf("study", "learning"))
                             openTopicId = ""
-                            tab = 4
+                            tab = 3
                         }
                     )
-                    quizOpen != null -> QuizScreen(state = quizState, progress = progressState, onClose = { quizOpen = null })
                     challengeOpen -> ChallengeScreen(
                         vault = vault, settingsStore = aiSettings, client = aiClient,
                         progress = progressState, onBack = { challengeOpen = false }
@@ -411,8 +430,14 @@ fun CyberOSApp() {
                         onOpenResearch = { startTodayOpen = false; tab = 2 },
                         onDone = {
                             progressState.addXp(15L)
+                            startTodayStepsCsv = ""
                             startTodayOpen = false
                             tab = 0
+                        },
+                        stepDone = startTodayStepsCsv.split(",").mapNotNull { it.toIntOrNull() }.toSet(),
+                        onMarkStep = { i ->
+                            val cur = startTodayStepsCsv.split(",").mapNotNull { it.toIntOrNull() }.toSet()
+                            startTodayStepsCsv = (cur + i).joinToString(",")
                         }
                     )
                     resourcesOpen -> ResourcesScreen(snapshot = resources, onBack = { resourcesOpen = false })
@@ -523,14 +548,15 @@ fun CyberOSApp() {
                         onOpenDailyItem = { id -> briefOpen = false; researchOpenId = id },
                         onToggleDailyDone = { id -> researchState.toggleDailyDone(id) },
                         onReadingTextSize = { researchState.updateReadingTextSize(it) },
-                        onReadingLighting = { researchState.updateReadingLighting(it) }
+                        onReadingLighting = { researchState.updateReadingLighting(it) },
+                        onOpenFinding = { id -> briefOpen = false; bbFindingId = id }
                     )
                     tab == 1 && !overlayOpen -> LearningScreen(
                         progress = progressState,
                         onOpenTopic = { openTopicId = it },
                         onOpenGraph = { graphOpen = true },
                         customStore = customPathStore,
-                        onCustomChanged = { }
+                        onCustomChanged = { CyberCurriculum.dynamicPaths = customPathStore.all() }
                     )
                     reviewOpen -> Column(Modifier.fillMaxSize()) {
                         Row(
@@ -666,5 +692,6 @@ fun CyberOSApp() {
                 }
             }
         }
+      }
     }
 }

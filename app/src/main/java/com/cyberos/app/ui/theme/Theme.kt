@@ -33,7 +33,23 @@ private val CyberColors = darkColorScheme(
     error = CyberDanger,
     onError = CyberBackground,
     errorContainer = CyberDangerContainer,
-    onErrorContainer = CyberDangerText
+    onErrorContainer = CyberDangerText,
+    // Complete scheme: without these, Material baseline purple-grey leaks
+    // into cards, nav bar, dialogs, chips and stale banners.
+    secondaryContainer = CyberWarningContainer,
+    onSecondaryContainer = CyberWarningText,
+    surfaceContainerLowest = CyberBackground,
+    surfaceContainerLow = CyberSurface,
+    surfaceContainer = CyberSurface,
+    surfaceContainerHigh = CyberSurfaceRaised,
+    surfaceContainerHighest = CyberSurfaceRaised,
+    surfaceBright = CyberSurfaceRaised,
+    surfaceDim = CyberBackground,
+    inverseSurface = CyberText,
+    inverseOnSurface = CyberBackground,
+    inversePrimary = CyberAccentContainer,
+    scrim = CyberBackground,
+    surfaceTint = CyberSurface
 )
 
 /**

@@ -36,6 +36,7 @@ class TaskStore(context: Context) {
 
     private val file: File = File(context.filesDir, "tasks.json")
     private var cache: MutableList<Task> = load()
+    @Synchronized fun reloadFromDisk() { cache = load() }
 
     fun all(): List<Task> = cache.sortedByDescending { it.updatedAt }
     fun get(id: Long): Task? = cache.firstOrNull { it.id == id }
@@ -62,7 +63,7 @@ class TaskStore(context: Context) {
         persist()
     }
 
-    private fun persist() { try { file.writeText(toJson()) } catch (_: Exception) { } }
+    private fun persist() { try { file.writeTextAtomic(toJson()) } catch (_: Exception) { } }
     private fun load(): MutableList<Task> {
         if (!file.exists()) return mutableListOf()
         return try { JsonCodec.parseTasks(file.readText()).toMutableList() } catch (_: Exception) { mutableListOf() }
@@ -73,6 +74,7 @@ class ProjectStore(context: Context) {
 
     private val file: File = File(context.filesDir, "projects.json")
     private var cache: MutableList<Project> = load()
+    @Synchronized fun reloadFromDisk() { cache = load() }
 
     fun all(): List<Project> = cache.sortedByDescending { it.createdAt }
     fun get(id: Long): Project? = cache.firstOrNull { it.id == id }
@@ -99,7 +101,7 @@ class ProjectStore(context: Context) {
         persist()
     }
 
-    private fun persist() { try { file.writeText(toJson()) } catch (_: Exception) { } }
+    private fun persist() { try { file.writeTextAtomic(toJson()) } catch (_: Exception) { } }
     private fun load(): MutableList<Project> {
         if (!file.exists()) return mutableListOf()
         return try { JsonCodec.parseProjects(file.readText()).toMutableList() } catch (_: Exception) { mutableListOf() }

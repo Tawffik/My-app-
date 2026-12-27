@@ -32,16 +32,14 @@ fun TopicScreen(
     if (topic == null) {
         Column(Modifier.fillMaxSize()) {
             IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, contentDescription = null) }
-            EmptyState("Not found")
+            EmptyState(Lang.t("Topic not found", "الموضوع مش موجود"))
         }
         return
     }
     var done by remember(topicId) { mutableStateOf(progress.isCompleted(topicId)) }
 
     fun openUrl(url: String) {
-        try {
-        } catch (_: Exception) {
-        }
+        BrowserLauncher.open(ctx, url)
     }
 
     Column(
