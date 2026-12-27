@@ -104,7 +104,7 @@ fun TopicScreen(
                     onCreateNote("${topic.title} — study note", body)
                 },
                 modifier = Modifier.fillMaxWidth()
-            ) { Text(Lang.t("Create study note", "إنشاء نوت مذاكرة")) }
+            ) { Text(Lang.t("Create study note", "إنشاء note مذاكرة")) }
         }
 
         if (topic.quiz.isNotEmpty()) {

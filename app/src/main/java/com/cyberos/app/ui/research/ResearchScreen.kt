@@ -36,7 +36,7 @@ fun ResearchScreen(state: ResearchState, onOpenItem: (Long) -> Unit) {
         Spacer(Modifier.height(8.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                Lang.t("Research", "الأبحاث"),
+                Lang.t("Research", "Research"),
                 style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier.weight(1f)
             )
@@ -54,7 +54,7 @@ fun ResearchScreen(state: ResearchState, onOpenItem: (Long) -> Unit) {
         Text(
             Lang.t(
                 "Writeups library + live feeds. Open · bookmark · Add Finding.",
-                "مكتبة رايت أبز + فيدز. افتح · احفظ · أضف Finding."
+                "مكتبة writeups + feeds. افتح · احفظ · أضف Finding."
             ),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -151,7 +151,7 @@ fun ResearchScreen(state: ResearchState, onOpenItem: (Long) -> Unit) {
             EmptyState(
                 Lang.t(
                     "No research items yet — tap refresh to pull daily writeups.",
-                    "مفيش عناصر بحث لسه — اضغط تحديث لجلب الـ writeups اليومية."
+                    "مفيش عناصر Research لسه — اضغط تحديث لجلب الـ writeups اليومية."
                 )
             )
         } else {
@@ -243,7 +243,7 @@ private fun ResearchCard(item: ResearchItem, onOpen: () -> Unit, onBookmark: () 
             } else {
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    Lang.t("Missing link", "اللينك ناقص"),
+                    Lang.t("Missing link", "الـ link ناقص"),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.error
                 )
@@ -291,7 +291,7 @@ private fun ResearchCard(item: ResearchItem, onOpen: () -> Unit, onBookmark: () 
                     modifier = Modifier.weight(1f),
                     enabled = item.link.isNotBlank()
                 ) {
-                    Text(Lang.t("Open link", "افتح اللينك"))
+                    Text(Lang.t("Open link", "افتح الـ link"))
                 }
             }
         }

@@ -22,11 +22,11 @@ fun MethodologyListScreen(state: MethodologyState, onBack: () -> Unit, onOpen: (
     Column(Modifier.fillMaxSize().padding(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, contentDescription = null) }
-            Text(Lang.t("Methodologies", "المنهجيات"), style = MaterialTheme.typography.headlineSmall)
+            Text(Lang.t("Methodologies", "Methodologies"), style = MaterialTheme.typography.headlineSmall)
         }
         Spacer(Modifier.height(8.dp))
         Button(onClick = { onOpen(state.create(Lang.t("New", "جديد"))) }, modifier = Modifier.fillMaxWidth()) {
-            Icon(Icons.Filled.Add, contentDescription = null); Text(Lang.t("New methodology", "منهجية جديدة"))
+            Icon(Icons.Filled.Add, contentDescription = null); Text(Lang.t("New methodology", "methodology جديدة"))
         }
         Spacer(Modifier.height(8.dp))
         var showTemplates by remember { mutableStateOf(false) }
@@ -104,7 +104,7 @@ fun MethodologyEditScreen(state: MethodologyState, id: Long, progress: ProgressS
     Column(Modifier.fillMaxSize().padding(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, contentDescription = null) }
-            Text(Lang.t("Edit Methodology", "تعديل"), style = MaterialTheme.typography.titleLarge)
+            Text(Lang.t("Edit Methodology", "تعديل methodology"), style = MaterialTheme.typography.titleLarge)
         }
         Spacer(Modifier.height(12.dp))
         OutlinedTextField(value = title, onValueChange = { title = it }, modifier = Modifier.fillMaxWidth(), label = { Text(Lang.t("Title", "العنوان")) }, singleLine = true)

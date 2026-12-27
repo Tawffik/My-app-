@@ -76,7 +76,7 @@ fun SettingsScreen(
                 Text(
                     Lang.t(
                         "Full export: notes, cards, progress, tasks, research, bug bounty.",
-                        "تصدير كامل: نوتس، كروت، تقدم، مهام، أبحاث، باج باونتي."
+                        "تصدير كامل: Notes، كروت، تقدم، مهام، Research، Bug Bounty."
                     ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant

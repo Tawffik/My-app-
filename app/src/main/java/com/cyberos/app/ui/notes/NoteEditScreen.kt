@@ -62,7 +62,7 @@ fun NoteEditScreen(
             IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, contentDescription = null) }
             Spacer(Modifier.width(8.dp))
             Text(
-                Lang.t("Edit note", "تعديل نوت"),
+                Lang.t("Edit note", "تعديل note"),
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.weight(1f)
             )
@@ -102,7 +102,7 @@ fun NoteEditScreen(
             value = tagsRaw,
             onValueChange = { tagsRaw = it },
             modifier = Modifier.fillMaxWidth(),
-            label = { Text(Lang.t("Tags (comma) + #inline", "تاجات")) },
+            label = { Text(Lang.t("Tags (comma) + #inline", "tags")) },
             singleLine = true
         )
         if (inlineTags.isNotEmpty()) {
@@ -119,7 +119,7 @@ fun NoteEditScreen(
                 onClick = { body += if (body.isEmpty() || body.endsWith("\n")) "[[]]" else " [[]]" },
                 label = { Text("[[link]]") }
             )
-            AssistChip(onClick = { showLinkPicker = true }, label = { Text(Lang.t("Link note", "ربط نوت")) })
+            AssistChip(onClick = { showLinkPicker = true }, label = { Text(Lang.t("Link note", "ربط note")) })
             AssistChip(
                 onClick = { body += if (body.isEmpty() || body.endsWith("\n")) "## \n" else "\n## \n" },
                 label = { Text("## H") }
@@ -185,7 +185,7 @@ fun NoteEditScreen(
             ) { Text(Lang.t("Copy MD", "نسخ")) }
             if (onDuplicate != null && note != null) {
                 OutlinedButton(onClick = onDuplicate, modifier = Modifier.weight(1f)) {
-                    Text(Lang.t("Dup", "نسخ نوت"))
+                    Text(Lang.t("Dup", "نسخ note"))
                 }
             }
         }

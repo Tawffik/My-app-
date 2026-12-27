@@ -24,7 +24,7 @@ fun AiSettingsScreen(state: AiState, onBack: () -> Unit) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, contentDescription = null) }
             Spacer(Modifier.width(8.dp))
-            Text(Lang.t("AI Settings", "إعدادات المساعد"), style = MaterialTheme.typography.titleLarge)
+            Text(Lang.t("AI Settings", "إعدادات AI"), style = MaterialTheme.typography.titleLarge)
         }
         Spacer(Modifier.height(16.dp))
 

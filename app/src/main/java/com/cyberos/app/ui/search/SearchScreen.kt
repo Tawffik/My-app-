@@ -24,9 +24,9 @@ fun SearchScreen(
     val hits = GlobalSearch.search(query, notes, tasks, projects, meths)
     val kindEmoji = mapOf("topic" to "📚", "note" to "📝", "task" to "📌", "project" to "📁", "methodology" to "🗂")
     val kindLabel = mapOf(
-        "topic" to Lang.t("Topics", "المواضيع"), "note" to Lang.t("Notes", "الملاحظات"),
+        "topic" to Lang.t("Topics", "المواضيع"), "note" to Lang.t("Notes", "Notes"),
         "task" to Lang.t("Tasks", "المهام"), "project" to Lang.t("Projects", "المشاريع"),
-        "methodology" to Lang.t("Methods", "المنهجيات")
+        "methodology" to Lang.t("Methodology", "Methodology")
     )
     val kindOrder = listOf("topic", "note", "task", "project", "methodology")
 

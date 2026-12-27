@@ -88,7 +88,7 @@ fun HomeScreen(
                 Text(
                     Lang.t(
                         "Today’s focus: cards, topic, findings, writeups.",
-                        "تركيز اليوم: كروت، موضوع، findings، رايت أبز."
+                        "تركيز اليوم: كروت، موضوع، findings، writeups."
                     ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onPrimaryContainer

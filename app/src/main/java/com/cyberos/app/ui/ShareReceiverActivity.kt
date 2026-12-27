@@ -48,7 +48,7 @@ class ShareReceiverActivity : Activity() {
                 )
                 Toast.makeText(
                     this,
-                    Lang.t("Saved to CyberOS Research", "اتحفظ في أبحاث CyberOS"),
+                    Lang.t("Saved to CyberOS Research", "اتحفظ في Research بتاع CyberOS"),
                     Toast.LENGTH_SHORT
                 ).show()
             } else {

@@ -33,7 +33,7 @@ fun BlogsLinksScreen(snapshot: BlogsLinksSnapshot, onBack: () -> Unit) {
 
     Scaffold(topBar = {
         TopAppBar(
-            title = { Text(Lang.t("Blogs and Links", "المدونات والروابط")) },
+            title = { Text(Lang.t("Blogs and Links", "Blogs والروابط")) },
             navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, contentDescription = "Back") } }
         )
     }) { pad ->
@@ -45,7 +45,7 @@ fun BlogsLinksScreen(snapshot: BlogsLinksSnapshot, onBack: () -> Unit) {
             )
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(tab == null, { tab = null }, label = { Text("${Lang.t("All", "الكل")} ${snapshot.entries.size}") })
-                FilterChip(tab == BlogLinkKind.BLOG, { tab = BlogLinkKind.BLOG }, label = { Text("${Lang.t("Blogs", "مدونات")} $blogs") })
+                FilterChip(tab == BlogLinkKind.BLOG, { tab = BlogLinkKind.BLOG }, label = { Text("${Lang.t("Blogs", "Blogs")} $blogs") })
                 FilterChip(tab == BlogLinkKind.LINK, { tab = BlogLinkKind.LINK }, label = { Text("${Lang.t("Links", "روابط")} $links") })
             }
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -64,7 +64,7 @@ fun BlogsLinksScreen(snapshot: BlogsLinksSnapshot, onBack: () -> Unit) {
             }
             if (shown.isEmpty()) {
                 EmptyState(
-                    if (snapshot.entries.isEmpty()) Lang.t("No blogs or links bundled yet.", "لا توجد مدونات أو روابط بعد.")
+                    if (snapshot.entries.isEmpty()) Lang.t("No blogs or links bundled yet.", "مفيش blogs أو روابط لسه.")
                     else Lang.t("Nothing matches.", "لا نتائج.")
                 )
             } else {

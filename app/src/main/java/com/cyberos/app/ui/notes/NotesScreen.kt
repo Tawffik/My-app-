@@ -36,11 +36,11 @@ fun NotesScreen(
         Spacer(Modifier.height(8.dp))
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(Lang.t("Notes", "النوتس"), style = MaterialTheme.typography.headlineSmall)
+                Text(Lang.t("Notes", "Notes"), style = MaterialTheme.typography.headlineSmall)
                 Text(
                     Lang.t(
                         "Wiki links [[Note]] · #tags · folders · backlinks",
-                        "روابط [[نوت]] · #تاج · مجلدات · backlinks"
+                        "روابط [[note]] · #tag · مجلدات · backlinks"
                     ),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -113,7 +113,7 @@ fun NotesScreen(
             EmptyState(
                 Lang.t(
                     "No notes yet. Use a template or Daily. Link notes with [[Title]].",
-                    "مفيش نوتس. استخدم قالب أو يومي. اربط بـ [[عنوان]]."
+                    "مفيش notes. استخدم قالب أو يومي. اربط بـ [[عنوان]]."
                 )
             )
         } else {
@@ -188,7 +188,7 @@ fun NotesScreen(
     deleteTarget?.let { n ->
         AlertDialog(
             onDismissRequest = { deleteTarget = null },
-            title = { Text(Lang.t("Delete note?", "حذف النوت؟")) },
+            title = { Text(Lang.t("Delete note?", "حذف الـ note؟")) },
             text = { Text(n.title.ifBlank { "Untitled" }) },
             confirmButton = {
                 TextButton(onClick = { state.delete(n.id); deleteTarget = null }) {

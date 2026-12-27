@@ -51,7 +51,7 @@ fun LearningScreen(
             Text(
                 Lang.t(
                     "Pick a path → study topic → open sources → notes → apply.",
-                    "اختار مسار → ذاكر موضوع → افتح المصادر → نوتس → طبّق."
+                    "اختار مسار → ذاكر موضوع → افتح المصادر → Notes → طبّق."
                 ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
