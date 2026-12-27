@@ -49,7 +49,7 @@ class TerminologyNavTest {
     fun `hub options order by importance, unknown ids last and stable`() {
         fun opt(id: String) = HubOption(id, id, "") {}
         val shuffled = listOf(
-            opt("system"), opt("resources"), opt("blogs_links"), opt("radar"),
+            opt("system"), opt("resources"), opt("sync_library"), opt("blogs_links"), opt("radar"),
             opt("future_a"), opt("future_b")
         )
         assertEquals(
