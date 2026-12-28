@@ -11,7 +11,12 @@ object GlobalSearch {
 
     private const val LIMIT = 8
 
-    fun search(q: String, notes: List<Note>, tasks: List<Task>, projects: List<Project>, meths: List<Methodology>): List<Hit> {
+    fun search(
+        q: String, notes: List<Note>, tasks: List<Task>, projects: List<Project>, meths: List<Methodology>,
+        research: List<ResearchItem> = emptyList(),
+        links: List<BlogLinkEntry> = emptyList(),
+        resources: List<ResourceEntry> = emptyList()
+    ): List<Hit> {
         val query = q.trim().lowercase()
         if (query.isEmpty()) return emptyList()
         val out = mutableListOf<Hit>()
@@ -55,6 +60,27 @@ object GlobalSearch {
 
         meths.filter { m -> m.title.lowercase().contains(query) || m.steps.any { it.objective.lowercase().contains(query) } }
             .take(LIMIT).forEach { m -> out.add(Hit("methodology", m.id.toString(), m.title, "Methodology")) }
+
+        // Study sources (2026-12-28): research/writeups, blogs-links and
+        // resources were the main reading surfaces yet invisible to global
+        // search. Bookmarked research ranks first; link/resource hits carry
+        // the URL as ref and open through BrowserLauncher (https-only).
+        research.filter { r ->
+            r.title.lowercase().contains(query) || r.summary.lowercase().contains(query) ||
+                r.category.lowercase().contains(query) || r.vulnerabilityType.lowercase().contains(query) ||
+                r.tags.any { it.lowercase().contains(query) }
+        }.sortedByDescending { it.bookmarked }.take(LIMIT)
+            .forEach { r -> out.add(Hit("research", r.id.toString(), r.title, r.category)) }
+
+        links.filter { e ->
+            e.title.lowercase().contains(query) || e.summary.lowercase().contains(query) ||
+                e.category.lowercase().contains(query) || e.source.lowercase().contains(query)
+        }.take(LIMIT).forEach { e -> out.add(Hit("link", e.url, e.title, e.category)) }
+
+        resources.filter { e ->
+            e.title.lowercase().contains(query) || e.note.lowercase().contains(query) ||
+                e.section.lowercase().contains(query) || e.source.lowercase().contains(query)
+        }.take(LIMIT).forEach { e -> out.add(Hit("resource", e.url, e.title, e.section)) }
 
         return out
     }

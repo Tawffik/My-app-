@@ -18,17 +18,22 @@ import com.cyberos.app.ui.lang.Lang
 @Composable
 fun SearchScreen(
     notes: List<Note>, tasks: List<Task>, projects: List<Project>, meths: List<Methodology>,
+    research: List<ResearchItem> = emptyList(), links: List<BlogLinkEntry> = emptyList(),
+    resources: List<ResourceEntry> = emptyList(),
     onOpen: (String, String) -> Unit, onBack: () -> Unit
 ) {
     var query by remember { mutableStateOf("") }
-    val hits = GlobalSearch.search(query, notes, tasks, projects, meths)
-    val kindEmoji = mapOf("topic" to "📚", "note" to "📝", "task" to "📌", "project" to "📁", "methodology" to "🗂")
+    val hits = GlobalSearch.search(query, notes, tasks, projects, meths, research, links, resources)
+    val kindEmoji = mapOf("topic" to "📚", "note" to "📝", "task" to "📌", "project" to "📁", "methodology" to "🗂", "research" to "🔬", "link" to "🔗", "resource" to "🧰")
     val kindLabel = mapOf(
         "topic" to Lang.t("Topics", "المواضيع"), "note" to Lang.t("Notes", "Notes"),
         "task" to Lang.t("Tasks", "المهام"), "project" to Lang.t("Projects", "المشاريع"),
-        "methodology" to Lang.t("Methodology", "Methodology")
+        "methodology" to Lang.t("Methodology", "Methodology (منهجية)"),
+        "research" to Lang.t("Research", "Research (بحث وقراءة)"),
+        "link" to Lang.t("Blogs & Links", "Blogs & Links (مدونات وروابط)"),
+        "resource" to Lang.t("Resources", "Resources (مصادر)")
     )
-    val kindOrder = listOf("topic", "note", "task", "project", "methodology")
+    val kindOrder = listOf("topic", "research", "note", "link", "resource", "task", "project", "methodology")
 
     Column(Modifier.fillMaxSize().padding(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -57,6 +62,7 @@ fun SearchScreen(
                                     Spacer(Modifier.width(10.dp))
                                     Column(Modifier.weight(1f)) {
                                         Text(h.title, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                        if (h.subtitle.isNotBlank()) Text(h.subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                     }
                                 }
                             }
