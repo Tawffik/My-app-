@@ -379,6 +379,8 @@ fun CyberOSApp() {
                     searchOpen -> SearchScreen(
                         notes = notesState.notes, tasks = taskState.tasks,
                         projects = projectState.list, meths = methState.list,
+                        research = researchState.items, links = blogsLinks.entries,
+                        resources = resources.entries,
                         onOpen = { kind, ref ->
                             searchOpen = false
                             when (kind) {
@@ -387,6 +389,9 @@ fun CyberOSApp() {
                                 "task" -> taskEditId = ref.toLong()
                                 "project" -> projectOpenId = ref.toLong()
                                 "methodology" -> methOpenId = ref.toLong()
+                                "research" -> researchOpenId = ref.toLong()
+                                // ref is the URL; BrowserLauncher is https-only (UrlPolicy)
+                                "link", "resource" -> BrowserLauncher.open(appCtx, ref)
                             }
                         },
                         onBack = { searchOpen = false }
