@@ -3,7 +3,8 @@
 آخر تحديث: 2026-12-27، من قراءة الكود على `main` (`f3b28f3`).
 الحجم: 116 ملف Kotlin في `app/src/main` (~15.2k سطر) + 43 ملف unit tests.
 Single-module Android app (`:app`)، Kotlin + Jetpack Compose + Material 3،
-minSdk 26 / targetSdk 34 / compileSdk 34، versionName 1.1.1 (versionCode 41).
+minSdk 26 / targetSdk 34 / compileSdk 34، versionName 1.2.0 (versionCode 42).
+الأرقام دي من `app/build.gradle.kts` وبيحرسها `scripts/check_version_docs.py`.
 
 ## الفكرة في سطر
 
