@@ -50,7 +50,9 @@ fun CyberOSApp() {
     val appCtx = LocalContext.current.applicationContext
 
     val langStore = remember { LangStore(appCtx).also { Lang.current = it.load() } }
-    val noteStore = remember { NoteStore(appCtx) }
+    // AppContainer owns + registers every file-backed store (backup reload).
+    val container = remember { AppContainer(appCtx) }
+    val noteStore = container.noteStore
     val notesState = remember { NotesState(noteStore) }
     val vault = remember { ApiKeyVault(appCtx) }
     val aiSettings = remember { AiSettingsStore(appCtx) }
@@ -58,24 +60,24 @@ fun CyberOSApp() {
     val aiState = remember { AiState(vault, aiSettings, aiClient) }
     val chatArchiveState = remember { ChatArchiveState(ChatArchiveStore(appCtx)) }
     val councilState = remember { CouncilState(vault, aiSettings, aiClient, CouncilStore(appCtx)) }
-    val cardStore = remember { FlashcardStore(appCtx).also { it.ensureSeeded() } }
+    val cardStore = container.cardStore
     val reviewState = remember { ReviewState(cardStore) }
-    val methStore = remember { MethodologyStore(appCtx).also { it.ensureSeeded() } }
+    val methStore = container.methStore
     val methState = remember { MethodologyState(methStore) }
     val progressStore = remember { ProgressStore(appCtx) }
     val progressState = remember { ProgressState(progressStore) }
-    val customPathStore = remember { CustomPathStore(appCtx) }
+    val customPathStore = container.customPathStore
     // merge user paths into curriculum
     CyberCurriculum.dynamicPaths = customPathStore.all()
-    val taskStore = remember { TaskStore(appCtx) }
+    val taskStore = container.taskStore
     val taskState = remember { TaskState(taskStore) }
-    val projectStore = remember { ProjectStore(appCtx) }
+    val projectStore = container.projectStore
     val projectState = remember { ProjectState(projectStore) }
     val quizState = remember { QuizState() }
-    val researchItemStore = remember { ResearchItemStore(appCtx) }
-    val researchSourceStore = remember { ResearchSourceStore(appCtx).also { it.ensureSeeded() } }
-    val sourceSyncStore = remember { SourceSyncStore(appCtx) }
-    val localLibraryStore = remember { LocalLibraryStore(appCtx) }
+    val researchItemStore = container.researchItemStore
+    val researchSourceStore = container.researchSourceStore
+    val sourceSyncStore = container.sourceSyncStore
+    val localLibraryStore = container.localLibraryStore
     val researchFetcher = remember { ResearchFetcher(researchSourceStore, researchItemStore, sourceSyncStore) }
     val researchState = remember { ResearchState(researchItemStore, researchSourceStore, researchFetcher, appCtx) }
     // One Daily Reading plan shared by Home hero + Daily Brief + Research.
@@ -84,9 +86,9 @@ fun CyberOSApp() {
     ) { researchState.dailyPlan(10) }
     // Idea Chains auto-refresh daily / on sync (stored; see IdeaChaining).
     val ideaChains = remember(researchState.items) { researchState.ideaChains() }
-    val bbProgramStore = remember { BugBountyProgramStore(appCtx) }
-    val bbFindingStore = remember { BugBountyFindingStore(appCtx) }
-    val bbAssetStore = remember { BugBountyAssetStore(appCtx) }
+    val bbProgramStore = container.bbProgramStore
+    val bbFindingStore = container.bbFindingStore
+    val bbAssetStore = container.bbAssetStore
     val bugBountyState = remember { BugBountyState(bbProgramStore, bbFindingStore, bbAssetStore) }
     val checklistProgress = remember { ChecklistProgressStore(appCtx) }
 
@@ -95,15 +97,7 @@ fun CyberOSApp() {
     val refreshAll: () -> Unit = {
         // Backup import rewrites files under live stores; reload every
         // cache from disk first or the next persist overwrites the import.
-        listOf<() -> Unit>(
-            { noteStore.reloadFromDisk() }, { cardStore.reloadFromDisk() },
-            { methStore.reloadFromDisk() }, { taskStore.reloadFromDisk() },
-            { projectStore.reloadFromDisk() }, { customPathStore.reloadFromDisk() },
-            { researchItemStore.reloadFromDisk() }, { researchSourceStore.reloadFromDisk() },
-            { sourceSyncStore.reloadFromDisk() }, { localLibraryStore.reloadFromDisk() },
-            { bbProgramStore.reloadFromDisk() }, { bbFindingStore.reloadFromDisk() },
-            { bbAssetStore.reloadFromDisk() }
-        ).forEach { runCatching { it() } }
+        container.reloadAllStores()
         CyberCurriculum.dynamicPaths = customPathStore.all()
         notesState.reload(); methState.refresh(); progressState.refresh()
         reviewState.start(); taskState.refresh(); projectState.refresh(); chatArchiveState.refresh()

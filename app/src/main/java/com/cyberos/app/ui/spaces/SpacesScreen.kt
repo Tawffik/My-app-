@@ -34,7 +34,7 @@ fun SpacesScreen(cached: SpacesSync.ResearchLabSummary? = null) {
     }
 
     Column(Modifier.padding(16.dp)) {
-        Text("Spaces — معمل الأبحاث", style = MaterialTheme.typography.titleLarge)
+        Text("Spaces — Research Lab", style = MaterialTheme.typography.titleLarge)
         val s = summary
         if (s == null) {
             Text("لا توجد نسخة متزامنة بعد — افتح مرة واحدة بالإنترنت.")

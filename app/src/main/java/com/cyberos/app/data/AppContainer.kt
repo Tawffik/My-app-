@@ -1,6 +1,9 @@
 package com.cyberos.app.data
 
 import android.content.Context
+import com.cyberos.app.flashcards.FlashcardStore
+import com.cyberos.app.learning.CustomPathStore
+import com.cyberos.app.methodology.MethodologyStore
 
 /**
  * AppContainer — manual DI root (Hilt rejected: codegen weight for a

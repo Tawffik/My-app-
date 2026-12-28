@@ -4,7 +4,7 @@ import org.json.JSONObject
 import java.net.URL
 
 /**
- * SpacesSync — reads Muse Space data exported to GitHub (data/spaces/*.json).
+ * SpacesSync — reads Muse Space data exported to GitHub (data/spaces/&lt;slug&gt;.json).
  * Offline-first: caller caches last good JSON; if Muse is down, last synced
  * copy in the repo remains readable. No new dependencies (org.json built-in).
  */

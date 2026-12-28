@@ -20,7 +20,9 @@ Staged order (one branch each, build+unit+emulator smoke gate each):
    IME), predictive back, photo picker / notification permission recheck.
 4. Dependency minors (core-ktx, activity, work, okhttp) one group at a time.
 
-Blocker named: this lane could not build/test (execution-risk check on
-clone); no version change is landed unbuilt. Next literal: lane with build
+Update 2026-12-28 (slices-build lane): manual kotlinc compile + JUnit
+305/305 green on muse/cyberos-slices-build-20261228; Gradle daemon
+unreachable in VM sandbox, so CI assembleDebug remains the APK gate.
+No version change is landed unbuilt. Next literal: lane with build
 access runs slice 1, CI assembleDebug+testDebugUnitTest green, then merge.
 Kill: if AGP 9 breaks plugins, pin last AGP 8.x supporting SDK 36 instead.

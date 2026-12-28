@@ -2,7 +2,7 @@
 
 Proof 2026-12-28: Research Lab (ai-business-ideas-and-opportunities)
 exported via space actions getboard+getlab -> data/spaces/research-lab.json
-(29 opportunities, 30 signals, 470 research items, 6 intersections, 8 slices).
+(29 opportunities, 30 signals, 470 research items, 7 intersections, 8 slices).
 CyberOS reader: app/src/main/java/com/cyberos/app/data/SpacesSync.kt
 (org.json, no new deps, cache last good copy offline).
 
