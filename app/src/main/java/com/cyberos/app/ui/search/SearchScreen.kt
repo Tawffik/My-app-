@@ -28,9 +28,9 @@ fun SearchScreen(
     val kindLabel = mapOf(
         "topic" to Lang.t("Topics", "المواضيع"), "note" to Lang.t("Notes", "Notes"),
         "task" to Lang.t("Tasks", "المهام"), "project" to Lang.t("Projects", "المشاريع"),
-        "methodology" to Lang.t("Methodology", "Methodology (منهجية)"),
-        "research" to Lang.t("Research", "Research (بحث وقراءة)"),
-        "link" to Lang.t("Blogs & Links", "Blogs & Links (مدونات وروابط)"),
+        "methodology" to Lang.t("Methodology", "Methodology (خطوات الشغل)"),
+        "research" to Lang.t("Research", "Research (قراءة ومتابعة)"),
+        "link" to Lang.t("Blogs & Links", "Blogs & Links (مقالات وروابط خارجية)"),
         "resource" to Lang.t("Resources", "Resources (مصادر)")
     )
     val kindOrder = listOf("topic", "research", "note", "link", "resource", "task", "project", "methodology")
