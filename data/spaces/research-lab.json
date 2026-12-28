@@ -1,11 +1,11 @@
 {
  "space": "ai-business-ideas-and-opportunities",
- "exported_at": "2026-12-28T09:16:22.237760+00:00",
+ "exported_at": "2026-12-28T09:17:00.335112+00:00",
  "counts": {
   "opportunities": 29,
   "signals": 30,
   "research_items": 470,
-  "intersections": 6,
+  "intersections": 7,
   "slices": 8
  },
  "board": {
@@ -1113,6 +1113,14 @@
  },
  "lab": {
   "intersections": [
+   {
+    "aTitle": "SYNC-PROOF-20261228",
+    "bTitle": "CyberOS",
+    "hypothesis": "edit in Space appears in GitHub JSON after sync",
+    "id": 7,
+    "status": "idea",
+    "test": "export+push+fetch raw"
+   },
    {
     "aTitle": "Agentic Commerce × Trust",
     "bTitle": "Compliance مدفوعات/فاتورة",
