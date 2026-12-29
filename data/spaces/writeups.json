@@ -1,6 +1,6 @@
 {
  "exported_at": "2026-12-29",
- "count": 207,
+ "count": 213,
  "items": [
   {
    "bugClass": "",
@@ -11,8 +11,8 @@
    "id": 101,
    "itemKey": "medium-writers-owner-screenshots",
    "kind": "follow",
-   "lessonHuman": "",
-   "lessonSystem": "",
+   "lessonHuman": "قائمة writers Medium دي أفكار تندرس مش inventory روابط تتقرأ؛ ابدأ بالأقوى تصنيفًا مثل 0xNotNull المقسّم للـvulns، واستخرج نمطًا واحدًا قابلًا للاختبار بدل قراءة كل كاتب.",
+   "lessonSystem": "الـconsumer هو التحديث اليومي: لكل writer يُسجل inspected/strong/rejected، ولا يدخل إلا نمط واحد بـconsumer واختبار أو لا شيء؛ 30 يوم بصفر نمط دخل cell أو غيّر اختيارًا يقللهم لمصدر أسبوعي.",
    "nextAction": "يوميًا: جديد الـwriters، فلترة قوية، نمط واحد بـconsumer واختبار أو لا شيء.",
    "priority": 5,
    "readAt": null,
@@ -24,7 +24,7 @@
    "status": "must",
    "surface": "",
    "title": "writers Medium من صور المالك: يوسف/إكسبلويتر/مكي/غندار/حجر/مهدي صالحي/كانيتي/جدوسر/أوتشيها/تيريون/نوت نال/هانغورو",
-   "updatedAt": "2026-12-27T07:03:04.637Z"
+   "updatedAt": "2026-12-29T18:29:54.274Z"
   },
   {
    "bugClass": "",
@@ -35,8 +35,8 @@
    "id": 102,
    "itemKey": "program-radar-platforms-owner",
    "kind": "source",
-   "lessonHuman": "",
-   "lessonSystem": "",
+   "lessonHuman": "كثرة منصات radar programs لا تعني هدفًا جيدًا؛ قارن المرشحين بنقاط كاملة (pay وcompetition وresponsiveness وduplicate) لا بمعيار واحد، وseat/EV نقاط تسجيل وتقييم لا إذن يوقف تسجيلًا قانونيًا في scope.",
+   "lessonSystem": "الـconsumer هو فحص radar اليومي: dedupe المرشحين عبر المنصات، scoring كامل، ومرشح واحد بأعلى نقاط يتحرك لخطوة تالية؛ 30 يوم بلا مرشح واحد يقلل المنصات المكررة ويبقي الأعلى إشارة فقط.",
    "nextAction": "دمج في فحص radar اليومي، مرشح واحد بأعلى نقاط.",
    "priority": 5,
    "readAt": null,
@@ -48,7 +48,7 @@
    "status": "must",
    "surface": "",
    "title": "radar programs ومنصات: bbradar/bbscope/HexBrain/HackenProof/Cantina/KrazePlanet/Inspectiv",
-   "updatedAt": "2026-12-27T07:03:04.670Z"
+   "updatedAt": "2026-12-29T18:30:12.836Z"
   },
   {
    "bugClass": "",
@@ -59,8 +59,8 @@
    "id": 105,
    "itemKey": "telegram-writeup-channels-owner",
    "kind": "source",
-   "lessonHuman": "",
-   "lessonSystem": "",
+   "lessonHuman": "قنوات Telegram مجمّعات للسرعة لا مصادر أصلية؛ القيمة اكتشاف مبكر والحكم دائمًا من الـwriteup الأصلي، لا من إعادة النشر.",
+   "lessonSystem": "الـconsumer هو التحديث اليومي: Daily_Writeups وSecurityCipher أولًا والباقي عند غياب إشارة، مع عدّ inspected/unique/strong؛ أسبوعان بصفر writeup فريد قوي أو تكرار >80% يوقف القنوات الضعيفة.",
    "nextAction": "يوميًا Daily_Writeups + SecurityCipher أولًا، الباقي عند غياب إشارة.",
    "priority": 5,
    "readAt": null,
@@ -72,7 +72,7 @@
    "status": "must",
    "surface": "",
    "title": "قنوات Telegram للwriteups اليومية من صور المالك",
-   "updatedAt": "2026-12-27T07:03:04.745Z"
+   "updatedAt": "2026-12-29T18:30:28.763Z"
   },
   {
    "bugClass": "",
@@ -83,8 +83,8 @@
    "id": 107,
    "itemKey": "research-labs-blogs-notion",
    "kind": "blog",
-   "lessonHuman": "",
-   "lessonSystem": "",
+   "lessonHuman": "البحث الأصلي في labs مثل PortSwigger وTrail of Bits يعطي primitive قبل ازدحام الـwriteups؛ اقرأ نمطًا واحدًا بعمق وترجمه على surface حقيقي بدل جمع عناوين.",
+   "lessonSystem": "الـconsumer هو hunt/prove: فحص أسبوعي يحوّل كل primitive مرشحة إلى tuple في cell واحدة أو park بسبب مكتوب؛ 30 يوم بلا primitive قابلة للتطبيق على surface بتاعنا يقلل الفحص ويعيد ترتيب الـlabs.",
    "nextAction": "فحص أسبوعي، ترجمة نمط لـcell واحدة.",
    "priority": 5,
    "readAt": null,
@@ -96,7 +96,7 @@
    "status": "must",
    "surface": "",
    "title": "blogs بحث أصلية: Trail of Bits/PortSwigger/watchTowr/ProjectDiscovery/Datadog/Cloudflare",
-   "updatedAt": "2026-12-27T07:03:14.308Z"
+   "updatedAt": "2026-12-29T18:31:07.214Z"
   },
   {
    "bugClass": "SSRF/OAuth redirect",
@@ -107,8 +107,8 @@
    "id": 109,
    "itemKey": "url-parser-null-origin-bypass",
    "kind": "tip",
-   "lessonHuman": "",
-   "lessonSystem": "",
+   "lessonHuman": "اختلاف الـparser بين ما يراه الـvalidator وما يصل الـbackend هو الـbug نفسه؛ جرّب أنماط @ و# وnull byte والترميز المزدوج على حساباتنا فقط وقارن وجهة الـredirect الفعلية لا رسالة الخطأ فقط.",
+   "lessonSystem": "الـconsumer هو matrix URL validation في أول cell فيها OAuth redirect أو SSRF allowlist أو CORS: لكل pattern اختبار control/attack/negative وتوثيق status ووجهة الـredirect؛ رفض كل الأنماط بنفس الرسالة على surfaceين يقتل عائلة الأنماط لهذا الـstack.",
    "nextAction": "إضافة لـmatrix URL validation في أول cell OAuth/SSRF.",
    "priority": 5,
    "readAt": null,
@@ -120,7 +120,7 @@
    "status": "must",
    "surface": "",
    "title": "تجاوز تحقق URL/Origin: null byte و@ و# وترميز مزدوج",
-   "updatedAt": "2026-12-27T07:03:14.386Z"
+   "updatedAt": "2026-12-29T18:31:17.680Z"
   },
   {
    "bugClass": "",
@@ -155,8 +155,8 @@
    "id": 111,
    "itemKey": "twitter-intake-design-daily",
    "kind": "source",
-   "lessonHuman": "",
-   "lessonSystem": "",
+   "lessonHuman": "النظام المقاس أثبت أن named authors وresearch blogs أعلى precision من topic search والمجمّعات؛ الجودة تأتي من الرفض الموثق لا من كمية الجمع.",
+   "lessonSystem": "الـconsumer هو التحديث اليومي 09:20 Africa/Cairo: عدّ inspected/strong/rejected وprecision، ولا يدخل إلا pattern بـconsumer واختبار صغير وfalsifier مرتبًا الأقوى أولًا؛ 14 يوم بصفر pattern وصل cell أو precision <20% على ≥30 inspected يقلله لأسبوعي صراحة.",
    "nextAction": "Run in daily refresh 09:20 Africa/Cairo.",
    "priority": 5,
    "readAt": null,
@@ -168,7 +168,7 @@
    "status": "must",
    "surface": "",
    "title": "نظام Twitter اليومي المقاس: writers مسميون + blogs بحث + SecurityCipher",
-   "updatedAt": "2026-12-27T07:07:56.219Z"
+   "updatedAt": "2026-12-29T18:32:14.790Z"
   },
   {
    "bugClass": "",
@@ -844,6 +844,30 @@
   },
   {
    "bugClass": "",
+   "createdAt": "2026-12-29T18:28:06.810Z",
+   "detail": "Pattern: benchmark بـ72 GHSA مقسمة DEV/sealed HELDOUT مع symbol-leakage guard، وكل episode ليها unpatched+patched pair؛ SAST union وصل 27.8% file localization وانهار لـ5.6% تحت paired parent->fix discrimination؛ Stage-B paired-control execution كبس FP من 6% لـ2% على PRs عادية. Consumer: verifier/benchmark عندنا — أي detector/rule لازم يعدي specificity على fixed version مش بس يولع على vulnerable، وheldout مقفول ضد تسريب الرموز. أرقام المؤلف ادعاء لحد إعادة قياس محلية.",
+   "falsifier": "على 10 rules عندنا، اللي يعدي vulnerable يعدي patched بنفس النسبة تقريبًا، يبقى الـpair مش بيضيف إشارة.",
+   "hypothesis": "إضافة patched-pair specificity لأي rule/detector عندنا هتكشف false positives مخفية ورا recall شكله كويس.",
+   "id": 209,
+   "itemKey": "stratified72-paired-control-specificity-20261229",
+   "kind": "idea",
+   "lessonHuman": "",
+   "lessonSystem": "",
+   "nextAction": "طبق parent/fix pair على rule واحدة موجودة وقيس discrimination قبل أي توسع.",
+   "priority": 5,
+   "readAt": null,
+   "sort": 0,
+   "sourceDate": "2026-12-21T00:00:00.000Z",
+   "sourceName": "Stratified-72 Zenodo v1.1.0 2026-12-21",
+   "sourceUrl": "https://zenodo.org/records/25492788",
+   "stage": "queued",
+   "status": "",
+   "surface": "",
+   "title": "Stratified-72: paired parent->fix specificity control يكشف انهيار SAST من 27.8% لـ5.6%",
+   "updatedAt": "2026-12-29T18:28:06.810Z"
+  },
+  {
+   "bugClass": "",
    "createdAt": "2026-12-27T07:03:04.697Z",
    "detail": "من صور المالك ونوشِن: securitycipher.com/bounty-writeups و/cloud-misconfig و/ai-generated-code-security. consumer: اختيار هدف وbug classes حديثة.",
    "falsifier": "لا نمط قابل للاختبار في 14 يوم.",
@@ -1468,6 +1492,102 @@
   },
   {
    "bugClass": "",
+   "createdAt": "2026-12-29T18:27:47.765Z",
+   "detail": "Pattern: لا hunt من غير SCOPE.md مكتوب فيه ALLOW/DENY وحالة authorization ومين راجع وprogram handle؛ fleet مقفول orchestrator + 3 workers max؛ تقسيم models بالأدوار (orchestrator/hunt-maker/independent checker/JS analyst/adversarial triage/bulk)؛ credentials mode-600 بره checkout؛ الهدف findings reproduced وdedup-clean مش عدد attempts. Consumer: hackbot dispatch/scope gate وseat custody عندنا — scope كملف مراجع قبل الإرسال، مش prompt. أرقام المؤلف ادعاءات، النمط هو القابل للاختبار.",
+   "falsifier": "cell واحدة بالشكل ده تطلع نفس duplicate/glue أو scope file يتعطل تحديثه فيفوت target صالح، يبقى الشكل عبء.",
+   "hypothesis": "scope ملف مراجع + سقف fleet صغير + checker مستقل يقلل out-of-scope وduplicate وglue مقارنة بفتح lanes بلا سقف.",
+   "id": 208,
+   "itemKey": "ofjaaah-hackbot-failclosed-scope-fleetcap-20261229",
+   "kind": "idea",
+   "lessonHuman": "",
+   "lessonSystem": "",
+   "nextAction": "أصغر اختبار: SCOPE.md واحد لcell جاية + fleet cap 1+3، قارن duplicate/glue ضد cell سابقة.",
+   "priority": 4,
+   "readAt": null,
+   "sort": 0,
+   "sourceDate": "2026-12-21T00:00:00.000Z",
+   "sourceName": "OFJAAAH HACKBOT blog (search 2026-12-29)",
+   "sourceUrl": "https://ofjaaah.com/en/blog/hackbot-orquestrador-bug-bounty",
+   "stage": "queued",
+   "status": "",
+   "surface": "",
+   "title": "OFJAAAH HACKBOT fail-closed: SCOPE.md ALLOW/DENY مراجع + سقف fleet ‏1+3 + checker منفصل",
+   "updatedAt": "2026-12-29T18:27:47.765Z"
+  },
+  {
+   "bugClass": "",
+   "createdAt": "2026-12-29T18:28:24.192Z",
+   "detail": "Pattern ثلاثي: repo-wide AI analysis (غالي/ضوضاء)، targeted (Opengrep/Semgrep/OpenAnt/SARIF يطلع locations وبعدين AI يحلل كل واحدة مستقل — sweet spot)، static بس من غير AI. Consumer: static lane في hackbot — توجيه كل check لنوعه بدل رمي repo كله على model أو SAST خام. Beta، يحتاج agent provider للأنواع AI.",
+   "falsifier": "على repo واحد معروف، targeted يطلع نفس FP بتاع static أو يفوت اللي repo-wide لقاه بتكلفة أعلى.",
+   "hypothesis": "targeted discovery+per-location AI يقلل FP والتكلفة مقارنة repo-wide، ويتفوق على static خام في checks خاصة بالكود.",
+   "id": 210,
+   "itemKey": "owasp-aghast-targeted-discovery-ai-per-location-20261229",
+   "kind": "idea",
+   "lessonHuman": "",
+   "lessonSystem": "",
+   "nextAction": "اختبار صغير: check واحد targeted على repo عندنا، قارن FP/وقت ضد static خام.",
+   "priority": 4,
+   "readAt": null,
+   "sort": 0,
+   "sourceDate": "2026-12-28T00:00:00.000Z",
+   "sourceName": "OWASP AGHAST GitHub (published 2026-12-28)",
+   "sourceUrl": "https://github.com/owasp-aghast/aghast",
+   "stage": "queued",
+   "status": "",
+   "surface": "",
+   "title": "OWASP AGHAST: targeted checks — static discovery يحدد المكان والـAI يحكم كل location لوحده",
+   "updatedAt": "2026-12-29T18:28:24.192Z"
+  },
+  {
+   "bugClass": "",
+   "createdAt": "2026-12-29T18:28:38.486Z",
+   "detail": "Pattern/فخ: Opengrep v2.2.0 (2026-12-16) cross-file taint opt-in؛ وسم rule بـinterfile:true من غير --enable-interfile يخلي التحليل intrafile بصمت ويدي إحساس تغطية كاذب. Consumer: variant/Semgrep lane — أي receipt تغطية لازم يثبت flag المحرك شغال فعلًا بـcanary cross-file (source في ملف وsink في ملف تاني) قبل ادعاء no-hit. نفس عيلة fixed-detectors-degraded: success شكلي وهو degraded.",
+   "falsifier": "كل scans عندنا أصلًا مفعلة flag وcanary بيعدي، يبقى الفخ مش عندنا ويتقفل.",
+   "hypothesis": "canary cross-file واحد قبل أي scan هيكشف scans شغالة intrafile وهي فاكرة نفسها interfile.",
+   "id": 211,
+   "itemKey": "opengrep-interfile-optin-trap-20261229",
+   "kind": "idea",
+   "lessonHuman": "",
+   "lessonSystem": "",
+   "nextAction": "canary ملفين source->sink وشغل scan بالإعداد الحالي، سجل ولع ولا لا.",
+   "priority": 4,
+   "readAt": null,
+   "sort": 0,
+   "sourceDate": "2026-12-16T00:00:00.000Z",
+   "sourceName": "Opengrep deep dive 2026-12-29 (v2.2.0 2026-12-16)",
+   "sourceUrl": "https://blog.alextrinitywolf.com/blog/2026/12-opengrep-sast/",
+   "stage": "queued",
+   "status": "",
+   "surface": "",
+   "title": "Opengrep interfile taint: rule interfile:true لوحدها ما تشغلش المحرك — لازم --enable-interfile",
+   "updatedAt": "2026-12-29T18:28:38.486Z"
+  },
+  {
+   "bugClass": "",
+   "createdAt": "2026-12-29T18:28:56.030Z",
+   "detail": "قياس يوم واحد (363 runs/3085 calls): 71 من 85 stall wakes ما بدأتش worker ولا دمجت ولا خططت = ~15% تكلفة؛ tool results حوالي تلتين النص؛ cache بيضيع لما prompt يبدأ بمتغير — رتب stable->changing؛ سجل cached/new/cold-start لكل call عشان تعرف ليه cache ضاع. Consumer: crons/router عندنا على free quota — wake من غير جديد = حرق quota، وtool result مختصر افتراضيًا. النسب تقديرات صاحبها، لا تجمع.",
+   "falsifier": "قياس أسبوع: wakes الفاضية عندنا قليلة أصلًا أو الاختصار يخفي معلومة لازمة فيزود retries.",
+   "hypothesis": "wake بشرط جديد فعلي + tool results مختصرة + prompt ثابت الأول يقلل حرق quota من غير ما يفوت شغل.",
+   "id": 212,
+   "itemKey": "agent-swarm-stall-wake-cache-economics-20261229",
+   "kind": "idea",
+   "lessonHuman": "",
+   "lessonSystem": "",
+   "nextAction": "عد wakes الفاضية في crons يوم واحد وقارن، قبل أي تغيير.",
+   "priority": 4,
+   "readAt": null,
+   "sort": 0,
+   "sourceDate": "2026-12-28T00:00:00.000Z",
+   "sourceName": "shinaoka/agent-swarm issue 308 (2026-12-28)",
+   "sourceUrl": "https://github.com/shinaoka/agent-swarm/issues/308",
+   "stage": "queued",
+   "status": "",
+   "surface": "",
+   "title": "Cache economics مقاسة: stall wakes الفاضية 15% من التكلفة وtool results تلتين النص",
+   "updatedAt": "2026-12-29T18:28:56.030Z"
+  },
+  {
+   "bugClass": "",
    "createdAt": "2026-12-27T07:03:14.267Z",
    "detail": "ملحوظة المالك: دي تتبلغ؟ الجواب العملي: وحده غالبًا informative. قيمته سلسلة: reset poisoning/ATO/rate-limit bypass. consumer prove/report.",
    "falsifier": "reset مربوط بالحساب ولا تسريب token.",
@@ -1561,6 +1681,30 @@
    "surface": "analyze receipts / verdict denominator",
    "title": "Assay: one findings.json + explicit what-was-NOT-checked",
    "updatedAt": "2026-12-28T21:28:23.567Z"
+  },
+  {
+   "bugClass": "",
+   "createdAt": "2026-12-29T18:29:13.419Z",
+   "detail": "ادعاء tournament واحد (h4ck0rman 2026-12-26، model واحد DeepSeek V4.1 Flash): ARTEX دقة أقل وتكلفة أقل من Strix، وعلى أصعب challenge كل الأربعة صفر لحد hint واحد وبعدها حل سريع. النمط القابل للاختبار مش الترتيب: worker عالق يحتاج hint/strategist injection في لحظة stall مقاسة بدل تركه يحرق أو إعادة تشغيله من الصفر. Consumer: cell engine stall policy. أرقام challenge مش adoption proof.",
+   "falsifier": "على cells عالقة عندنا، hint ما يغيرش verdict أو يجر worker لطريق غلط بنفس المعدل.",
+   "hypothesis": "hint موجه بعد stall مقاس (زمن/محاولات) يفك cells عالقة أرخص من restart أو lane جديدة.",
+   "id": 213,
+   "itemKey": "hackbot-tournament-hint-after-stall-20261229",
+   "kind": "idea",
+   "lessonHuman": "",
+   "lessonSystem": "",
+   "nextAction": "عرف stall threshold واحد وجرب hint injection على cell عالقة واحدة بسجل قبل/بعد.",
+   "priority": 3,
+   "readAt": null,
+   "sort": 0,
+   "sourceDate": "2026-12-26T00:00:00.000Z",
+   "sourceName": "code320 tournament writeup 2026-12-28",
+   "sourceUrl": "https://code320.com/posts/ai-hacking-agents-tournament-artex/",
+   "stage": "queued",
+   "status": "",
+   "surface": "",
+   "title": "Tournament ARTEX/Strix: ‏45 دقيقة صفر وبعد hint واحد الحل في 75 ثانية — stall ثم hint مقاس",
+   "updatedAt": "2026-12-29T18:29:13.419Z"
   },
   {
    "bugClass": "SQL Injection",
@@ -1806,8 +1950,8 @@
    "bugClass": "Tweet intake",
    "createdAt": "2026-12-27T06:59:50.336Z",
    "detail": "المالك بعت 32 tweet (Jhaddix وdd_pwnd وzack0x01_ وIntigriti وغيرهم) واتقروا كلهم بتفاصيلهم. الحكم المسجل: 5 بس تستاهل الدخول باختبار وconsumer، و7 مfeedة deferredة (ARTEX-Ultra وكشف honeypot، hexbrain ببيانات الدفع، CDN XSS وكسر CSP، MCP SQLi، HexStrike وDecepticon، مراجع OWASP للذكاء الاصطناعي)، والباقي إعلان أو تكرار أو بره الشغل فاترفض بسبب. ده معيار الجودة اللي التحديث اليومي يمشي بيه: القوي يدخل، الضعيف ما يتخزنش.",
-   "falsifier": "",
-   "hypothesis": "",
+   "falsifier": "60 tweet inspected على دفعتين بصفر pattern وصل cell خلال 14 يوم، أو دخول >20% بلا consumer: المعيار فاشل عمليًا ويُعاد ضبط باب الـtweets أو يقلل لأسبوعي.",
+   "hypothesis": "تطبيق معيار دفعة 32 tweet (5 قوية فقط: consumer مسمى + اختبار صغير + falsifier، والرفض موثق بسبب) على كل دفعة tweets جديدة سيبقي الدخول ≤20% من الـinspected مع ≥1 pattern قوي أسبوعيًا يصل cell، بدل تخزين الضوضاء.",
    "id": 82,
    "itemKey": "2026-12-27-batch-32",
    "kind": "tweet",
@@ -1824,14 +1968,14 @@
    "status": "done",
    "surface": "",
    "title": "دفعة 32 tweet اتقرت واحدة واحدة: 5 قوية بس دخلت",
-   "updatedAt": "2026-12-27T06:59:50.336Z"
+   "updatedAt": "2026-12-29T18:28:36.488Z"
   },
   {
    "bugClass": "Recon / Methodology",
    "createdAt": "2026-12-27T06:59:50.798Z",
    "detail": "صاحب Bug Hunter's Methodology. tweets بتاعه الأخيرة اللي بعتها المالك عن separate evaluator وprofileات مقاعد — تفكير بنفس طريقة شغلنا. متابعة يومية على X، والقوي بس يدخل.",
-   "falsifier": "",
-   "hypothesis": "",
+   "falsifier": "30 يوم متابعة بصفر pattern دخل plan أو cell، أو كل الجديد تكرار للمنهجية المعروفة: تنزل المتابعة من يومية إلى أسبوعية.",
+   "hypothesis": "متابعة Jason Haddix يوميًا (consumer: recon plan وharness ideas) ستعطي patternين على الأقل خلال 30 يوم يدخلان recon plan أو cell ويغيّران ترتيب الـtuples، فوق ما في Bug Hunter's Methodology المعروفة.",
    "id": 90,
    "itemKey": "jason-haddix",
    "kind": "follow",
@@ -1848,7 +1992,7 @@
    "status": "must",
    "surface": "",
    "title": "Jason Haddix (@Jhaddix) — منهجية recon وmindset harness",
-   "updatedAt": "2026-12-27T06:59:50.798Z"
+   "updatedAt": "2026-12-29T18:28:53.555Z"
   },
   {
    "bugClass": "Custody / Execution",
@@ -2358,8 +2502,8 @@
    "bugClass": "Bug bounty",
    "createdAt": "2026-12-27T06:59:50.837Z",
    "detail": "مدونته في قسم الـblogs، ومتابعته على X للجديد قبل الـwriteups الكامل. نموذج العمق والـsurface الغني.",
-   "falsifier": "",
-   "hypothesis": "",
+   "falsifier": "60 يوم بصفر إشارة سبقت الـblog أو غيّرت اختيارًا، أو كل الإشارات وصلت بعد الـwriteup الكامل: تُلغى متابعة X ويبقى الـblog وحده.",
+   "hypothesis": "متابعة Sam Curry على X قبل اكتمال الـwriteup (consumer: hypothesis مبكرة عن surface أو bug class) ستلتقط إشارة واحدة على الأقل خلال 60 يوم تتحول إلى hypothesis قبل نشر الـblog الكامل وتغيّر اختيار cell.",
    "id": 91,
    "itemKey": "sam-curry-follow",
    "kind": "follow",
@@ -2376,7 +2520,7 @@
    "status": "must",
    "surface": "",
    "title": "Sam Curry (@samwcyo) — عمق في هدف واحد وسلاسل",
-   "updatedAt": "2026-12-27T06:59:50.837Z"
+   "updatedAt": "2026-12-29T18:29:02.470Z"
   },
   {
    "bugClass": "MCP authz / tool injection / resource traversal",
@@ -3318,8 +3462,8 @@
    "bugClass": "Writeups directory",
    "createdAt": "2026-12-27T06:59:50.021Z",
    "detail": "دليل آلاف الـwriteups اليدوية الاختيار: عنوان وtags وprogram وكاتب ومبلغ وتاريخ، قابل للبحث والترتيب. ده أرشيف الـmindset نفسه: قبل hunt أي program أو bug class، شوف إيه اتكتب واتدفع فيه.",
-   "falsifier": "",
-   "hypothesis": "",
+   "falsifier": "10 cells متتالية بحثها موثق بالـprogram والـbug class ولم يتغير فيها أي اختيار أو حكم duplicate: ينزل من خطوة إلزامية قبل الـcell إلى مرجع عند الحاجة فقط.",
+   "hypothesis": "قبل كل cell، بحث Pentester Land بالـprogram والـbug class (consumer: تحضير الـcell وبوابة duplicate) سيغيّر قرارًا واحدًا على الأقل — اختيار tuple أو حكم duplicate أو تقدير reward density — في 1 من كل 5 cells على الأقل.",
    "id": 76,
    "itemKey": "pentester-land-writeups",
    "kind": "blog",
@@ -3336,7 +3480,7 @@
    "status": "must",
    "surface": "",
    "title": "Pentester Land — دليل writeups مصنف بالـbug class والـprogram والمبلغ",
-   "updatedAt": "2026-12-27T06:59:50.021Z"
+   "updatedAt": "2026-12-29T18:28:00.282Z"
   },
   {
    "bugClass": "Broken Access Control / Business Logic",
@@ -3654,8 +3798,8 @@
    "bugClass": "Researcher blog",
    "createdAt": "2026-12-27T06:59:50.098Z",
    "detail": "نموذج الـmindset اللي عايزينها: فريق hunt Apple 3 شهور وطلع 55 vuln (11 critical) في بنية تحتية حقيقية، وwriteups Starbucks و16 شركة عربيات. عمق في هدف واحد وsurface غني وسلاسل، مش تنطيط.",
-   "falsifier": "",
-   "hypothesis": "",
+   "falsifier": "3 writeups منه تُرجمت إلى hypotheses ولم تدخل أي tuple منها cell واحدة، أو كلها duplicate لما عندنا: يتوقف التحويل المنهجي ويبقى مصدر قراءة فقط.",
+   "hypothesis": "دراسة writeup واحد تقيل من Sam Curry بعمق وتحويله إلى chain hypotheses وsurface map (consumer: plan الـcell التالية وscoring) ستنتج tuple قابلة للاختبار واحدة على الأقل لكل writeup يُدرس، بدل ملخصات سطحية لا تدخل أي cell.",
    "id": 77,
    "itemKey": "sam-curry-blog",
    "kind": "blog",
@@ -3672,7 +3816,7 @@
    "status": "must",
    "surface": "",
    "title": "Sam Curry — blog writeups تقيلة (Apple وStarbucks والعربيات)",
-   "updatedAt": "2026-12-27T06:59:50.098Z"
+   "updatedAt": "2026-12-29T18:28:19.709Z"
   },
   {
    "bugClass": "Mindset / Target selection",
@@ -4278,8 +4422,8 @@
    "bugClass": "Medium writer / IDOR",
    "createdAt": "2026-12-27T06:59:51.241Z",
    "detail": "كاتب Medium بنفس mindset العمق: أكتر من $72,000 من program خاص واحد بالبقاء فيه وطلع IDOR وPII وbroken access control ورا بعض، وأكتر من $10,000 من تسلسل IDORs في تطبيق واحد. ده نموذج «program واحد بعمق» مطبق ومدفوع، مش كلام.",
-   "falsifier": "",
-   "hypothesis": "",
+   "falsifier": "3 cells فيها IDOR ولم يضف نمطه أي sibling tuple، أو 30 يوم بلا writeup جديد قابل للتطبيق على surfaces بتاعتنا: تنزل متابعته من يومية إلى أسبوعية أرشيفية.",
+   "hypothesis": "أنماط Ferdus Alam في IDOR chaining وsibling cascade (consumer: tuples الـcell عند أول primitive IDOR) ستضيف 3 sibling tuples على الأقل لكل primitive IDOR في أول 3 cells فيها IDOR، بدل الوقوف عند الـIDOR الأول.",
    "id": 98,
    "itemKey": "ferdus-alam-medium",
    "kind": "follow",
@@ -4296,7 +4440,7 @@
    "status": "must",
    "surface": "",
    "title": "Ferdus Alam على Medium — عمق program واحد وIDOR chaining",
-   "updatedAt": "2026-12-27T06:59:51.241Z"
+   "updatedAt": "2026-12-29T18:29:29.197Z"
   },
   {
    "bugClass": "OAuth / Auth",
