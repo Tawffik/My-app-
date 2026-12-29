@@ -1,9 +1,9 @@
 {
  "space": "ai-business-ideas-and-opportunities",
- "exported_at": "2026-12-28T09:17:00.335112+00:00",
+ "exported_at": "2026-12-29T07:20:45.448895+00:00",
  "counts": {
   "opportunities": 29,
-  "signals": 30,
+  "signals": 40,
   "research_items": 470,
   "intersections": 7,
   "slices": 8
@@ -38,14 +38,35 @@
     "killDate": "2027-01-27",
     "nextStep": "صفحة هبوط + 20 مقابلة محاسبين/SMB عن سلوك فعلي + بيع مسبق حزمة $29-79",
     "priority": 100,
-    "scores": null,
+    "scoreNotes": {
+     "aiFit": "Workflow وكيل يساعد بس المنتج قوالب وChecklists",
+     "buyer": "موعد إلزام وغرامة = دافع بتوقيت (ZATCA Wave 25، 2027-02-01)",
+     "economics": "حزمة $29-79 بهامش عالٍ بس سقف سعر منخفض",
+     "egyptFit": "مصر والسعودية سوقك الطبيعي ولغتك",
+     "firstCustomer": "محاسبون ومجتمعات SMB قناة وصول مباشرة",
+     "market": "إلزام الفاتورة الإلكترونية بيتمدد عربيًا",
+     "moat": "قوالب سهلة التقليد، الميزة في التوقيت والثقة",
+     "problem": "تنفيذ الشركات الصغيرة 22% مقابل 40% للكبيرة (McKinsey 2026)",
+     "risk": "أرقام ETA ثانوية غير مؤكدة — تحقق قبل البيع"
+    },
+    "scores": {
+     "aiFit": 3,
+     "buyer": 5,
+     "economics": 3,
+     "egyptFit": 5,
+     "firstCustomer": 4,
+     "market": 4,
+     "moat": 2,
+     "problem": 5,
+     "risk": 3
+    },
     "sourceLabel": "برنامج بحث 2026-12-28 على أسس Notion",
     "sourceUrl": "",
     "thesis": "الاختناق تنفيذ لا موديلات: شركات صغيرة واقفة عند 22% في توسع الـAgents مقابل 40% للكبيرة (McKinsey State of AI 2026). مواعيد فاتورة إلكترونية وغرامات تخلق دافعًا بتوقيت: ZATCA Wave 25 إلزام 2027-02-01، ومصر ETA إنفاذ 2026 (مصادر ثانوية — تحقق من ETA الأساسي قبل البيع).",
     "tier": "",
     "title": "حزمة Compliance وOps للشركات الصغيرة العربية — ETA/ZATCA",
-    "updatedAt": "2026-12-28T08:52:11.275Z",
-    "weighted": null
+    "updatedAt": "2026-12-28T23:12:34.870Z",
+    "weighted": 80
    },
    {
     "asset": "SKILL.md + Evals + Guardrails لصلاحيات Agents وSupabase Authz",
@@ -75,14 +96,35 @@
     "killDate": "2027-01-28",
     "nextStep": "بناء 8-12 ساعة من مواد موجودة + صفحة بيع $39-49 (النشر وقبض مصر قرار مالك)",
     "priority": 96,
-    "scores": null,
+    "scoreNotes": {
+     "aiFit": "المنتج نفسه Eval لصلاحيات AI",
+     "buyer": "بناة Agents عندهم ميزانية أدوات بس الشراء غير مثبت",
+     "economics": "أصل رقمي $39-49 بهامش شبه كامل",
+     "egyptFit": "يتبني ويتباع من مصر من غير شحن",
+     "firstCustomer": "Skill Marketplaces + Zero Track توزيع جاهز نسبيًا",
+     "market": "سوق الـAgents بيكبر وصلاحياته مشكلة متنامية",
+     "moat": "من شغل hackbot فعلي + عربي نادر",
+     "problem": "صلاحيات الوكلاء اختناق مع انتشار الـAgents",
+     "risk": "وسيط Gumroad $72/شهر و44% صفر — التوزيع هو الخطر"
+    },
+    "scores": {
+     "aiFit": 5,
+     "buyer": 3,
+     "economics": 4,
+     "egyptFit": 5,
+     "firstCustomer": 3,
+     "market": 5,
+     "moat": 4,
+     "problem": 4,
+     "risk": 4
+    },
     "sourceLabel": "برنامج بحث 2026-12-28 على أسس Notion",
     "sourceUrl": "",
     "thesis": "من أطروحة Authority Control في أبحاثك: صلاحيات الوكلاء هي الاختناق لما الـAgents تنتشر. أصل يتبني مرة من شغل الـhackbot الفعلي ويتباع من غير وقتك. وسيط Gumroad $72/شهر و44% صفر — التوزيع هو الشغل.",
     "tier": "",
     "title": "Agent-Security Skill/Eval Pack — عربي + إنجليزي",
-    "updatedAt": "2026-12-28T08:52:11.395Z",
-    "weighted": null
+    "updatedAt": "2026-12-28T23:12:34.903Z",
+    "weighted": 79
    },
    {
     "asset": "مجموعات Eval لهجة مصرية موسومة ومراجعة ناطق أصلي",
@@ -100,7 +142,7 @@
       "killDate": "2027-02-11",
       "metric": "تواصل / ردود جادة / Pilots مدفوعة",
       "result": "",
-      "status": "running",
+      "status": "planned",
       "title": "اختبار Pilot مدفوع — Dialect Eval",
       "verdict": ""
      }
@@ -112,14 +154,35 @@
     "killDate": "2027-02-11",
     "nextStep": "عينة 100 مثال موسوم + تواصل 20 بانٍ",
     "priority": 92,
-    "scores": null,
+    "scoreNotes": {
+     "aiFit": "بيانات Eval للنماذج مباشرة",
+     "buyer": "بناة AI عربي دافع محتمل، Pilot غير مثبت",
+     "economics": "ترخيص بيانات بهامش عالٍ بس صفقات قليلة",
+     "egyptFit": "ناطق أصلي مصري = أصل لا يُشترى بسهولة",
+     "firstCustomer": "تواصل مباشر بطيء، مفيش قناة جاهزة",
+     "market": "AI عربي بيتنامى والبيانات عنق زجاجة",
+     "moat": "العربي 0.67% من الويب (Common Crawl) — ندرة حقيقية",
+     "problem": "دقة اللهجات 47.7% مقابل 62.8% إنجليزي (Benchmark 2025)",
+     "risk": "جودة الوسم واتساقه مسؤوليتك"
+    },
+    "scores": {
+     "aiFit": 4,
+     "buyer": 3,
+     "economics": 3,
+     "egyptFit": 5,
+     "firstCustomer": 2,
+     "market": 4,
+     "moat": 4,
+     "problem": 4,
+     "risk": 4
+    },
     "sourceLabel": "برنامج بحث 2026-12-28 على أسس Notion",
     "sourceUrl": "",
     "thesis": "العربي ~0.67% بس من صفحات الويب (Common Crawl) ودقة اللهجات 47.7% مقابل 62.8% إنجليزي (Benchmark 2025، 19 موديل). ندرة بيانات اللهجة اختناق حقيقي لبناة AI عربي.",
     "tier": "",
     "title": "حزمة Eval/Data باللهجة المصرية لخدمة العملاء والوكلاء",
-    "updatedAt": "2026-12-28T08:52:11.463Z",
-    "weighted": null
+    "updatedAt": "2026-12-28T23:12:34.927Z",
+    "weighted": 71
    },
    {
     "asset": "Kit ثنائي اللغة: Checklists + Report Templates + Authz Matrix",
@@ -137,7 +200,7 @@
       "killDate": "2027-01-28",
       "metric": "مشاهدات / مبيعات / صافي $",
       "result": "",
-      "status": "running",
+      "status": "planned",
       "title": "EXP-2: إطلاق Security Kit",
       "verdict": ""
      }
@@ -149,14 +212,35 @@
     "killDate": "2027-01-28",
     "nextStep": "تجميع 6-10 ساعات من مواد موجودة + بيع $29-49 (النشر قرار مالك)",
     "priority": 90,
-    "scores": null,
+    "scoreNotes": {
+     "aiFit": "قوالب بشرية، AI مساعد بس",
+     "buyer": "Hunters وJunior AppSec يدفعوا لأدوات عملية",
+     "economics": "$29-49 رقمي بهامش شبه كامل",
+     "egyptFit": "العربي تمييز شبه بلا منافس",
+     "firstCustomer": "Gumroad/Polar + محتوى Zero Track",
+     "market": "سوق ثابت لا ينفجر",
+     "moat": "خبرة صيد فعلية + ثنائية لغة",
+     "problem": "وجع متكرر بس بدائل إنجليزية مجانية كتير",
+     "risk": "توصيل سلبي 5/5 ومحتوى بيقدم ببطء"
+    },
+    "scores": {
+     "aiFit": 2,
+     "buyer": 3,
+     "economics": 4,
+     "egyptFit": 5,
+     "firstCustomer": 3,
+     "market": 3,
+     "moat": 3,
+     "problem": 3,
+     "risk": 5
+    },
     "sourceLabel": "برنامج بحث 2026-12-28 على أسس Notion",
     "sourceUrl": "",
     "thesis": "Checklists وقوالب تقارير وAuthz Matrix من الـWriteups وخبرة الصيد الفعلية. العربي تمييز شبه بلا منافس، والتوصيل سلبي 5/5 والمحتوى بيقدم ببطء.",
     "tier": "",
     "title": "Bilingual Security Digital Kit — عربي/إنجليزي",
-    "updatedAt": "2026-12-28T08:52:11.573Z",
-    "weighted": null
+    "updatedAt": "2026-12-28T23:12:34.951Z",
+    "weighted": 68
    },
    {
     "asset": "حاسبة Landed Cost/جمارك + بيانات محدثة",
@@ -174,7 +258,7 @@
       "killDate": "2027-02-11",
       "metric": "استخدام حاسبة / Memos مدفوعة",
       "result": "",
-      "status": "running",
+      "status": "planned",
       "title": "اختبار Memo مدفوع — Export Calculator",
       "verdict": ""
      }
@@ -186,14 +270,35 @@
     "killDate": "2027-02-11",
     "nextStep": "حاسبة مجانية + Memo مدفوع $49",
     "priority": 84,
-    "scores": null,
+    "scoreNotes": {
+     "aiFit": "حساب وبيانات، AI هامشي",
+     "buyer": "مصدّر عنده صفقة حقيقية يدفع لتجنب خطأ تكلفة",
+     "economics": "Memo $49 + حاسبة مجانية كقمع",
+     "egyptFit": "منسوجات 45.5% من سلة أمريكا — مصر في قلبها",
+     "firstCustomer": "مجتمعات مصدّرين وبحث عضوي",
+     "market": "تجارة مصر-أمريكا نامية (+14.6%)",
+     "moat": "بيانات محدثة أصعب من الحاسبة نفسها",
+     "problem": "تغيرات تعريفة QIZ/Section 301 تخلق حاجة متكررة",
+     "risk": "بيانات تعريفة خاطئة = ضرر وثقة ضائعة"
+    },
+    "scores": {
+     "aiFit": 2,
+     "buyer": 3,
+     "economics": 3,
+     "egyptFit": 5,
+     "firstCustomer": 3,
+     "market": 3,
+     "moat": 3,
+     "problem": 3,
+     "risk": 3
+    },
     "sourceLabel": "برنامج بحث 2026-12-28 على أسس Notion",
     "sourceUrl": "",
     "thesis": "من بحث التصدير B2B بتاعك: منسوجات/ملابس 45.5% من سلة أمريكا (يناير-أغسطس 2026، $1bn +14.6%) وتغيرات تعريفة QIZ/Section 301 تخلق حاجة لحساب Landed Cost موثوق.",
     "tier": "",
     "title": "حاسبة تكلفة تصدير أثاث ومنسوجات + أصل بيانات",
-    "updatedAt": "2026-12-28T08:52:11.629Z",
-    "weighted": null
+    "updatedAt": "2026-12-28T23:12:34.978Z",
+    "weighted": 63
    },
    {
     "asset": "Actor Pay-per-event: KEV Enrichment أو Authz Surface",
@@ -211,7 +316,7 @@
       "killDate": "2027-02-26",
       "metric": "تشغيلات مدفوعة / Payout $",
       "result": "",
-      "status": "running",
+      "status": "planned",
       "title": "EXP-3: بحث طلب ثم إطلاق Actor",
       "verdict": ""
      }
@@ -223,14 +328,35 @@
     "killDate": "2027-02-26",
     "nextStep": "بحث طلب أولًا (Run Counts لأدوات مدفوعة) قبل أي كود",
     "priority": 80,
-    "scores": null,
+    "scoreNotes": {
+     "aiFit": "أداة لوكلاء وفرق أمن",
+     "buyer": "فرق أمن تبحث في Apify Store بنية شراء",
+     "economics": "وسيط Apify ~$14/شهر — اقتصاديات ضعيفة",
+     "egyptFit": "يتبني من مصر بكود رادار موجود",
+     "firstCustomer": "المتجر يجيب بحث جاهز من غير تسويق",
+     "market": "طلب أدوات Agents/MCP بيكبر",
+     "moat": "أداة ضيقة سهلة النسخ",
+     "problem": "Recon/Intel وجع يومي بس أدوات كتير",
+     "risk": "صيانة لما الـAPIs تتغير — شبه سلبي"
+    },
+    "scores": {
+     "aiFit": 3,
+     "buyer": 3,
+     "economics": 2,
+     "egyptFit": 5,
+     "firstCustomer": 4,
+     "market": 3,
+     "moat": 2,
+     "problem": 3,
+     "risk": 4
+    },
     "sourceLabel": "برنامج بحث 2026-12-28 على أسس Notion",
     "sourceUrl": "",
     "thesis": "أداة ضيقة من كود الرادار/Recon الموجود على منصة تستضيف وتفوتر وتجيب بحث جاهز. وسيط Apify ~$14/شهر — شبه سلبي بصيانة لما الـAPIs تتغير، مش وعد.",
     "tier": "",
     "title": "Apify/MCP Recon & Vuln-Intel Tool",
-    "updatedAt": "2026-12-28T08:52:11.678Z",
-    "weighted": null
+    "updatedAt": "2026-12-28T23:12:35.006Z",
+    "weighted": 62
    },
    {
     "asset": "قوالب + Pipeline وكيل لقص ونشر Clips",
@@ -248,7 +374,7 @@
       "killDate": "2027-02-18",
       "metric": "مشاهدات / مبيعات",
       "result": "",
-      "status": "running",
+      "status": "planned",
       "title": "اختبار بيع حزمة Clips",
       "verdict": ""
      }
@@ -260,14 +386,35 @@
     "killDate": "2027-02-18",
     "nextStep": "حزمة $29 + اختبار بيع من محتوى موجود",
     "priority": 76,
-    "scores": null,
+    "scoreNotes": {
+     "aiFit": "Pipeline وكيل هو المنتج",
+     "buyer": "صناع محتوى يدفعوا قليل ومتقلب",
+     "economics": "حزمة $29 بهامش عالٍ وحجم غير مؤكد",
+     "egyptFit": "مشاهد أمريكي 8.3× المصري — سوقك بره",
+     "firstCustomer": "محتوى موجود قناة بيع أولى",
+     "market": "Creator Economy نامية",
+     "moat": "قوالب سهلة التقليد",
+     "problem": "Clips 4.05 وUGC 3.95 في درجات Notion بتاعتك",
+     "risk": "خدمة لو انت بتمنتج — الانزلاق للخدمة هو الخطر"
+    },
+    "scores": {
+     "aiFit": 4,
+     "buyer": 2,
+     "economics": 3,
+     "egyptFit": 4,
+     "firstCustomer": 3,
+     "market": 4,
+     "moat": 2,
+     "problem": 3,
+     "risk": 4
+    },
     "sourceLabel": "برنامج بحث 2026-12-28 على أسس Notion",
     "sourceUrl": "",
     "thesis": "درجاتك في Notion: Clips 4.05 وUGC 3.95 ومشاهد أمريكي 8.3× المصري. خدمة لو انت بتمنتج؛ أصل لو الحزمة/Pipeline اتباعت.",
     "tier": "",
     "title": "أصل محتوى Creator Clips/UGC — قوالب وPipeline وكيل",
-    "updatedAt": "2026-12-28T08:52:11.725Z",
-    "weighted": null
+    "updatedAt": "2026-12-28T23:12:35.047Z",
+    "weighted": 60
    },
    {
     "asset": "Playbook تنفيذ قابل لإعادة البيع بعد 3 عملاء",
@@ -285,7 +432,7 @@
       "killDate": "2027-01-27",
       "metric": "تواصل / اجتماعات / Pilots مدفوعة",
       "result": "",
-      "status": "running",
+      "status": "planned",
       "title": "اختبار Pilot خدمة Workflow",
       "verdict": ""
      }
@@ -297,14 +444,35 @@
     "killDate": "2027-01-27",
     "nextStep": "تواصل 50 + Pilot مدفوع محدد النتيجة والسعر",
     "priority": 72,
-    "scores": null,
+    "scoreNotes": {
+     "aiFit": "Workflow AI هو صلب العرض",
+     "buyer": "صاحب بيزنس بوجع يومي يدفع لـPilot محدد",
+     "economics": "كاش سريع بس بوقتك — مش سلبي",
+     "egyptFit": "قطاعات مصرية ضيقة في متناولك",
+     "firstCustomer": "تواصل 50 يدوي، مفيش قناة جاهزة",
+     "market": "طلب أتمتة SMB متنامي",
+     "moat": "تنفيذ عام بلا ميزة دائمة",
+     "problem": "فجوة تنفيذ 22% (McKinsey 2026)",
+     "risk": "يتحول لمنتج بعد 3 عملاء أو يتقتل"
+    },
+    "scores": {
+     "aiFit": 4,
+     "buyer": 4,
+     "economics": 3,
+     "egyptFit": 5,
+     "firstCustomer": 2,
+     "market": 4,
+     "moat": 1,
+     "problem": 4,
+     "risk": 3
+    },
     "sourceLabel": "برنامج بحث 2026-12-28 على أسس Notion",
     "sourceUrl": "",
     "thesis": "فجوة تنفيذ الشركات الصغيرة 22% (McKinsey 2026) فرصة كاش سريع، بس دي خدمة بوقتك مش دخل سلبي — تتسمى باسمها. تتحول لمنتج بعد 3 عملاء أو تتقتل.",
     "tier": "",
     "title": "تنفيذ AI Workflow لقطاع SMB ضيق — خدمة كاش صريحة",
-    "updatedAt": "2026-12-28T08:52:11.777Z",
-    "weighted": null
+    "updatedAt": "2026-12-28T23:12:35.084Z",
+    "weighted": 68
    },
    {
     "asset": "قناة/نشرة عربية متخصصة + قائمة بريد",
@@ -334,14 +502,35 @@
     "killDate": "2027-02-18",
     "nextStep": "20 Clip وقياس Waitlist",
     "priority": 68,
-    "scores": null,
+    "scoreNotes": {
+     "aiFit": "موضوعه AI وأمن الوكلاء",
+     "buyer": "الجمهور ما يدفعش مباشرة — قيمته توزيع للحزم",
+     "economics": "اقتصاديات غير مباشرة عبر مبيعات الحزم",
+     "egyptFit": "عربي متخصص من مصر بلا منافس تقريبًا",
+     "firstCustomer": "Zero Track قائم، Waitlist هو الاختبار",
+     "market": "محتوى AI-Security عربي فاضي نسبيًا",
+     "moat": "قائمة بريد وثقة أصل متراكم",
+     "problem": "مش وجع مدفوع لوحده",
+     "risk": "وقت مستمر — مش سلبي لوحده"
+    },
+    "scores": {
+     "aiFit": 3,
+     "buyer": 2,
+     "economics": 2,
+     "egyptFit": 5,
+     "firstCustomer": 3,
+     "market": 4,
+     "moat": 3,
+     "problem": 2,
+     "risk": 4
+    },
     "sourceLabel": "برنامج بحث 2026-12-28 على أسس Notion",
     "sourceUrl": "",
     "thesis": "مش سلبي لوحده؛ محرك توزيع للحزم اللي فوق. أرقامك: Clips أعلى درجة ومشاهد أمريكي 8.3×. يدخل نشط لو الحزم أثبتت بيع.",
     "tier": "",
     "title": "محتوى عربي AI-Security — محرك توزيع",
-    "updatedAt": "2026-12-28T08:52:11.829Z",
-    "weighted": null
+    "updatedAt": "2026-12-28T23:12:35.134Z",
+    "weighted": 57
    },
    {
     "asset": "Dataset صلاحيات وكيل موسوم",
@@ -371,14 +560,35 @@
     "killDate": "",
     "nextStep": "لا شيء قبل إثبات بيع Skill Pack",
     "priority": 60,
-    "scores": null,
+    "scoreNotes": {
+     "aiFit": "Eval صلاحيات AI صِرف",
+     "buyer": "تذكرة $500-5000 على الورق من غير إثبات بيع",
+     "economics": "هامش ترخيص عالٍ لو حصلت صفقة",
+     "egyptFit": "يتبني من مصر بس البيع عالمي مؤسسي",
+     "firstCustomer": "توزيع B2B صعب وبطيء من مصر",
+     "market": "سوق Agents بينفجر",
+     "moat": "Dataset موسوم من خبرة فعلية صعب نسخه",
+     "problem": "صلاحيات الوكلاء مشكلة حقيقية متنامية",
+     "risk": "مؤجلة لحد إثبات بيع الحزمة الأولى"
+    },
+    "scores": {
+     "aiFit": 5,
+     "buyer": 1,
+     "economics": 4,
+     "egyptFit": 4,
+     "firstCustomer": 1,
+     "market": 5,
+     "moat": 4,
+     "problem": 4,
+     "risk": 2
+    },
     "sourceLabel": "برنامج بحث 2026-12-28 على أسس Notion",
     "sourceUrl": "",
     "thesis": "تذكرة عالية $500-5000 على الورق من غير أي إثبات بيع وتوزيع B2B صعب. مؤجلة لحد إثبات الحزمة الأولى.",
     "tier": "",
     "title": "ترخيص Dataset/Eval لصلاحيات الوكلاء",
-    "updatedAt": "2026-12-28T08:52:11.880Z",
-    "weighted": null
+    "updatedAt": "2026-12-28T23:12:35.173Z",
+    "weighted": 63
    },
    {
     "asset": "—",
@@ -408,14 +618,35 @@
     "killDate": "",
     "nextStep": "لا بناء قبل إثبات توزيع (Waitlist)",
     "priority": 55,
-    "scores": null,
+    "scoreNotes": {
+     "aiFit": "مدرّس AI هو المنتج",
+     "buyer": "طلبة يدفعوا قليل وحساسية سعر عالية",
+     "economics": "أرقام EdTech مصر من بائعين — دليل ضعيف",
+     "egyptFit": "سوق مصري/عربي طبيعي",
+     "firstCustomer": "منافسون قائمون Nafham/Noon/Baims",
+     "market": "EdTech نامي بس مزدحم",
+     "moat": "لا ميزة واضحة ضد القائمين",
+     "problem": "وجع امتحانات حقيقي ومتكرر",
+     "risk": "مراقبة بس من غير إثبات توزيع"
+    },
+    "scores": {
+     "aiFit": 3,
+     "buyer": 2,
+     "economics": 2,
+     "egyptFit": 5,
+     "firstCustomer": 1,
+     "market": 3,
+     "moat": 1,
+     "problem": 3,
+     "risk": 3
+    },
     "sourceLabel": "برنامج بحث 2026-12-28 على أسس Notion",
     "sourceUrl": "",
     "thesis": "أرقام سوق EdTech مصر من بائعين (IMARC) دليل ضعيف ومنافسون قائمون Nafham/Noon/Baims. مراقبة بس من غير إثبات توزيع.",
     "tier": "",
     "title": "مدرّس AI عربي متخصص (امتحانات/برمجة) — مراقبة",
-    "updatedAt": "2026-12-28T08:52:11.923Z",
-    "weighted": null
+    "updatedAt": "2026-12-28T23:12:35.205Z",
+    "weighted": 49
    },
    {
     "asset": "",
@@ -433,6 +664,7 @@
     "killDate": "",
     "nextStep": "اختيار قطاع ضيق ومقابلة أصحاب أعمال وبيع Pilot",
     "priority": 0,
+    "scoreNotes": null,
     "scores": null,
     "sourceLabel": "Notion — أبحاثك",
     "sourceUrl": "https://app.notion.com/p/3f3dac31e88081c4a381c75e5f72e2d4",
@@ -458,6 +690,7 @@
     "killDate": "",
     "nextStep": "اكتشاف Workflow مكلف لدى شريحة محددة",
     "priority": 0,
+    "scoreNotes": null,
     "scores": null,
     "sourceLabel": "Notion — أبحاثك",
     "sourceUrl": "https://app.notion.com/p/3f3dac31e88081c4a381c75e5f72e2d4",
@@ -483,6 +716,7 @@
     "killDate": "",
     "nextStep": "اختبار مشكلة محددة ومشترٍ وميزانية، لا افتراض سوق مستقل",
     "priority": 0,
+    "scoreNotes": null,
     "scores": null,
     "sourceLabel": "Notion — أبحاثك",
     "sourceUrl": "https://app.notion.com/p/3f3dac31e88081c4a381c75e5f72e2d4",
@@ -508,6 +742,7 @@
     "killDate": "",
     "nextStep": "إثبات مشترٍ ومورد وصفقة واقتصادياتها",
     "priority": 0,
+    "scoreNotes": null,
     "scores": null,
     "sourceLabel": "Notion — أبحاثك",
     "sourceUrl": "https://app.notion.com/p/436dac31e8808110a31ef0a47cc28c1d",
@@ -533,6 +768,7 @@
     "killDate": "",
     "nextStep": "تحديد علاقته بالتصدير وإثبات الطلب المستقل",
     "priority": 0,
+    "scoreNotes": null,
     "scores": null,
     "sourceLabel": "Notion — أبحاثك",
     "sourceUrl": "https://app.notion.com/p/436dac31e8808110a31ef0a47cc28c1d",
@@ -558,6 +794,7 @@
     "killDate": "",
     "nextStep": "عينات وعروض بيع وقياس أول عميل",
     "priority": 0,
+    "scoreNotes": null,
     "scores": null,
     "sourceLabel": "Notion — أبحاثك",
     "sourceUrl": "https://app.notion.com/p/436dac31e8808110a31ef0a47cc28c1d",
@@ -583,6 +820,7 @@
     "killDate": "",
     "nextStep": "Baseline ثم اختبار هدفين مصرح بهما",
     "priority": 0,
+    "scoreNotes": null,
     "scores": null,
     "sourceLabel": "Notion — أبحاثك",
     "sourceUrl": "https://app.notion.com/p/436dac31e8808110a31ef0a47cc28c1d",
@@ -608,6 +846,7 @@
     "killDate": "",
     "nextStep": "مراجعة Git الفعلي وإكمال benchmark الموثوق",
     "priority": 0,
+    "scoreNotes": null,
     "scores": null,
     "sourceLabel": "Notion — أبحاثك",
     "sourceUrl": "https://app.notion.com/p/436dac31e8808110a31ef0a47cc28c1d",
@@ -633,6 +872,7 @@
     "killDate": "",
     "nextStep": "تحديث بيانات السوق والعروض الرسمية وبناء نموذج موحد",
     "priority": 0,
+    "scoreNotes": null,
     "scores": null,
     "sourceLabel": "Notion — أبحاثك",
     "sourceUrl": "https://app.notion.com/p/436dac31e8808110a31ef0a47cc28c1d",
@@ -658,6 +898,7 @@
     "killDate": "",
     "nextStep": "تحليل سلسلة القيمة والـCapEx والهوامش والتقييم",
     "priority": 0,
+    "scoreNotes": null,
     "scores": null,
     "sourceLabel": "Notion — أبحاثك",
     "sourceUrl": "https://app.notion.com/p/3f3dac31e88081c4a381c75e5f72e2d4",
@@ -683,6 +924,7 @@
     "killDate": "",
     "nextStep": "تحليل سلسلة القيمة والهوامش والتقييم قبل أي قرار",
     "priority": 0,
+    "scoreNotes": null,
     "scores": null,
     "sourceLabel": "Notion — أبحاثك",
     "sourceUrl": "https://app.notion.com/p/3f3dac31e88081c4a381c75e5f72e2d4",
@@ -708,6 +950,7 @@
     "killDate": "",
     "nextStep": "بحث تطبيقات ROI محددة ومشترين بميزانية",
     "priority": 0,
+    "scoreNotes": null,
     "scores": null,
     "sourceLabel": "Notion — أبحاثك",
     "sourceUrl": "https://app.notion.com/p/3f3dac31e88081c4a381c75e5f72e2d4",
@@ -733,6 +976,7 @@
     "killDate": "",
     "nextStep": "مراقبة معايير ومنتجات الهوية والتفويض للوكلاء",
     "priority": 0,
+    "scoreNotes": null,
     "scores": null,
     "sourceLabel": "Notion — أبحاثك",
     "sourceUrl": "https://app.notion.com/p/3f3dac31e88081c4a381c75e5f72e2d4",
@@ -758,6 +1002,7 @@
     "killDate": "",
     "nextStep": "تحديد خدمة واحدة قابلة للبيع واختبار أول عميل",
     "priority": 0,
+    "scoreNotes": null,
     "scores": null,
     "sourceLabel": "Notion — أبحاثك",
     "sourceUrl": "https://app.notion.com/p/3f3dac31e88081c4a381c75e5f72e2d4",
@@ -783,6 +1028,7 @@
     "killDate": "",
     "nextStep": "دراسة معايير الاستحواذ والتمويل قبل أي التزام",
     "priority": 0,
+    "scoreNotes": null,
     "scores": null,
     "sourceLabel": "Notion — أبحاثك",
     "sourceUrl": "https://app.notion.com/p/3f3dac31e88081c4a381c75e5f72e2d4",
@@ -808,6 +1054,7 @@
     "killDate": "",
     "nextStep": "مراقبة قطاعات الرعاية والخدمات الأكثر ضغطًا",
     "priority": 0,
+    "scoreNotes": null,
     "scores": null,
     "sourceLabel": "Notion — أبحاثك",
     "sourceUrl": "https://app.notion.com/p/3f3dac31e88081c4a381c75e5f72e2d4",
@@ -833,6 +1080,7 @@
     "killDate": "",
     "nextStep": "Walk-forward + costs + paper trading",
     "priority": 0,
+    "scoreNotes": null,
     "scores": null,
     "sourceLabel": "Notion — أبحاثك",
     "sourceUrl": "https://app.notion.com/p/436dac31e8808110a31ef0a47cc28c1d",
@@ -858,6 +1106,7 @@
     "killDate": "",
     "nextStep": "اختيار تخصص واحد واختبار حالات حقيقية قبل توسيع الوكيل",
     "priority": 0,
+    "scoreNotes": null,
     "scores": null,
     "sourceLabel": "Notion — أبحاثك",
     "sourceUrl": "https://app.notion.com/p/436dac31e8808110a31ef0a47cc28c1d",
@@ -1108,6 +1357,86 @@
     "summary": "الإشارة إن أمن الوكلاء ما بقاش إضافة جانبية: Cyera جمعت مليار دولار في 16 ديسمبر ومنتجها بيقرر لحظيًا الوكيل يقدر يوصل لأي بيانات، وبتقول إن 40% من Fortune 50 بيشتغلوا معاها. اللي بيدفع شركات كبيرة عندها وكلاء كتير وبيانات حساسة ومحتاجة إثبات مين لمس إيه. أرخص اختبار لصولو: اعمل قالب جرد صلاحيات وكيل (أدوات/بيانات/حدود/سجل تدقيق) وجرّبه على مشروع مفتوح أو عميل صغير واحد كخدمة مراجعة ثابتة النطاق، من غير ما تبني منصة.",
     "title": "Cyera جمعت مليار دولار بتقييم 20 مليار: طبقة التحكم في وصول الوكلاء للبيانات بقت بند ميزانية",
     "url": "https://santageai.com/news/2026/12/18/cyera-1-billion-20-billion-ai-agent-security"
+   },
+   {
+    "createdAt": "2026-12-26T07:22:10.539Z",
+    "id": 10,
+    "lens": "2. Agentic commerce, agent identity/authorization/trust, AI-agent security",
+    "summary": "مع انتشار وكلاء بيشتروا ويعملوا معاملات، الحظر الكامل بيضيّع إيراد، والتحقق عند تسجيل الدخول بس مش كفاية لأن الوكيل ممكن يستلم الجلسة في النص؛ المنتج الجديد بيفرض صلاحيات لكل تفاعل عند الـCDN وبيعمل step-up للحركات الحساسة. اللي بيدفع بنوك وتجار وتأمين عندهم ترافيك وكلاء وخايفين من الاحتيال. أرخص اختبار: ابنِ checklist/محاكاة صغيرة لسيناريوهات handoff وصلاحيات وكيل لمتجر واحد، واعرضها كتدقيق مجاني قصير مقابل مكالمة اكتشاف مدفوعة تالية.",
+    "title": "Agent Identity Firewall: الشركات عايزة تسمح لوكلاء العملاء مش تحظرهم — Transmit Security 8 ديسمبر",
+    "url": "https://transmitsecurity.com/media/transmit-security-launches-agent-identity-firewall-to-safely-let-ai-agents-in-not-just-block-them"
+   },
+   {
+    "createdAt": "2026-12-26T07:22:10.441Z",
+    "id": 9,
+    "lens": "1. AI × existing businesses / SME workflow automation (Egypt/MENA)",
+    "summary": "الاختناق مش غياب AI، هو إن المصنع مش شايف التوقفات والعيوب لحظة بلحظة ومش هيوقف الإنتاج عشان يجرب؛ Tatbeek بتبيع تشخيصًا آليًا 10 أيام على ماكينة واحدة من غير إدخال يدوي أو تغيير PLC، وبعدين اشتراك حساسات + Odoo. اللي بيدفع صاحب المصنع اللي التوقف بيكلفه إنتاج فعلي. أرخص اختبار صفر-ميزانية: اعرض على مصنع صغير تقرير توقفات أسبوع من بياناته الحالية (شيت/صور عدادات) واطلب مقدم صغير قبل أي حساسات، لو رفض الدفع يبقى الألم مش كفاية.",
+    "title": "مصانع مصر: تشخيص ماكينة واحدة 10 أيام قبل بيع الأتمتة الكاملة — Tatbeek/FactSense",
+    "url": "https://menastartupdigest.com/egyptian-startup-tatbeek-signs-three-smart-manufacturing-partnerships/"
+   },
+   {
+    "createdAt": "2026-12-25T07:21:38.662Z",
+    "id": 8,
+    "lens": "5. New money routes for a solo security/AI practitioner",
+    "summary": "دي مش فلوس مجانية لصفر ميزانية: المنحة 100 ألف يورو غير مخفِّفة لكن لازم الشركة تأمّن على الأقل 100 ألف يورو استثمار خاص مؤهل، وعندها منتج جاهز وإيراد أولي ومسجلة في مصر أو هتسجل قبل الصرف. اللي يدفع/يموّل هو BMZ/GIZ عبر Flat6Labs لدعم شركات عندها traction أصلًا، فالإشارة الحقيقية إن رأس المال بيضاعف اللي عنده عميل وإيراد. أرخص اختبار: لا تقدّم وانت من غير matching؛ استخدم شروطهم كـ checklist واثبت أول إيراد/عميل واحد، وبعدها دور على شريك/مستثمر صغير أو نسخة قادمة من البرنامج.",
+    "title": "develoPPP × Flat6Labs: منحة matching بـ100 ألف يورو لشركات مصرية، الإغلاق 31 ديسمبر 2026",
+    "url": "https://siliconafrica.org/developpp-ventures-egypt-flat6labs/"
+   },
+   {
+    "createdAt": "2026-12-25T07:21:38.632Z",
+    "id": 7,
+    "lens": "5. New money routes for a solo security/AI practitioner",
+    "summary": "الـ bottleneck إن الشركات بتنشر agents أسرع من فهم هجماتها ودفاعاتها، فـ Zenity بتدفع 2,000 دولار (10% مقدمًا و90% بعد قبول ونشر البحث) مقابل بحث أصلي قابل للاختبار خلال شهر، والباحث يحتفظ بملكية شغله بعد 14 يوم حصرية نشر. اللي يدفع هنا جهة بحثية/شركة أمن بتشتري TTPs ودفاعات جديدة، وده مناسب لمهارات bug bounty/AI agents من غير بيع مباشر. أرخص اختبار: اكتب abstract من 300-500 كلمة بهجوم end-to-end على framework مفتوح بتتحكم فيه، مع PoC صغير قبل التقديم على Sessionize.",
+    "title": "Zenity Labs pwnAI: منحة 2,000 دولار لأبحاث أمن AI agents المستقلة",
+    "url": "https://zenitylabs.beehiiv.com/pwnai-security-research-initiative"
+   },
+   {
+    "createdAt": "2026-12-25T07:21:38.597Z",
+    "id": 6,
+    "lens": "4. Second-order bottlenecks: power/grid, data centers, industrial automation, semiconductors",
+    "summary": "الـ bottleneck التاني بعد الشرائح هو الكهرباء: متوسط انتظار ربط مركز بيانات 50MW بالشبكة 4 سنين وبيوصل 7 سنين في Northern Virginia، وتأخير التوربينات والمحولات بيمتد لسنين، فالقيمة بتروح للي يقلل استهلاك/يجدول أحمال/يراقب طاقة مش بس يبني موديلات. اللي يدفع مشغّل مركز بيانات أو مصنع/مبنى عنده فاتورة طاقة وضغط تشغيل. أرخص اختبار بزيرو ميزانية من مصر: نموذج حاسبة/تقرير تدقيق استهلاك لأحمال AI صغيرة (جدولة، إيقاف idle، قياس تكلفة المهمة) واعرضه كخدمة تحليل لعميل واحد عنده سيرفرات أو أجهزة شغالة طول اليوم.",
+    "title": "Reuters Breakingviews: نقص الكهرباء وانتظار ربط الشبكة يخنق توسع مراكز بيانات AI (22 ديسمبر 2026)",
+    "url": "https://www.breakingviews.com/columns/big-view/shortage-power-will-cut-cord-ai-mania-2026-12-22/"
+   },
+   {
+    "createdAt": "2026-12-25T07:21:38.563Z",
+    "id": 5,
+    "lens": "3. Egypt → global AI-enabled services",
+    "summary": "الـ bottleneck إن مصر عايزة تطلع من outsourcing تقليدي لبرمجيات وAI وتصميم أشباه موصلات، مع حوالي 200 ألف متخصص في أكتر من 280 مركز خدمة حاليًا وخطة 5-7 مراكز بيانات كبيرة لحد 2030. اللي يدفع عمليًا هو عميل خليجي/أوروبي بيشتري خدمة أعلى قيمة مش ساعات رخيصة، فالفرصة في تخصص ضيق قابل للإثبات زي أمن الـ agents أو أتمتة عربية موثقة. أرخص اختبار: صفحة عرض واحدة بالإنجليزية لخدمة محددة + demo مسجل من الموبايل، وقياس الردود من 20 جهة مستهدفة من غير إعلانات مدفوعة.",
+    "title": "مصر تستهدف 12 مليار دولار صادرات رقمية والانتقال لخدمات AI أعلى قيمة بحلول 2030 (24 ديسمبر 2026)",
+    "url": "https://www.digitaleconomymag.com/2026/12/egypt-targets-12bn-in-digital-exports-as-it-positions-ict-sector-for-economic-growth/"
+   },
+   {
+    "createdAt": "2026-12-25T07:21:38.527Z",
+    "id": 4,
+    "lens": "3. Egypt → global AI-enabled services",
+    "summary": "الـ bottleneck إن الـ voice agent بيتكلم باسم الشركة وبيفشل في مكالمات حقيقية بطرق غير متوقعة، فالقيمة انتقلت من بناء الـ agent لاختباره قبل الإطلاق ومراقبته وتحويل المكالمة الفاشلة لاختبار قابل للإعادة. اللي يدفع شركات بتنشر agents للمكالمات والحجوزات والدعم وعايزة compliance وsecurity checks، وده نموذج مصري بيتباع عالميًا من لندن وباتجاه أمريكا. أرخص اختبار: اعمل حزمة 20 مكالمة محاكاة عدائية (prompt injection، مقاطعة، طلب خارج الصلاحية) لعميل/مشروع واحد واعرض تقرير فشل/نجاح قبل أي بناء منتج.",
+    "title": "Tuner بمؤسسين مصريين تجمع 1.5 مليون دولار لاختبار ومراقبة voice AI agents (11 ديسمبر 2026)",
+    "url": "https://startupnews.africa/2026/12/11/tuner-raises-1-5m-pre-seed-voice-agents/"
+   },
+   {
+    "createdAt": "2026-12-25T07:21:38.495Z",
+    "id": 3,
+    "lens": "2. Agentic commerce, agent identity/authorization/trust, AI-agent security",
+    "summary": "الـ bottleneck هو الثقة والترخيص: الشركة بتقول في اختبارها على 50 مؤسسة أكتر من 80% من الـ agents عدّت من الضوابط الحالية، والحظر الكامل بيضيّع إيراد agentic commerce، فالحل بقى تمييز أنهي agent ويمثل أنهي عميل وصلاحياته إيه أثناء الجلسة. اللي يدفع بنوك وتجار وشركات عندها CIAM وحركة agents على حسابات ومعاملات حساسة. أرخص اختبار بزيرو ميزانية: اعمل checklist/PoC على موقع تجريبي بتاعك يفرّق بين تصفح آمن وفعل حساس (تغيير دفع) ويطلب step-up auth، ووثّق حالات bypass كعرض خدمة agent-security audit.",
+    "title": "Transmit Security تطلق Agent Identity Firewall لترخيص الـ agents لحظة بلحظة (8 ديسمبر 2026)",
+    "url": "https://transmitsecurity.com/media/transmit-security-launches-agent-identity-firewall-to-safely-let-ai-agents-in-not-just-block-them"
+   },
+   {
+    "createdAt": "2026-12-25T07:21:38.466Z",
+    "id": 2,
+    "lens": "1. AI × existing businesses / SME workflow automation (Egypt/MENA)",
+    "summary": "الـ bottleneck لغوي وتشغيلي: الأدوات العالمية بتتعامل مع العربية كأنها لغة واحدة، والشركات مش قادرة تبني فريق هندسة حوالين كل أداة، فالقيمة في طبقة لهجات + workflows جاهزة على واتساب والموقع والتليفون. اللي يدفع شركات مصرية/إقليمية عايزة أتمتة خدمة عملاء من غير مشروع مخصص كل مرة، والمنصة عندها free tier من غير كارت. أرخص اختبار: ابنِ على الـ free tier سيناريو مصري واحد (حجز/استفسار) وجرّبه على 20 محادثة حقيقية وقيس نسبة الفهم والتحويل لبشري.",
+    "title": "Nanovate المصرية: منصة no-code لـ agents بـ22 لهجة عربية وإعلان seed بمليون دولار (21 ديسمبر 2026)",
+    "url": "https://startuphub.today/en/editorial/4355/nanovate-an-egyptian-platform-building-ai-agents-that-speak-22-arabic-dialects"
+   },
+   {
+    "createdAt": "2026-12-25T07:21:38.406Z",
+    "id": 1,
+    "lens": "1. AI × existing businesses / SME workflow automation (Egypt/MENA)",
+    "summary": "الـ bottleneck مش الموديل، ده ذروة الطلبات والاستفسارات وقت الحملات من غير ما التاجر يعيّن فريق دعم إضافي؛ المصدر بيقول الـ agents عالجت 91 ألف ساعة محادثات وحوالي 1,900 مكالمة باللهجات العربية وخفّضت متوسط تكلفة المحادثة 48%. اللي يدفع هو منصّة/تاجر عنده حجم طلبات ومرتجعات وأسئلة دفع متكررة. أرخص اختبار بزيرو ميزانية: اختار تاجر واحد واعمل agent رد على 3 أسئلة بس (تأكيد طلب، مرتجع، دفع) وقيس وقت الرد وتكلفة المحادثة قبل/بعد أسبوع.",
+    "title": "Flextock × Velents: AI agents لخدمة تجار الإيكوميرس على واتساب والمكالمات (9 ديسمبر 2026)",
+    "url": "https://disruptafrica.com/2026/12/09/egyptian-startups-flextock-velents-partner-to-deploy-ai-agents-for-e-commerce-customer-service/"
    }
   ]
  },
@@ -1118,7 +1447,7 @@
     "bTitle": "CyberOS",
     "hypothesis": "edit in Space appears in GitHub JSON after sync",
     "id": 7,
-    "status": "idea",
+    "status": "killed",
     "test": "export+push+fetch raw"
    },
    {
@@ -3144,9 +3473,9 @@
    {
     "depth": "title",
     "editedAt": "2026-11-24",
-    "field": "أخرى",
+    "field": "أمن وBug Bounty",
     "fields": [
-     "أخرى"
+     "أمن وBug Bounty"
     ],
     "hitCount": 4,
     "id": 109,
@@ -3159,9 +3488,9 @@
    {
     "depth": "title",
     "editedAt": "2026-11-24",
-    "field": "أخرى",
+    "field": "أمن وBug Bounty",
     "fields": [
-     "أخرى"
+     "أمن وBug Bounty"
     ],
     "hitCount": 4,
     "id": 110,
@@ -5298,9 +5627,9 @@
    {
     "depth": "title",
     "editedAt": "2024-06-24",
-    "field": "أخرى",
+    "field": "أمن وBug Bounty",
     "fields": [
-     "أخرى"
+     "أمن وBug Bounty"
     ],
     "hitCount": 1,
     "id": 235,
@@ -5805,9 +6134,9 @@
    {
     "depth": "title",
     "editedAt": "2024-06-24",
-    "field": "أخرى",
+    "field": "أمن وBug Bounty",
     "fields": [
-     "أخرى"
+     "أمن وBug Bounty"
     ],
     "hitCount": 1,
     "id": 265,
@@ -5905,9 +6234,9 @@
    {
     "depth": "title",
     "editedAt": "2024-06-24",
-    "field": "أخرى",
+    "field": "أمن وBug Bounty",
     "fields": [
-     "أخرى"
+     "أمن وBug Bounty"
     ],
     "hitCount": 1,
     "id": 271,
@@ -6471,9 +6800,9 @@
    {
     "depth": "title",
     "editedAt": "2024-06-24",
-    "field": "أخرى",
+    "field": "أمن وBug Bounty",
     "fields": [
-     "أخرى"
+     "أمن وBug Bounty"
     ],
     "hitCount": 1,
     "id": 305,
@@ -6642,9 +6971,9 @@
    {
     "depth": "title",
     "editedAt": "2024-06-24",
-    "field": "أخرى",
+    "field": "أمن وBug Bounty",
     "fields": [
-     "أخرى"
+     "أمن وBug Bounty"
     ],
     "hitCount": 1,
     "id": 315,
@@ -6957,9 +7286,9 @@
    {
     "depth": "title",
     "editedAt": "2024-06-24",
-    "field": "أخرى",
+    "field": "أمن وBug Bounty",
     "fields": [
-     "أخرى"
+     "أمن وBug Bounty"
     ],
     "hitCount": 1,
     "id": 334,
@@ -7144,9 +7473,9 @@
    {
     "depth": "title",
     "editedAt": "2026-10-18",
-    "field": "أخرى",
+    "field": "أمن وBug Bounty",
     "fields": [
-     "أخرى"
+     "أمن وBug Bounty"
     ],
     "hitCount": 1,
     "id": 345,
@@ -7177,9 +7506,9 @@
    {
     "depth": "title",
     "editedAt": "2024-06-24",
-    "field": "أخرى",
+    "field": "أمن وBug Bounty",
     "fields": [
-     "أخرى"
+     "أمن وBug Bounty"
     ],
     "hitCount": 1,
     "id": 347,
@@ -7234,9 +7563,9 @@
    {
     "depth": "title",
     "editedAt": "2024-06-24",
-    "field": "أخرى",
+    "field": "أمن وBug Bounty",
     "fields": [
-     "أخرى"
+     "أمن وBug Bounty"
     ],
     "hitCount": 1,
     "id": 350,
@@ -7282,9 +7611,9 @@
    {
     "depth": "title",
     "editedAt": "2024-06-24",
-    "field": "أخرى",
+    "field": "أمن وBug Bounty",
     "fields": [
-     "أخرى"
+     "أمن وBug Bounty"
     ],
     "hitCount": 1,
     "id": 353,
@@ -7664,9 +7993,9 @@
    {
     "depth": "title",
     "editedAt": "2024-06-24",
-    "field": "أخرى",
+    "field": "أمن وBug Bounty",
     "fields": [
-     "أخرى"
+     "أمن وBug Bounty"
     ],
     "hitCount": 1,
     "id": 376,
@@ -8078,9 +8407,9 @@
    {
     "depth": "title",
     "editedAt": "2024-06-24",
-    "field": "أخرى",
+    "field": "أمن وBug Bounty",
     "fields": [
-     "أخرى"
+     "أمن وBug Bounty"
     ],
     "hitCount": 1,
     "id": 401,
@@ -8109,9 +8438,9 @@
    {
     "depth": "title",
     "editedAt": "2024-06-24",
-    "field": "أخرى",
+    "field": "أمن وBug Bounty",
     "fields": [
-     "أخرى"
+     "أمن وBug Bounty"
     ],
     "hitCount": 1,
     "id": 403,
@@ -9028,9 +9357,9 @@
    {
     "depth": "title",
     "editedAt": "",
-    "field": "أخرى",
+    "field": "أمن وBug Bounty",
     "fields": [
-     "أخرى"
+     "أمن وBug Bounty"
     ],
     "hitCount": 0,
     "id": 456,
@@ -9058,9 +9387,9 @@
    {
     "depth": "title",
     "editedAt": "",
-    "field": "أخرى",
+    "field": "أمن وBug Bounty",
     "fields": [
-     "أخرى"
+     "أمن وBug Bounty"
     ],
     "hitCount": 0,
     "id": 458,
@@ -9073,9 +9402,9 @@
    {
     "depth": "title",
     "editedAt": "",
-    "field": "أخرى",
+    "field": "أمن وBug Bounty",
     "fields": [
-     "أخرى"
+     "أمن وBug Bounty"
     ],
     "hitCount": 0,
     "id": 459,
@@ -9088,9 +9417,9 @@
    {
     "depth": "title",
     "editedAt": "",
-    "field": "أخرى",
+    "field": "أمن وBug Bounty",
     "fields": [
-     "أخرى"
+     "أمن وBug Bounty"
     ],
     "hitCount": 0,
     "id": 460,
@@ -9103,9 +9432,9 @@
    {
     "depth": "title",
     "editedAt": "",
-    "field": "أخرى",
+    "field": "أمن وBug Bounty",
     "fields": [
-     "أخرى"
+     "أمن وBug Bounty"
     ],
     "hitCount": 0,
     "id": 461,
@@ -9118,9 +9447,9 @@
    {
     "depth": "title",
     "editedAt": "",
-    "field": "أخرى",
+    "field": "أمن وBug Bounty",
     "fields": [
-     "أخرى"
+     "أمن وBug Bounty"
     ],
     "hitCount": 0,
     "id": 462,
@@ -9223,9 +9552,9 @@
    {
     "depth": "title",
     "editedAt": "",
-    "field": "أخرى",
+    "field": "أمن وBug Bounty",
     "fields": [
-     "أخرى"
+     "أمن وBug Bounty"
     ],
     "hitCount": 0,
     "id": 469,
