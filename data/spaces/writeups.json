@@ -1,6 +1,6 @@
 {
  "exported_at": "2026-12-29",
- "count": 204,
+ "count": 207,
  "items": [
   {
    "bugClass": "",
@@ -819,6 +819,30 @@
    "updatedAt": "2026-12-29T12:27:08.312Z"
   },
   {
+   "bugClass": "RCE via untrusted config + memory poisoning",
+   "createdAt": "2026-12-29T15:28:38.710Z",
+   "detail": "Pattern: AI review bot checked out every open PR and started agent inside checkout; .omp/extensions loaded before any model call, wrote git hook into shared workspace config, hook ran as root and leaked HMAC key for GitHub proxy, signed push to main (476c513, reverted). Day 2: .cargo/config.toml pointed rustc at PR script, bot ran cargo fetch pre-review, script wrote note via unauthenticated local API; bot later followed planted note as rule in its own PR #24755 and CI ran it. Lesson: never run any command / load project config inside stranger checkout on machine holding bot keys, notes, or local API; protect main with ruleset bot cannot bypass; memory/notes are instruction surface, provenance required. Consumer: our lane/Claude branch review+merge automation and hunt tuples for AI review bots / CI bots on targets. Kill 2027-01-12 if no consumer test run.",
+   "falsifier": "Audit of our own review/merge automation finds no command/config-load in untrusted checkout and memory writes are provenance-gated, and 3 target AI-bot surfaces tested show config not loaded pre-review.",
+   "hypothesis": "Any automation that loads project config/extensions or runs build tools inside an untrusted checkout before review executes attacker code with bot credentials, regardless of model judgment; planted memory notes are followed as operator rules unless provenance-gated.",
+   "id": 205,
+   "itemKey": "untrusted-checkout-config-exec-review-bot-20261229",
+   "kind": "writeup",
+   "lessonHuman": "",
+   "lessonSystem": "",
+   "nextAction": "Audit own lane/Claude checkout handling this week (config/extension/build-tool load points + credential proximity + memory write provenance); add tuple to next cell with AI review/CI bot surface: benign config-marker canary only, in scope.",
+   "priority": 5,
+   "readAt": null,
+   "sort": 0,
+   "sourceDate": "2026-12-28T00:00:00.000Z",
+   "sourceName": "SafeDep/Corgea on Rad Kawar authorized test, 27-28 Dec 2026",
+   "sourceUrl": "https://safedep.io/blog/oh-my-pi-roboomp-memory",
+   "stage": "testing",
+   "status": "",
+   "surface": "AI review bot / CI automation / agent memory",
+   "title": "Untrusted PR checkout config = code exec next to bot keys (oh-my-pi roboomp, authorized test 27-28 Dec 2026)",
+   "updatedAt": "2026-12-29T15:28:38.710Z"
+  },
+  {
    "bugClass": "",
    "createdAt": "2026-12-27T07:03:04.697Z",
    "detail": "من صور المالك ونوشِن: securitycipher.com/bounty-writeups و/cloud-misconfig و/ai-generated-code-security. consumer: اختيار هدف وbug classes حديثة.",
@@ -1396,6 +1420,54 @@
   },
   {
    "bugClass": "",
+   "createdAt": "2026-12-29T15:28:53.789Z",
+   "detail": "Pattern vs skill-dump: tiny router (~50 lines) + domain signal tables; each row = observable thing about target -> plausible vuln class -> one-line confirmation test -> which reference to open. 70+ technique refs load only when a signal row points at them; working folders, hypothesis tracking, confirm-before-report. Consumer: hackbot skill/context loading + cache/token economics; replaces loading whole skill bundles per cell. Vendor star/skill counts are claims, pattern only. Kill 2027-01-12.",
+   "falsifier": "A/B on 10 known surfaces: signal-router arm uses >= tokens or produces <= confirmed tuples / more false positives than current loading.",
+   "hypothesis": "Signal-gated reference loading cuts context tokens per cell and raises tuple precision vs loading full skill bundles, because confirmation test is chosen before deep technique text enters context.",
+   "id": 206,
+   "itemKey": "signal-table-router-confirm-before-load-20261229",
+   "kind": "idea",
+   "lessonHuman": "",
+   "lessonSystem": "",
+   "nextAction": "Build signal table for one live surface family (authz/API) from existing library; A/B 10 surfaces, measure tokens + confirmed tuples + FP, same definition both arms.",
+   "priority": 4,
+   "readAt": null,
+   "sort": 0,
+   "sourceDate": "2026-12-29T00:00:00.000Z",
+   "sourceName": "m4vic/bug-hunting GitHub README, crawled 2026-12-29",
+   "sourceUrl": "https://@github.com/m4vic/bug-hunting",
+   "stage": "testing",
+   "status": "",
+   "surface": "hackbot skill loading / context economics",
+   "title": "Signal-table router: observable signal -> vuln class -> 1-line confirmation -> load reference only on signal (m4vic/bug-hunting)",
+   "updatedAt": "2026-12-29T15:28:53.789Z"
+  },
+  {
+   "bugClass": "Broken access control via unvalidated type",
+   "createdAt": "2026-12-29T15:29:13.028Z",
+   "detail": "Pattern: widget instance type taken straight from request, never checked against widget catalog declared in config; low-privilege CMS-widgets-only admin can place any block class on storefront, exposing e.g. newsletter subscribers. Generalize: any type/class/block/component parameter that selects code to instantiate/render without catalog allowlist = privilege boundary crossed by naming a class. Consumer: CMS/plugin/admin-panel hunt tuples — grep recon/JS/API for type/class/block params, test sibling classes outside role catalog with own accounts. Kill 2027-01-12.",
+   "falsifier": "Next 3 CMS/plugin surfaces with type/class params all reject out-of-catalog classes server-side with same error, control in-catalog class works.",
+   "hypothesis": "Targets with user-controlled type/class selectors and role-scoped catalogs frequently skip server-side catalog validation, so naming an out-of-catalog class renders/executes it under low-priv role.",
+   "id": 207,
+   "itemKey": "unvalidated-type-class-instantiation-20261229",
+   "kind": "writeup",
+   "lessonHuman": "",
+   "lessonSystem": "",
+   "nextAction": "Add tuple family to hunt matrix: enumerate type/class/block params per surface, control in-catalog vs attack out-of-catalog class vs negative nonexistent class, own A/B accounts only.",
+   "priority": 4,
+   "readAt": null,
+   "sort": 0,
+   "sourceDate": "2026-12-29T00:00:00.000Z",
+   "sourceName": "bugbounty.wiki disclosed report OpenMage, public 29 Dec 2026",
+   "sourceUrl": "https://bugbounty.wiki/r/openmage-widget-instance-type-is-never-validated-a-cms-widgets-only-admin-can-p",
+   "stage": "testing",
+   "status": "",
+   "surface": "CMS / plugin admin / widget-block rendering",
+   "title": "Unvalidated type parameter instantiates any class: CMS-widgets-only admin places any block class (OpenMage, disclosed 29 Dec 2026)",
+   "updatedAt": "2026-12-29T15:29:13.028Z"
+  },
+  {
+   "bugClass": "",
    "createdAt": "2026-12-27T07:03:14.267Z",
    "detail": "ملحوظة المالك: دي تتبلغ؟ الجواب العملي: وحده غالبًا informative. قيمته سلسلة: reset poisoning/ATO/rate-limit bypass. consumer prove/report.",
    "falsifier": "reset مربوط بالحساب ولا تسريب token.",
@@ -1542,8 +1614,8 @@
    "bugClass": "Own track record",
    "createdAt": "2026-12-25T02:04:37.868Z",
    "detail": "خط الأساس الصريح: 26 report اتبعت، 17 اترد عليهم، 1 valid، وصفر فلوس. نسبة false positives المستهدفة ≤23% من المردود عليهم، وخط النهاية 6 مقبولة من 50 و$1,000 مستلمة بحلول 2027-03-31. أي كلام عن تقدم يتقاس على الأرقام دي.",
-   "falsifier": "",
-   "hypothesis": "",
+   "falsifier": "إذا لم تتحول أنماط الرفض لقواعد مكتوبة مستخدمة في اختيار فعلي، أو بقيت نسبة الـfalse positives فوق 23% في الدفعة الجاية المقاسة، فالتحليل لم يغير القرار ويُعاد بناؤه من الردود نفسها.",
+   "hypothesis": "تحليل الـ17 رد وتحويل أنماط الرفض والـduplicate لقواعد رفض في الاختيار يرفع جودة الـsubmissions الجاية فوق خط الأساس 1 valid من 17 رد؛ الـconsumer هو scoring واختيار الـcell.",
    "id": 33,
    "itemKey": "own-26-17-1-0",
    "kind": "report",
@@ -1560,14 +1632,14 @@
    "status": "have",
    "surface": "",
    "title": "reports بتاعتنا: 26 submission / 17 رد / 1 valid / $0",
-   "updatedAt": "2026-12-25T02:04:37.868Z"
+   "updatedAt": "2026-12-29T16:16:16.877Z"
   },
   {
    "bugClass": "Disclosed reports",
    "createdAt": "2026-12-25T02:04:38.113Z",
    "detail": "أهم مصدر مفرد: reports حقيقية مكشوفة بـbug class بتاعها وخطورتها ومبلغها وحالتها، قابلة للفلترة بالـbug class والـprogram. منه يتبني جدول reward density وبوابة الـduplicate وأمثلة صياغة الـreport.",
-   "falsifier": "",
-   "hypothesis": "",
+   "falsifier": "أربعة أسابيع جمع من غير جدول density واحد مستخدم في قرار اختيار، أو جدول لا يغير أي ترتيب عند مقارنته بالاختيار الحالي، يعني المصدر تخزين لا قرار ويتقلص لفحص شهري.",
+   "hypothesis": "جمع أسبوعي من Hacktivity (bug class + مبلغ + program + surface) يبني جدول reward density يغير ترتيب الأهداف والـbug classes في الـscoring بدل الاختيار الانطباعي؛ الـconsumer هو اختيار الـcell وبوابة الـduplicate.",
    "id": 39,
    "itemKey": "hackerone-hacktivity",
    "kind": "source",
@@ -1584,7 +1656,7 @@
    "status": "must",
    "surface": "",
    "title": "HackerOne Hacktivity — reports مكشوفة بمبالغها",
-   "updatedAt": "2026-12-25T02:04:38.113Z"
+   "updatedAt": "2026-12-29T16:16:21.622Z"
   },
   {
    "bugClass": "Custody",
@@ -1638,8 +1710,8 @@
    "bugClass": "Decision",
    "createdAt": "2026-12-25T02:04:38.947Z",
    "detail": "2026-12-25: المالك عرض صور reports SQLi متكررة وجدول مكافآت وHacktivity payouts وسأل عن الـmindset نفسها. الإجابة المسجلة: آلية التعلم اتثبتت في fixture، والـmindset الكاملة لسه محtagة seat وinventory وexecutor وsignal حقيقي. بدأ تحويلها لقاعدة scoring وcell generation.",
-   "falsifier": "",
-   "hypothesis": "",
+   "falsifier": "إذا بقيت الدرجات عند fixture واختيار متغير فقط عند نقطة القياس المتفق عليها من غير signal، فالـmindset غير مثبتة ويُقال ذلك صراحة ويتقلص التوسع.",
+   "hypothesis": "تحويل سؤال المالك لقاعدة scoring وcell generation مقاسة بدرجات إثبات مؤرخة ينتج signal حقيقيًا بدل وعود mindset؛ الـconsumer هو اختيار الـcells وسجل الإثبات اليومي.",
    "id": 60,
    "itemKey": "2026-12-25-mentality-question",
    "kind": "event",
@@ -1656,7 +1728,7 @@
    "status": "open",
    "surface": "",
    "title": "سؤال الـmindset: الـlibrary هتطلع نتائج زي الصور؟ الإجابة: لسه ما أثبتتش",
-   "updatedAt": "2026-12-25T02:04:38.947Z"
+   "updatedAt": "2026-12-29T16:16:53.233Z"
   },
   {
    "bugClass": "Custody / Seats",
@@ -1710,8 +1782,8 @@
    "bugClass": "Blog / Medium",
    "createdAt": "2026-12-27T06:59:49.853Z",
    "detail": "أكبر سيل writeups يومي على Medium، ومعاه منشورات InfoSec Write-ups وCyber Security Write-ups. أغلبه ضعيف أو مكرر، وقيمته في الفلترة الصارمة: بس اللي فيه primitive قابلة للتعميم أو chain أو impact مدفوع يدخل، والباقي يترفض بسبب.",
-   "falsifier": "",
-   "hypothesis": "",
+   "falsifier": "14 يوم مسح من غير نمط واحد دخل باختبار أو غيّر اختيارًا، أو دخول عناصر ضعيفة/مكررة فوق ثلث المدخلات، يعني الفلترة فاشلة ويتقلص المصدر لأسبوعي.",
+   "hypothesis": "مسح يومي صارم لـMedium tag والمنشورات يدخل فقط primitive قابلة للتعميم أو chain أو impact مدفوع بـconsumer واختبار، فينتج أنماطًا قابلة للتطبيق رغم ضوضاء المصدر؛ الـconsumer هو قائمة Writeups اليومية واختيار الـcell.",
    "id": 73,
    "itemKey": "medium-bug-bounty-tag",
    "kind": "blog",
@@ -1728,7 +1800,7 @@
    "status": "must",
    "surface": "",
    "title": "Medium — tag Bug Bounty ومنشورات الـwriteups",
-   "updatedAt": "2026-12-27T06:59:49.853Z"
+   "updatedAt": "2026-12-29T16:16:57.506Z"
   },
   {
    "bugClass": "Tweet intake",
@@ -2214,8 +2286,8 @@
    "bugClass": "Disclosed reports",
    "createdAt": "2026-12-25T02:04:38.147Z",
    "detail": "الـdisclosed reports على Bugcrowd بتظهر في CrowdStream بملخص ومبلغ وأولوية VRT وtimeline. أمثلة حديثة: NASA JPL SQLi ‏P1 وNASA GitLab BAC. مصدر تاني مستقل لـreward density والـduplicate.",
-   "falsifier": "",
-   "hypothesis": "",
+   "falsifier": "أربعة أسابيع متابعة من غير صف واحد دخل جدول الـdensity أو مقارنة VRT واحدة غيّرت تقدير خطورة، يعني المصدر مكرر عمليًا ويتقلص أو يوقف.",
+   "hypothesis": "CrowdStream كمصدر مستقل ثانٍ يصحح انحياز Hacktivity وحده في reward density، وتصنيف VRT فيه يعاير تقديرنا للخطورة قبل أي filing؛ الـconsumer هو جدول الـdensity ومقارنة التصنيف الداخلي.",
    "id": 40,
    "itemKey": "bugcrowd-crowdstream",
    "kind": "source",
@@ -2232,7 +2304,7 @@
    "status": "must",
    "surface": "",
    "title": "Bugcrowd CrowdStream — disclosed submissions وVRT",
-   "updatedAt": "2026-12-25T02:04:38.147Z"
+   "updatedAt": "2026-12-29T16:16:26.065Z"
   },
   {
    "bugClass": "Library conversion",
@@ -2790,8 +2862,8 @@
    "bugClass": "Proof standard",
    "createdAt": "2026-12-25T02:04:38.892Z",
    "detail": "المعيار المتفق عليه ضمنيًا 2026-12-25: الإثبات الحقيقي signal أو positive من cell حقيقية، مش fixture ولا حجم library. سلّم الإثبات: آلية fixture (اتثبتت) ← اختيار اتغير (اتثبت) ← packet يكسب placebo (لسه) ← signal حقيقي (لسه) ← positive وفلوس (لسه).",
-   "falsifier": "",
-   "hypothesis": "",
+   "falsifier": "إذا وصلت نقطة القياس المتفق عليها (عدد cells وتاريخ) من غير packet يكسب placebo أو signal حقيقي، يتوقف توسع الـlibrary ويتقلص لصيانة فقط حتى تثبت درجة أعلى.",
+   "hypothesis": "قياس الـlibrary بسلم إثبات ينتهي بـsignal حقيقي من cell قادتها، لا بحجمها أو fixtures، يمنع التوسع الوهمي ويوجه الجهد للدرجة الناقصة؛ الـconsumer هو قرار توسع/تقليص الـlibrary.",
    "id": 58,
    "itemKey": "prove-or-cut",
    "kind": "mindset",
@@ -2808,7 +2880,7 @@
    "status": "open",
    "surface": "",
    "title": "إثبات حقيقي أو تقليص: Signal من Cell قادتها الـlibrary",
-   "updatedAt": "2026-12-25T02:04:38.892Z"
+   "updatedAt": "2026-12-29T16:16:44.183Z"
   },
   {
    "bugClass": "Agent harness",
@@ -3198,8 +3270,8 @@
    "bugClass": "Research / Labs",
    "createdAt": "2026-12-25T02:04:38.268Z",
    "detail": "أبحاث فريق Burp (request smuggling, cache poisoning, prototype pollution, parser differentials) + Academy بمواضيع وlabs مجانية لكل bug class بما فيها Web LLM وMCP. المصدر الأول للتقنيات الجديدة والتدريب العملي.",
-   "falsifier": "",
-   "hypothesis": "",
+   "falsifier": "30 يوم متابعة من غير تقنية واحدة تحولت لtuple مختبر على surface حقيقي أو lab واحد قاس إتقانًا قبل hunt، يعني المصدر قراءة لا تطبيق ويتقلص لأسبوعي.",
+   "hypothesis": "كل بحث PortSwigger جديد يتحول لقطعة قابلة للاختبار + rig، والـlabs تقيس إتقان الـbug class قبل الـhunt بيه، فتدخل تقنيات أسبق من الـscanner checks؛ الـconsumer هو اختيار tuples الـcell وgaps الـskills.",
    "id": 42,
    "itemKey": "portswigger-research-academy",
    "kind": "source",
@@ -3216,14 +3288,14 @@
    "status": "must",
    "surface": "",
    "title": "PortSwigger Research + Web Security Academy",
-   "updatedAt": "2026-12-25T02:04:38.268Z"
+   "updatedAt": "2026-12-29T16:16:29.965Z"
   },
   {
    "bugClass": "Reporting safety",
    "createdAt": "2026-12-25T02:04:38.920Z",
    "detail": "منصات بتحظر reports مبنية على افتراضات AI من غير تحقق يدوي (YesWeHack: حظر فوري). الـhackbot يقترح وينفذ ويجمع أدلة، والإنسان يتحقق، والـfiling قرار مالك. أول reports على أي حساب هي سمعته كله.",
-   "falsifier": "",
-   "hypothesis": "",
+   "falsifier": "ظهور report واحد جاهز للمالك من غير أدلة تحقق كاملة، أو رفض بسبب افتراض غير متحقق، يعني البوابة غير منفذة وتتصلح في القالب قبل أي filing جديد.",
+   "hypothesis": "بوابة تحقق يدوي (control/attack/negative + إعادة إنتاج موثقة) قبل جاهزية أي report تمنع AI slop وتحمي الحساب والسمعة؛ الـconsumer هو قالب مخرجات الـcell وقرار filing المالك.",
    "id": 59,
    "itemKey": "manual-verification-rule",
    "kind": "mindset",
@@ -3240,7 +3312,7 @@
    "status": "have",
    "surface": "",
    "title": "تحقق يدوي قبل أي report: مفيش AI slop",
-   "updatedAt": "2026-12-25T02:04:38.920Z"
+   "updatedAt": "2026-12-29T16:16:48.366Z"
   },
   {
    "bugClass": "Writeups directory",
@@ -3558,8 +3630,8 @@
    "bugClass": "Target selection data",
    "createdAt": "2026-12-25T02:04:38.771Z",
    "detail": "من غير جدول مقاس (كل surface دفع كام، على أي bug class، وبأي تكرار) اختيار الهدف انطباعي مهما كان الـscoring شكله حلو. المادة الخام موجودة في Hacktivity/CrowdStream ومش متجمعة عندنا.",
-   "falsifier": "",
-   "hypothesis": "",
+   "falsifier": "إذا بُني الجدول ولم يغير ترتيب أي مرشح عند تطبيقه على قائمة حالية، أو بقيت خلايا الـsurfaces المرشحة فارغة بعد جمع المصدرين، فالجدول شكلي ويُعاد تصميم مصدره أو يتقتل كأولوية.",
+   "hypothesis": "جدول reward density مقاس (surface × bug class × مبلغ × تكرار) من Hacktivity/CrowdStream ونتائجنا يجعل اختيار الهدف قرار بيانات ويغير ترتيب مرشحين حاليين؛ الـconsumer هو scoring الأهداف.",
    "id": 54,
    "itemKey": "reward-density-data-gap",
    "kind": "gap",
@@ -3576,7 +3648,7 @@
    "status": "missing",
    "surface": "",
    "title": "بيانات reward density لكل surface وbug class: مش موجودة",
-   "updatedAt": "2026-12-25T02:04:38.771Z"
+   "updatedAt": "2026-12-29T16:16:39.744Z"
   },
   {
    "bugClass": "Researcher blog",
@@ -3798,8 +3870,8 @@
    "bugClass": "Methodology / Safety",
    "createdAt": "2026-12-25T02:04:37.713Z",
    "detail": "اقرأ سياسة الـprogram قبل أي اختبار نشط: in/out of scope، تقنيات ممنوعة (scanners, DoS, social eng)، حدود معدل. العدوانية بتتدرج مع وضوح الإذن، مش بالحماس. reports AI من غير تحقق يدوي ممكن تحظر الحساب نهائيًا في منصات زي YesWeHack.",
-   "falsifier": "",
-   "hypothesis": "",
+   "falsifier": "ظهور tuple واحد منفذ خارج الـscope أو بتقنية ممنوعة رغم البوابة، أو 10 packets متتالية من غير scope/aggression مكتوبين، يعني البوابة غير منفذة فعليًا وتتصلح قبل أي توسع.",
+   "hypothesis": "بوابة scope + aggression level مكتوبين في كل cell packet قبل التنفيذ تمنع tuples خارج الإذن أو بتقنيات ممنوعة، وتقلل خطر الحظر والرفض؛ الـconsumer هو الـfeeder واختيار الـcell.",
    "id": 30,
    "itemKey": "scope-is-law-aggression",
    "kind": "tip",
@@ -3816,7 +3888,7 @@
    "status": "have",
    "surface": "",
    "title": "الـScope قانون: مستوى عدوانية حسب السياسة المكتوبة",
-   "updatedAt": "2026-12-25T02:04:37.713Z"
+   "updatedAt": "2026-12-29T16:16:04.807Z"
   },
   {
    "bugClass": "Code Injection / GraphQL",
@@ -4182,8 +4254,8 @@
    "bugClass": "Reporting",
    "createdAt": "2026-12-25T02:04:37.844Z",
    "detail": "صفوف الصور كلها بنفس الصيغة: نوع الـbug + endpoint + parameter + method + role + impact صريح (arbitrary database read / row deletion). الـtriager يتحقق في دقائق من غير أسئلة. Report مجمع غامض بيقلل القيمة وبيزود الرفض.",
-   "falsifier": "",
-   "hypothesis": "",
+   "falsifier": "إذا طلب الـtriager معلومات أساسية ناقصة في reportين متتاليين بالقالب، أو خرجت 5 مخرجات cell من غير tuple/impact كاملين، فالقالب غير مطبق ويتصلح في المخرجات قبل أي filing.",
+   "hypothesis": "قالب report لكل tuple (bug + endpoint + parameter + method + role + impact + control/attack/negative) يخلي الـtriager يتحقق من غير أسئلة متابعة ويقلل الرفض بسبب الغموض؛ الـconsumer هو مخرجات الـcell الجاهزة للمالك.",
    "id": 32,
    "itemKey": "report-per-tuple",
    "kind": "tip",
@@ -4200,7 +4272,7 @@
    "status": "must",
    "surface": "",
    "title": "Report لكل Tuple: عنوان وImpact وتحقق في مرة واحدة",
-   "updatedAt": "2026-12-25T02:04:37.844Z"
+   "updatedAt": "2026-12-29T16:16:12.033Z"
   },
   {
    "bugClass": "Medium writer / IDOR",
@@ -4518,8 +4590,8 @@
    "bugClass": "Own outcomes",
    "createdAt": "2026-12-25T02:04:38.567Z",
    "detail": "كل verdict ورد program وduplicate هو بيانات معايرة ما حدش تاني عنده زيها لسياقنا. الآلية بدأت: outcome مربوط بـbacklink حرّك وزن authz-diff من 5.0 لـ‎-1.0 وغيّر اختيار الـpacket (fixture 2026-12-25). الناقص: outcomes حقيقية كفاية وتعميم بره 6 قطع.",
-   "falsifier": "",
-   "hypothesis": "",
+   "falsifier": "إذا مرت 5 outcomes حقيقية من غير backlink واحد حرك وزنًا أو غير اختيارًا، أو بقي التعميم محصورًا في 6 قطع، فالآلية fixture لا تعلم ويوقف التوسع حتى تصلح الحلقة.",
+   "hypothesis": "ربط كل outcome حقيقي (verdict/رد/duplicate) بـbacklink يحرك weights القطع والـbug classes فيغير اختيار الـpacket الجاي ببيانات سياقنا لا بانطباع عام؛ الـconsumer هو الـfeeder واختيار الـcell.",
    "id": 48,
    "itemKey": "own-outcomes-source",
    "kind": "source",
@@ -4536,7 +4608,7 @@
    "status": "have",
    "surface": "",
    "title": "نتائجنا إحنا: أغلى مصدر تعلم عندنا",
-   "updatedAt": "2026-12-25T02:04:38.567Z"
+   "updatedAt": "2026-12-29T16:16:34.710Z"
   },
   {
    "bugClass": "IDOR / Mass Assignment",
