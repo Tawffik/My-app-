@@ -1,5 +1,5 @@
 {
- "synced_at": "2026-12-29T10:08:17+02:00",
+ "synced_at": "2026-12-29T11:42:44+02:00",
  "estate_main_sha": "6c41bc8f759f6556f3d548e864b0c10ca015917b",
  "counters": {
   "seats_fresh": 2,
@@ -9,8 +9,8 @@
   "feeder_refused": 10,
   "attempts_arms_executed_total": 137
  },
- "writeups_space_live_items": 198,
- "writeups_export_items": 198,
+ "writeups_space_live_items": 201,
+ "writeups_export_items": 201,
  "writeups_export_lag": 0,
  "research_lab_counts": {
   "opportunities": 29,
@@ -26,5 +26,5 @@
   "197": "hackbot-notion-models-comparison-20261229",
   "198": "project-reference-notion-hub-20261229"
  },
- "hash": "ab3202e66f21b426"
+ "hash": "bd6388c83d328bdd"
 }
