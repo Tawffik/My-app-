@@ -1,0 +1,1452 @@
+{
+ "counters": {
+  "activitiesInPacks": 59,
+  "lessonsDraftLocked": 7,
+  "lessonsInPacks": 12,
+  "lessonsReady": 5,
+  "modulesCanonical": 11,
+  "ownerProgress": 0,
+  "packsOnDisk": 2,
+  "progressEvents": 0,
+  "sourcesInPacks": 15
+ },
+ "exported_at": "2026-12-29",
+ "inputs": [
+  {
+   "path": "/home/hatch/workspace/goals/bounty-estate-repair/hidden_files/study-hub-20261228/m1-transfer-pack-20261229/m1.json",
+   "sha256": "1a1357530376b0cfb49e3cc1ebcdab175042ba81b5ba8cefed9786be776cce83"
+  },
+  {
+   "path": "/home/hatch/workspace/goals/bounty-estate-repair/hidden_files/study-hub-20261228/m2-prep-pack-20261229/m2.json",
+   "sha256": "1b9a0730b7c47f12fff46c09d9b4466dc2be995a4394104207ed33f23ab92d6b"
+  }
+ ],
+ "modules": [
+  {
+   "id": "web-m0-dataflow",
+   "state": "test-out-diagnostic",
+   "title": "M0 Browser/HTTP/Data-Flow"
+  },
+  {
+   "id": "web-m1-identity",
+   "state": "pack-ready",
+   "title": "M1 Identity/Auth/Session"
+  },
+  {
+   "id": "web-m2-authz-logic",
+   "state": "pack-draft-locked-until-M1-gate",
+   "title": "M2 Authz/Business Logic"
+  },
+  {
+   "id": "web-m3-injection-parser",
+   "state": "no-pack-on-disk",
+   "title": "M3 Injection/Parser"
+  },
+  {
+   "id": "web-m4-client-dom",
+   "state": "no-pack-on-disk",
+   "title": "M4 Client/DOM"
+  },
+  {
+   "id": "web-m5-api-graphql",
+   "state": "no-pack-on-disk",
+   "title": "M5 API/GraphQL"
+  },
+  {
+   "id": "web-m6-files-ssrf",
+   "state": "no-pack-on-disk",
+   "title": "M6 Files/SSRF/Upload"
+  },
+  {
+   "id": "web-m7-cache-race",
+   "state": "no-pack-on-disk",
+   "title": "M7 Cache/Smuggling/Race"
+  },
+  {
+   "id": "web-m8-recon-report",
+   "state": "no-pack-on-disk",
+   "title": "M8 Recon/Hunting/Report"
+  },
+  {
+   "id": "web-m9-chaining-research",
+   "state": "no-pack-on-disk",
+   "title": "M9 Chaining/Research"
+  },
+  {
+   "id": "web-m10-ai-agent",
+   "state": "locked-until-web-gate",
+   "title": "M10 AI/Agent"
+  }
+ ],
+ "packs": {
+  "m1": {
+   "activities": [
+    {
+     "difficulty": 2,
+     "id": "web-m1-session-lifecycle-retrieval",
+     "kind": "retrieval",
+     "lessonId": "web-m1-session-lifecycle",
+     "prompt": "امتى لازم session يتدور أو يموت؟ اذكر 3 لحظات.",
+     "rubric": "boundary + hypothesis + safe test (own accounts) + falsifier + fix (developer view)",
+     "timeboxMin": 3,
+     "unseen": false
+    },
+    {
+     "difficulty": 2,
+     "id": "web-m1-session-lifecycle-worked",
+     "kind": "worked",
+     "lessonId": "web-m1-session-lifecycle",
+     "prompt": "Trace محلول: login دوّر id والقديم اترفض؛ حدد boundary والخطوة الحاسمة.",
+     "rubric": "boundary + hypothesis + safe test (own accounts) + falsifier + fix (developer view)",
+     "timeboxMin": 6,
+     "unseen": false
+    },
+    {
+     "difficulty": 3,
+     "id": "web-m1-session-lifecycle-faded",
+     "kind": "faded",
+     "lessonId": "web-m1-session-lifecycle",
+     "prompt": "Trace ناقص: password اتغير، browser قديم لسه شغال. إيه الخطوة الناقصة وإيه الاختبار الآمن؟",
+     "rubric": "boundary + hypothesis + safe test (own accounts) + falsifier + fix (developer view)",
+     "timeboxMin": 8,
+     "unseen": true
+    },
+    {
+     "difficulty": 3,
+     "id": "web-m1-session-lifecycle-lab",
+     "kind": "lab",
+     "lessonId": "web-m1-session-lifecycle",
+     "prompt": "Independent: اختبر الفرضية على حساباتك A/B أو canary، مع negative control ودليل خام. اكتب verdict ونفي.",
+     "rubric": "boundary + hypothesis + safe test (own accounts) + falsifier + fix (developer view)",
+     "timeboxMin": 25,
+     "unseen": true
+    },
+    {
+     "difficulty": 2,
+     "id": "web-m1-password-reset-retrieval",
+     "kind": "retrieval",
+     "lessonId": "web-m1-password-reset",
+     "prompt": "reset token لازم يتربط بإيه؟ اذكر 4 روابط.",
+     "rubric": "boundary + hypothesis + safe test (own accounts) + falsifier + fix (developer view)",
+     "timeboxMin": 3,
+     "unseen": false
+    },
+    {
+     "difficulty": 2,
+     "id": "web-m1-password-reset-worked",
+     "kind": "worked",
+     "lessonId": "web-m1-password-reset",
+     "prompt": "Trace محلول: token مربوط بالمستلم وينتهي ويستخدم مرة؛ حدد ليه تغيير email field ما ينفعش.",
+     "rubric": "boundary + hypothesis + safe test (own accounts) + falsifier + fix (developer view)",
+     "timeboxMin": 6,
+     "unseen": false
+    },
+    {
+     "difficulty": 3,
+     "id": "web-m1-password-reset-faded",
+     "kind": "faded",
+     "lessonId": "web-m1-password-reset",
+     "prompt": "Trace ناقص: الطلب فيه email تاني والكود راح له. صنف boundary وفرضية ونفي.",
+     "rubric": "boundary + hypothesis + safe test (own accounts) + falsifier + fix (developer view)",
+     "timeboxMin": 8,
+     "unseen": true
+    },
+    {
+     "difficulty": 3,
+     "id": "web-m1-password-reset-lab",
+     "kind": "lab",
+     "lessonId": "web-m1-password-reset",
+     "prompt": "Independent: اختبر الفرضية على حساباتك A/B أو canary، مع negative control ودليل خام. اكتب verdict ونفي.",
+     "rubric": "boundary + hypothesis + safe test (own accounts) + falsifier + fix (developer view)",
+     "timeboxMin": 25,
+     "unseen": true
+    },
+    {
+     "difficulty": 2,
+     "id": "web-m1-mfa-otp-retrieval",
+     "kind": "retrieval",
+     "lessonId": "web-m1-mfa-otp",
+     "prompt": "OTP لازم يموت امتى ويتربط بإيه؟",
+     "rubric": "boundary + hypothesis + safe test (own accounts) + falsifier + fix (developer view)",
+     "timeboxMin": 3,
+     "unseen": false
+    },
+    {
+     "difficulty": 2,
+     "id": "web-m1-mfa-otp-worked",
+     "kind": "worked",
+     "lessonId": "web-m1-mfa-otp",
+     "prompt": "Trace محلول: تفعيل 2FA قتل sessions قديمة؛ حدد invariant.",
+     "rubric": "boundary + hypothesis + safe test (own accounts) + falsifier + fix (developer view)",
+     "timeboxMin": 6,
+     "unseen": false
+    },
+    {
+     "difficulty": 3,
+     "id": "web-m1-mfa-otp-faded",
+     "kind": "faded",
+     "lessonId": "web-m1-mfa-otp",
+     "prompt": "Trace ناقص: كود قديم اشتغل بعد تغيير password. إيه الفرضية والاختبار على حساباتك؟",
+     "rubric": "boundary + hypothesis + safe test (own accounts) + falsifier + fix (developer view)",
+     "timeboxMin": 8,
+     "unseen": true
+    },
+    {
+     "difficulty": 3,
+     "id": "web-m1-mfa-otp-lab",
+     "kind": "lab",
+     "lessonId": "web-m1-mfa-otp",
+     "prompt": "Independent: اختبر الفرضية على حساباتك A/B أو canary، مع negative control ودليل خام. اكتب verdict ونفي.",
+     "rubric": "boundary + hypothesis + safe test (own accounts) + falsifier + fix (developer view)",
+     "timeboxMin": 25,
+     "unseen": true
+    },
+    {
+     "difficulty": 2,
+     "id": "web-m1-jwt-retrieval",
+     "kind": "retrieval",
+     "lessonId": "web-m1-jwt",
+     "prompt": "إيه اللي يخلي token مقبول عند parser ومرفوض عند تاني؟",
+     "rubric": "boundary + hypothesis + safe test (own accounts) + falsifier + fix (developer view)",
+     "timeboxMin": 3,
+     "unseen": false
+    },
+    {
+     "difficulty": 2,
+     "id": "web-m1-jwt-worked",
+     "kind": "worked",
+     "lessonId": "web-m1-jwt",
+     "prompt": "Trace محلول: duplicate key — parser بياخد الأول وتاني بياخد الأخير؛ حدد الخطر.",
+     "rubric": "boundary + hypothesis + safe test (own accounts) + falsifier + fix (developer view)",
+     "timeboxMin": 6,
+     "unseen": false
+    },
+    {
+     "difficulty": 3,
+     "id": "web-m1-jwt-faded",
+     "kind": "faded",
+     "lessonId": "web-m1-jwt",
+     "prompt": "Trace ناقص: kid بيشاور لمفتاح غريب. صنف واختبر بأمان على tenant بتاعك.",
+     "rubric": "boundary + hypothesis + safe test (own accounts) + falsifier + fix (developer view)",
+     "timeboxMin": 8,
+     "unseen": true
+    },
+    {
+     "difficulty": 3,
+     "id": "web-m1-jwt-lab",
+     "kind": "lab",
+     "lessonId": "web-m1-jwt",
+     "prompt": "Independent: اختبر الفرضية على حساباتك A/B أو canary، مع negative control ودليل خام. اكتب verdict ونفي.",
+     "rubric": "boundary + hypothesis + safe test (own accounts) + falsifier + fix (developer view)",
+     "timeboxMin": 25,
+     "unseen": true
+    },
+    {
+     "difficulty": 2,
+     "id": "web-m1-oauth-sso-retrieval",
+     "kind": "retrieval",
+     "lessonId": "web-m1-oauth-sso",
+     "prompt": "callback لازم يثبت إيه قبل ما يبقى session؟ اذكر 3 روابط.",
+     "rubric": "boundary + hypothesis + safe test (own accounts) + falsifier + fix (developer view)",
+     "timeboxMin": 3,
+     "unseen": false
+    },
+    {
+     "difficulty": 2,
+     "id": "web-m1-oauth-sso-worked",
+     "kind": "worked",
+     "lessonId": "web-m1-oauth-sso",
+     "prompt": "Trace محلول: state مربوط بالمتصفح والcallback الغريب اترفض؛ حدد ليه prefix سحري يكسر ده.",
+     "rubric": "boundary + hypothesis + safe test (own accounts) + falsifier + fix (developer view)",
+     "timeboxMin": 6,
+     "unseen": false
+    },
+    {
+     "difficulty": 3,
+     "id": "web-m1-oauth-sso-faded",
+     "kind": "faded",
+     "lessonId": "web-m1-oauth-sso",
+     "prompt": "Trace ناقص: تسجيل client مفتوح + ربط حساب. إيه السلسلة ونفيها؟",
+     "rubric": "boundary + hypothesis + safe test (own accounts) + falsifier + fix (developer view)",
+     "timeboxMin": 8,
+     "unseen": true
+    },
+    {
+     "difficulty": 3,
+     "id": "web-m1-oauth-sso-lab",
+     "kind": "lab",
+     "lessonId": "web-m1-oauth-sso",
+     "prompt": "Independent: اختبر الفرضية على حساباتك A/B أو canary، مع negative control ودليل خام. اكتب verdict ونفي.",
+     "rubric": "boundary + hypothesis + safe test (own accounts) + falsifier + fix (developer view)",
+     "timeboxMin": 25,
+     "unseen": true
+    },
+    {
+     "difficulty": 2,
+     "id": "web-m1-ato-chaining-retrieval",
+     "kind": "retrieval",
+     "lessonId": "web-m1-ato-chaining",
+     "prompt": "امتى primitive صغير يبقى takeover؟ اذكر شروط التضخيم.",
+     "rubric": "boundary + hypothesis + safe test (own accounts) + falsifier + fix (developer view)",
+     "timeboxMin": 3,
+     "unseen": false
+    },
+    {
+     "difficulty": 2,
+     "id": "web-m1-ato-chaining-worked",
+     "kind": "worked",
+     "lessonId": "web-m1-ato-chaining",
+     "prompt": "Trace محلول: reroute اتحول لفعل مصدق؛ حدد كل حلقة وboundary.",
+     "rubric": "boundary + hypothesis + safe test (own accounts) + falsifier + fix (developer view)",
+     "timeboxMin": 6,
+     "unseen": false
+    },
+    {
+     "difficulty": 3,
+     "id": "web-m1-ato-chaining-faded",
+     "kind": "faded",
+     "lessonId": "web-m1-ato-chaining",
+     "prompt": "Trace ناقص: عندك primitive واحد بس. ابنِ سلسلة وسمِّ الحلقة اللي لو وقعت تنفي الكل.",
+     "rubric": "boundary + hypothesis + safe test (own accounts) + falsifier + fix (developer view)",
+     "timeboxMin": 8,
+     "unseen": true
+    },
+    {
+     "difficulty": 3,
+     "id": "web-m1-ato-chaining-lab",
+     "kind": "lab",
+     "lessonId": "web-m1-ato-chaining",
+     "prompt": "Independent: اختبر الفرضية على حساباتك A/B أو canary، مع negative control ودليل خام. اكتب verdict ونفي.",
+     "rubric": "boundary + hypothesis + safe test (own accounts) + falsifier + fix (developer view)",
+     "timeboxMin": 25,
+     "unseen": true
+    },
+    {
+     "difficulty": 3,
+     "id": "web-m1-pretest-1",
+     "kind": "trace",
+     "moduleId": "web-m1-identity",
+     "prompt": "PRETEST unseen — حالة: بعد تغيير كلمة السر، متصفح قديم لسه داخل. صنف واختبر وانفِ.",
+     "rubric": "boundary(1)+hypothesis(1)+safe test(1)+falsifier(1)+fix(1) = /5",
+     "timeboxMin": 10,
+     "unseen": true
+    },
+    {
+     "difficulty": 3,
+     "id": "web-m1-pretest-2",
+     "kind": "trace",
+     "moduleId": "web-m1-identity",
+     "prompt": "PRETEST unseen — حالة: كود تحقق وصل لعنوان غير صاحب الحساب. صنف واختبر وانفِ.",
+     "rubric": "boundary(1)+hypothesis(1)+safe test(1)+falsifier(1)+fix(1) = /5",
+     "timeboxMin": 10,
+     "unseen": true
+    },
+    {
+     "difficulty": 3,
+     "id": "web-m1-pretest-3",
+     "kind": "trace",
+     "moduleId": "web-m1-identity",
+     "prompt": "PRETEST unseen — حالة: رابط دخول خارجي اشتغل في متصفح ما بدأش الطلب. صنف واختبر وانفِ.",
+     "rubric": "boundary(1)+hypothesis(1)+safe test(1)+falsifier(1)+fix(1) = /5",
+     "timeboxMin": 10,
+     "unseen": true
+    },
+    {
+     "difficulty": 3,
+     "id": "web-m1-pretest-4",
+     "kind": "trace",
+     "moduleId": "web-m1-identity",
+     "prompt": "PRETEST unseen — حالة: token فيه نفس الحقل مرتين بقيم مختلفة واتقبل. صنف واختبر وانفِ.",
+     "rubric": "boundary(1)+hypothesis(1)+safe test(1)+falsifier(1)+fix(1) = /5",
+     "timeboxMin": 10,
+     "unseen": true
+    },
+    {
+     "difficulty": 3,
+     "id": "web-m1-pretest-5",
+     "kind": "trace",
+     "moduleId": "web-m1-identity",
+     "prompt": "PRETEST unseen — حالة: خطوة صغيرة في reroute نفذت فعل حساس. صنف وابنِ سلسلة وانفِ.",
+     "rubric": "boundary(1)+hypothesis(1)+safe test(1)+falsifier(1)+fix(1) = /5",
+     "timeboxMin": 10,
+     "unseen": true
+    },
+    {
+     "difficulty": 4,
+     "id": "web-m1-mystery-1",
+     "kind": "mystery",
+     "moduleId": "web-m1-identity",
+     "prompt": "حالة A: جلسة قديمة نجت من تغيير كلمة السر. صنف boundary + فرضية + اختبار آمن على حساباتك + ما ينفيها.",
+     "rubric": "boundary+hypothesis+safe test+falsifier",
+     "timeboxMin": 10,
+     "unseen": true
+    },
+    {
+     "difficulty": 4,
+     "id": "web-m1-mystery-2",
+     "kind": "mystery",
+     "moduleId": "web-m1-identity",
+     "prompt": "حالة B: كود تحقق عاش بعد تغيير كلمة السر. صنف boundary + فرضية + اختبار آمن على حساباتك + ما ينفيها.",
+     "rubric": "boundary+hypothesis+safe test+falsifier",
+     "timeboxMin": 10,
+     "unseen": true
+    },
+    {
+     "difficulty": 4,
+     "id": "web-m1-mystery-3",
+     "kind": "mystery",
+     "moduleId": "web-m1-identity",
+     "prompt": "حالة C: callback دخول خارجي من غير ربط بالمتصفح. صنف boundary + فرضية + اختبار آمن على حساباتك + ما ينفيها.",
+     "rubric": "boundary+hypothesis+safe test+falsifier",
+     "timeboxMin": 10,
+     "unseen": true
+    },
+    {
+     "difficulty": 4,
+     "id": "web-m1-mystery-4",
+     "kind": "mystery",
+     "moduleId": "web-m1-identity",
+     "prompt": "حالة D: token بحقل مكرر اتقبل. صنف boundary + فرضية + اختبار آمن على حساباتك + ما ينفيها.",
+     "rubric": "boundary+hypothesis+safe test+falsifier",
+     "timeboxMin": 10,
+     "unseen": true
+    },
+    {
+     "difficulty": 4,
+     "id": "web-m1-mystery-5",
+     "kind": "mystery",
+     "moduleId": "web-m1-identity",
+     "prompt": "حالة E: تسجيل عميل مفتوح انتهى بربط حساب غريب. صنف boundary + فرضية + اختبار آمن على حساباتك + ما ينفيها.",
+     "rubric": "boundary+hypothesis+safe test+falsifier",
+     "timeboxMin": 10,
+     "unseen": true
+    },
+    {
+     "difficulty": 4,
+     "id": "web-m1-gate",
+     "kind": "gate",
+     "moduleId": "web-m1-identity",
+     "prompt": "بوابة: شرح مغلق لنموذج الثقة + 4/5 trace غير مرئي + labان بدليل + recall >=85% بعد 7 أيام (مرن، بلا إلزام يومي). قارن pretest بالبوابة.",
+     "rubric": "all four required; pre/post delta recorded",
+     "timeboxMin": 60,
+     "unseen": true
+    }
+   ],
+   "lessons": [
+    {
+     "activityIds": [
+      "web-m1-session-lifecycle-retrieval",
+      "web-m1-session-lifecycle-worked",
+      "web-m1-session-lifecycle-faded",
+      "web-m1-session-lifecycle-lab"
+     ],
+     "extensions": {},
+     "id": "web-m1-session-lifecycle",
+     "moduleId": "web-m1-identity",
+     "objectives": [
+      "trace create/rotate/invalidate + cookie flags"
+     ],
+     "patternIds": [
+      "pat-session-binding"
+     ],
+     "sourceIds": [
+      "src-header-injection",
+      "src-auth-state"
+     ],
+     "status": "ready",
+     "title": "Session lifecycle",
+     "video": {
+      "fallbackUrl": "https://portswigger.net/research/response-header-injection",
+      "provider": "youtube",
+      "role": "adjacent",
+      "videoId": null
+     }
+    },
+    {
+     "activityIds": [
+      "web-m1-password-reset-retrieval",
+      "web-m1-password-reset-worked",
+      "web-m1-password-reset-faded",
+      "web-m1-password-reset-lab"
+     ],
+     "extensions": {},
+     "id": "web-m1-password-reset",
+     "moduleId": "web-m1-identity",
+     "objectives": [
+      "bind token to account+recipient+expiry+single-use"
+     ],
+     "patternIds": [
+      "pat-recipient-binding"
+     ],
+     "sourceIds": [
+      "src-recipient-binding"
+     ],
+     "status": "ready",
+     "title": "Password reset",
+     "video": {
+      "fallbackUrl": "https://adriandacka.medium.com/my-first-bug-bounty-when-the-api-trusted-my-email-field-881d1d800dcb",
+      "provider": "youtube",
+      "role": "adjacent",
+      "videoId": null
+     }
+    },
+    {
+     "activityIds": [
+      "web-m1-mfa-otp-retrieval",
+      "web-m1-mfa-otp-worked",
+      "web-m1-mfa-otp-faded",
+      "web-m1-mfa-otp-lab"
+     ],
+     "extensions": {},
+     "id": "web-m1-mfa-otp",
+     "moduleId": "web-m1-identity",
+     "objectives": [
+      "code bound to account+session, dies on password change, rate-limited"
+     ],
+     "patternIds": [
+      "pat-otp-lifecycle"
+     ],
+     "sourceIds": [
+      "src-auth-state",
+      "src-recipient-binding"
+     ],
+     "status": "ready",
+     "title": "MFA/OTP lifecycle",
+     "video": {
+      "fallbackUrl": "https://medium.com/@midoo3abed/testing-auth-state-transitions-2-real-world-session-otp-lifecycle-flaws-69387519fe9a",
+      "provider": "youtube",
+      "role": "adjacent",
+      "videoId": null
+     }
+    },
+    {
+     "activityIds": [
+      "web-m1-jwt-retrieval",
+      "web-m1-jwt-worked",
+      "web-m1-jwt-faded",
+      "web-m1-jwt-lab"
+     ],
+     "extensions": {
+      "blocker": "no JWT source >=70 in Writeups201 (gap named in audit); builder adds real source+video before publish"
+     },
+     "id": "web-m1-jwt",
+     "moduleId": "web-m1-identity",
+     "objectives": [
+      "alg/kid/jku + duplicate keys, parser agreement"
+     ],
+     "patternIds": [
+      "pat-token-parser"
+     ],
+     "sourceIds": [],
+     "status": "draft",
+     "title": "JWT parser differential",
+     "video": {
+      "fallbackUrl": null,
+      "provider": "youtube",
+      "role": "adjacent",
+      "videoId": null
+     }
+    },
+    {
+     "activityIds": [
+      "web-m1-oauth-sso-retrieval",
+      "web-m1-oauth-sso-worked",
+      "web-m1-oauth-sso-faded",
+      "web-m1-oauth-sso-lab"
+     ],
+     "extensions": {},
+     "id": "web-m1-oauth-sso",
+     "moduleId": "web-m1-identity",
+     "objectives": [
+      "state/nonce/redirect_uri/account-linking binding"
+     ],
+     "patternIds": [
+      "pat-oauth-state"
+     ],
+     "sourceIds": [
+      "src-litellm-sso",
+      "src-salt-mcp-oauth"
+     ],
+     "status": "ready",
+     "title": "OAuth/SSO callback",
+     "video": {
+      "fallbackUrl": "https://hol.org/blog/litellm-sso-callback-key-issuance",
+      "provider": "youtube",
+      "role": "adjacent",
+      "videoId": null
+     }
+    },
+    {
+     "activityIds": [
+      "web-m1-ato-chaining-retrieval",
+      "web-m1-ato-chaining-worked",
+      "web-m1-ato-chaining-faded",
+      "web-m1-ato-chaining-lab"
+     ],
+     "extensions": {},
+     "id": "web-m1-ato-chaining",
+     "moduleId": "web-m1-identity",
+     "objectives": [
+      "primitive -> amplification -> takeover, sibling cascade"
+     ],
+     "patternIds": [
+      "pat-ato-chain"
+     ],
+     "sourceIds": [
+      "src-cspt-ato",
+      "src-salt-mcp-oauth"
+     ],
+     "status": "ready",
+     "title": "ATO chaining + siblings",
+     "video": {
+      "fallbackUrl": "https://medium.com/@samihamoghraby/from-reroute-to-account-takeover-how-cspt-chains-into-csrf-xss-and-ssrf-ad4b221e9c4a",
+      "provider": "youtube",
+      "role": "adjacent",
+      "videoId": null
+     }
+    }
+   ],
+   "modules": [
+    {
+     "domain": "web",
+     "gateId": "web-m1-gate",
+     "id": "web-m1-identity",
+     "layers": [
+      "low",
+      "high",
+      "developer",
+      "security",
+      "practical",
+      "advanced"
+     ],
+     "order": 1,
+     "prerequisites": [
+      "web-m0-dataflow"
+     ],
+     "title": "Identity/Auth/Session"
+    }
+   ],
+   "patterns": [
+    {
+     "boundary": "identity/session",
+     "falsifierTemplate": "old token rejected after change on own account",
+     "hypothesisTemplate": "token survives privilege/password change",
+     "id": "pat-session-binding",
+     "name": "Session binding",
+     "safeTest": "own A/B accounts/canary only, programme rate",
+     "siblings": [],
+     "sourceSink": "credential -> session token -> privileged action"
+    },
+    {
+     "boundary": "identity/recovery",
+     "falsifierTemplate": "cross-recipient token rejected on own A/B",
+     "hypothesisTemplate": "token usable for another recipient/account",
+     "id": "pat-recipient-binding",
+     "name": "Recipient binding",
+     "safeTest": "own A/B accounts/canary only, programme rate",
+     "siblings": [],
+     "sourceSink": "reset request -> token -> account"
+    },
+    {
+     "boundary": "identity/mfa",
+     "falsifierTemplate": "old code rejected after change on own account",
+     "hypothesisTemplate": "code survives password change / unbound to session",
+     "id": "pat-otp-lifecycle",
+     "name": "OTP lifecycle binding",
+     "safeTest": "own A/B accounts/canary only, programme rate",
+     "siblings": [],
+     "sourceSink": "challenge -> code -> session upgrade"
+    },
+    {
+     "boundary": "identity/token",
+     "falsifierTemplate": "both parsers reject crafted token on own tenant",
+     "hypothesisTemplate": "two parsers disagree on alg/kid/duplicate keys",
+     "id": "pat-token-parser",
+     "name": "Token parser differential",
+     "safeTest": "own A/B accounts/canary only, programme rate",
+     "siblings": [],
+     "sourceSink": "token -> parser -> principal"
+    },
+    {
+     "boundary": "identity/federation",
+     "falsifierTemplate": "forged callback rejected on own accounts",
+     "hypothesisTemplate": "callback accepted without state bound to browser",
+     "id": "pat-oauth-state",
+     "name": "OAuth state/redirect binding",
+     "safeTest": "own A/B accounts/canary only, programme rate",
+     "siblings": [],
+     "sourceSink": "authorize -> callback -> session"
+    },
+    {
+     "boundary": "identity/chain",
+     "falsifierTemplate": "chain breaks at named step on own A/B",
+     "hypothesisTemplate": "small primitive amplifies to takeover",
+     "id": "pat-ato-chain",
+     "name": "ATO chaining",
+     "safeTest": "own A/B accounts/canary only, programme rate",
+     "siblings": [],
+     "sourceSink": "primitive -> session/account control"
+    }
+   ],
+   "progressEvents": [],
+   "reviewStates": [],
+   "schemaVersion": 1,
+   "sources": [
+    {
+     "author": "PortSwigger Research",
+     "dedupe": {
+      "canonicalKey": "writeups-71",
+      "duplicateOf": null,
+      "status": "kept"
+     },
+     "id": "src-header-injection",
+     "kind": "writeup",
+     "provenance": {
+      "itemKey": "writeups-71",
+      "origin": "writeups-space"
+     },
+     "publishedAt": null,
+     "retrievedAt": "2026-12-29",
+     "score": {
+      "parts": {
+       "boundary": 14,
+       "fix": 9,
+       "mechanism": 18,
+       "provenance": 20,
+       "recency": 5,
+       "testability": 16,
+       "variant": 9
+      },
+      "scoredAt": "2026-12-29",
+      "scorerVersion": 2,
+      "total": 91
+     },
+     "title": "Response header injection: header واحد = سرقة أسرار وsession fixation",
+     "url": "https://portswigger.net/research/response-header-injection"
+    },
+    {
+     "author": "Adrian Dacka",
+     "dedupe": {
+      "canonicalKey": "writeups-190",
+      "duplicateOf": null,
+      "status": "kept"
+     },
+     "id": "src-recipient-binding",
+     "kind": "writeup",
+     "provenance": {
+      "itemKey": "writeups-190",
+      "origin": "writeups-space"
+     },
+     "publishedAt": null,
+     "retrievedAt": "2026-12-29",
+     "score": {
+      "parts": {
+       "boundary": 15,
+       "fix": 9,
+       "mechanism": 18,
+       "provenance": 16,
+       "recency": 5,
+       "testability": 20,
+       "variant": 10
+      },
+      "scoredAt": "2026-12-29",
+      "scorerVersion": 2,
+      "total": 93
+     },
+     "title": "Verification recipient binding: API وثق في email field فبعت الكود لعنوان المهاجم",
+     "url": "https://adriandacka.medium.com/my-first-bug-bounty-when-the-api-trusted-my-email-field-881d1d800dcb"
+    },
+    {
+     "author": "midoo3abed",
+     "dedupe": {
+      "canonicalKey": "writeups-177",
+      "duplicateOf": null,
+      "status": "kept"
+     },
+     "id": "src-auth-state",
+     "kind": "writeup",
+     "provenance": {
+      "itemKey": "writeups-177",
+      "origin": "writeups-space"
+     },
+     "publishedAt": null,
+     "retrievedAt": "2026-12-29",
+     "score": {
+      "parts": {
+       "boundary": 15,
+       "fix": 8,
+       "mechanism": 17,
+       "provenance": 14,
+       "recency": 4,
+       "testability": 20,
+       "variant": 9
+      },
+      "scoredAt": "2026-12-29",
+      "scorerVersion": 2,
+      "total": 87
+     },
+     "title": "Auth state transitions: 2FA ما قتلش sessions وOTP عاش بعد تغيير password",
+     "url": "https://medium.com/@midoo3abed/testing-auth-state-transitions-2-real-world-session-otp-lifecycle-flaws-69387519fe9a"
+    },
+    {
+     "author": "BerriAI GHSA via HOL",
+     "dedupe": {
+      "canonicalKey": "writeups-189",
+      "duplicateOf": null,
+      "status": "kept"
+     },
+     "id": "src-litellm-sso",
+     "kind": "writeup",
+     "provenance": {
+      "itemKey": "writeups-189",
+      "origin": "writeups-space"
+     },
+     "publishedAt": null,
+     "retrievedAt": "2026-12-29",
+     "score": {
+      "parts": {
+       "boundary": 15,
+       "fix": 9,
+       "mechanism": 19,
+       "provenance": 18,
+       "recency": 5,
+       "testability": 15,
+       "variant": 9
+      },
+      "scoredAt": "2026-12-29",
+      "scorerVersion": 2,
+      "total": 90
+     },
+     "title": "LiteLLM GHSA-5vhm-jqff-fx7h: state prefix بيعدي SSO وبيبقى credential من اختيار المهاجم",
+     "url": "https://hol.org/blog/litellm-sso-callback-key-issuance"
+    },
+    {
+     "author": "Salt Labs",
+     "dedupe": {
+      "canonicalKey": "writeups-132",
+      "duplicateOf": null,
+      "status": "kept"
+     },
+     "id": "src-salt-mcp-oauth",
+     "kind": "writeup",
+     "provenance": {
+      "itemKey": "writeups-132",
+      "origin": "writeups-space"
+     },
+     "publishedAt": null,
+     "retrievedAt": "2026-12-29",
+     "score": {
+      "parts": {
+       "boundary": 15,
+       "fix": 8,
+       "mechanism": 16,
+       "provenance": 17,
+       "recency": 5,
+       "testability": 14,
+       "variant": 9
+      },
+      "scoredAt": "2026-12-29",
+      "scorerVersion": 2,
+      "total": 84
+     },
+     "title": "Salt Labs MCP OAuth: التسجيل المفتوح + flaw تانية = one-click account takeover",
+     "url": "https://salt.security/press-releases/salt-labs-research-shows-how-ai-integrations-at-three-major-online-services-could-have-allowed-one-click-account-takeovers"
+    },
+    {
+     "author": "samihamoghraby",
+     "dedupe": {
+      "canonicalKey": "writeups-117",
+      "duplicateOf": null,
+      "status": "kept"
+     },
+     "id": "src-cspt-ato",
+     "kind": "writeup",
+     "provenance": {
+      "itemKey": "writeups-117",
+      "origin": "writeups-space"
+     },
+     "publishedAt": null,
+     "retrievedAt": "2026-12-29",
+     "score": {
+      "parts": {
+       "boundary": 14,
+       "fix": 8,
+       "mechanism": 17,
+       "provenance": 14,
+       "recency": 4,
+       "testability": 16,
+       "variant": 10
+      },
+      "scoredAt": "2026-12-29",
+      "scorerVersion": 2,
+      "total": 83
+     },
+     "title": "CSPT: موصّل بيحوّل reroute لـCSRF وXSS/ATO وSSRF",
+     "url": "https://medium.com/@samihamoghraby/from-reroute-to-account-takeover-how-cspt-chains-into-csrf-xss-and-ssrf-ad4b221e9c4a"
+    }
+   ]
+  },
+  "m2": {
+   "activities": [
+    {
+     "id": "web-m2-principal-object-retrieval",
+     "lessonId": "web-m2-principal-object",
+     "prompt": "Closed: for Principal-object matrix (A/B/C), name principals, objects, trust boundary, and cheapest falsifying test before reading.",
+     "rubric": "boundary+hypothesis+falsifier named",
+     "type": "retrieval"
+    },
+    {
+     "id": "web-m2-principal-object-worked",
+     "lessonId": "web-m2-principal-object",
+     "prompt": "Worked hunt trace dissected MAP->HYPOTHESIZE->DISCRIMINATE->VARIANT->CHAIN->PROVE. Objective: map actors x objects x actions; filter is not authz",
+     "rubric": "each loop step labelled",
+     "type": "worked"
+    },
+    {
+     "id": "web-m2-principal-object-faded",
+     "lessonId": "web-m2-principal-object",
+     "prompt": "Faded trace: map given, owner writes hypothesis, control/attack/negative/fresh arms, sibling list.",
+     "rubric": "arms discriminate, own A/B canary only",
+     "type": "faded"
+    },
+    {
+     "id": "web-m2-principal-object-lab",
+     "lessonId": "web-m2-principal-object",
+     "prompt": "Independent unseen lab/trace: apply loop, restore state, write triager-proof evidence + hackbot family/checker twin spec.",
+     "rubric": "unseen transfer, no foreign data",
+     "type": "lab"
+    },
+    {
+     "id": "web-m2-sibling-endpoints-retrieval",
+     "lessonId": "web-m2-sibling-endpoints",
+     "prompt": "Closed: for Sibling endpoints, same record, name principals, objects, trust boundary, and cheapest falsifying test before reading.",
+     "rubric": "boundary+hypothesis+falsifier named",
+     "type": "retrieval"
+    },
+    {
+     "id": "web-m2-sibling-endpoints-worked",
+     "lessonId": "web-m2-sibling-endpoints",
+     "prompt": "Worked hunt trace dissected MAP->HYPOTHESIZE->DISCRIMINATE->VARIANT->CHAIN->PROVE. Objective: enumerate every path creating same record: api/mobile/import/webhook/device",
+     "rubric": "each loop step labelled",
+     "type": "worked"
+    },
+    {
+     "id": "web-m2-sibling-endpoints-faded",
+     "lessonId": "web-m2-sibling-endpoints",
+     "prompt": "Faded trace: map given, owner writes hypothesis, control/attack/negative/fresh arms, sibling list.",
+     "rubric": "arms discriminate, own A/B canary only",
+     "type": "faded"
+    },
+    {
+     "id": "web-m2-sibling-endpoints-lab",
+     "lessonId": "web-m2-sibling-endpoints",
+     "prompt": "Independent unseen lab/trace: apply loop, restore state, write triager-proof evidence + hackbot family/checker twin spec.",
+     "rubric": "unseen transfer, no foreign data",
+     "type": "lab"
+    },
+    {
+     "id": "web-m2-tenant-async-retrieval",
+     "lessonId": "web-m2-tenant-async",
+     "prompt": "Closed: for Tenant + async jobs/exports, name principals, objects, trust boundary, and cheapest falsifying test before reading.",
+     "rubric": "boundary+hypothesis+falsifier named",
+     "type": "retrieval"
+    },
+    {
+     "id": "web-m2-tenant-async-worked",
+     "lessonId": "web-m2-tenant-async",
+     "prompt": "Worked hunt trace dissected MAP->HYPOTHESIZE->DISCRIMINATE->VARIANT->CHAIN->PROVE. Objective: ownership check at enqueue AND execution; domain/id params untrusted",
+     "rubric": "each loop step labelled",
+     "type": "worked"
+    },
+    {
+     "id": "web-m2-tenant-async-faded",
+     "lessonId": "web-m2-tenant-async",
+     "prompt": "Faded trace: map given, owner writes hypothesis, control/attack/negative/fresh arms, sibling list.",
+     "rubric": "arms discriminate, own A/B canary only",
+     "type": "faded"
+    },
+    {
+     "id": "web-m2-tenant-async-lab",
+     "lessonId": "web-m2-tenant-async",
+     "prompt": "Independent unseen lab/trace: apply loop, restore state, write triager-proof evidence + hackbot family/checker twin spec.",
+     "rubric": "unseen transfer, no foreign data",
+     "type": "lab"
+    },
+    {
+     "id": "web-m2-unused-verbs-retrieval",
+     "lessonId": "web-m2-unused-verbs",
+     "prompt": "Closed: for Unused verbs & operations, name principals, objects, trust boundary, and cheapest falsifying test before reading.",
+     "rubric": "boundary+hypothesis+falsifier named",
+     "type": "retrieval"
+    },
+    {
+     "id": "web-m2-unused-verbs-worked",
+     "lessonId": "web-m2-unused-verbs",
+     "prompt": "Worked hunt trace dissected MAP->HYPOTHESIZE->DISCRIMINATE->VARIANT->CHAIN->PROVE. Objective: CRUD/GraphQL ops client never calls; validation error = op exists",
+     "rubric": "each loop step labelled",
+     "type": "worked"
+    },
+    {
+     "id": "web-m2-unused-verbs-faded",
+     "lessonId": "web-m2-unused-verbs",
+     "prompt": "Faded trace: map given, owner writes hypothesis, control/attack/negative/fresh arms, sibling list.",
+     "rubric": "arms discriminate, own A/B canary only",
+     "type": "faded"
+    },
+    {
+     "id": "web-m2-unused-verbs-lab",
+     "lessonId": "web-m2-unused-verbs",
+     "prompt": "Independent unseen lab/trace: apply loop, restore state, write triager-proof evidence + hackbot family/checker twin spec.",
+     "rubric": "unseen transfer, no foreign data",
+     "type": "lab"
+    },
+    {
+     "id": "web-m2-mass-assignment-retrieval",
+     "lessonId": "web-m2-mass-assignment",
+     "prompt": "Closed: for Mass assignment / client object, name principals, objects, trust boundary, and cheapest falsifying test before reading.",
+     "rubric": "boundary+hypothesis+falsifier named",
+     "type": "retrieval"
+    },
+    {
+     "id": "web-m2-mass-assignment-worked",
+     "lessonId": "web-m2-mass-assignment",
+     "prompt": "Worked hunt trace dissected MAP->HYPOTHESIZE->DISCRIMINATE->VARIANT->CHAIN->PROVE. Objective: internal fields id/role/ownerId in client-supplied object",
+     "rubric": "each loop step labelled",
+     "type": "worked"
+    },
+    {
+     "id": "web-m2-mass-assignment-faded",
+     "lessonId": "web-m2-mass-assignment",
+     "prompt": "Faded trace: map given, owner writes hypothesis, control/attack/negative/fresh arms, sibling list.",
+     "rubric": "arms discriminate, own A/B canary only",
+     "type": "faded"
+    },
+    {
+     "id": "web-m2-mass-assignment-lab",
+     "lessonId": "web-m2-mass-assignment",
+     "prompt": "Independent unseen lab/trace: apply loop, restore state, write triager-proof evidence + hackbot family/checker twin spec.",
+     "rubric": "unseen transfer, no foreign data",
+     "type": "lab"
+    },
+    {
+     "id": "web-m2-state-rollback-retrieval",
+     "lessonId": "web-m2-state-rollback",
+     "prompt": "Closed: for State machine, rollback, persistence, name principals, objects, trust boundary, and cheapest falsifying test before reading.",
+     "rubric": "boundary+hypothesis+falsifier named",
+     "type": "retrieval"
+    },
+    {
+     "id": "web-m2-state-rollback-worked",
+     "lessonId": "web-m2-state-rollback",
+     "prompt": "Worked hunt trace dissected MAP->HYPOTHESIZE->DISCRIMINATE->VARIANT->CHAIN->PROVE. Objective: reserve-before-validate, failure persistence, demotion blocked",
+     "rubric": "each loop step labelled",
+     "type": "worked"
+    },
+    {
+     "id": "web-m2-state-rollback-faded",
+     "lessonId": "web-m2-state-rollback",
+     "prompt": "Faded trace: map given, owner writes hypothesis, control/attack/negative/fresh arms, sibling list.",
+     "rubric": "arms discriminate, own A/B canary only",
+     "type": "faded"
+    },
+    {
+     "id": "web-m2-state-rollback-lab",
+     "lessonId": "web-m2-state-rollback",
+     "prompt": "Independent unseen lab/trace: apply loop, restore state, write triager-proof evidence + hackbot family/checker twin spec.",
+     "rubric": "unseen transfer, no foreign data",
+     "type": "lab"
+    }
+   ],
+   "gate": {
+    "id": "web-m2-gate",
+    "pass": "pretest->gate >=4/5 unseen + closed explanation + 2 independent labs + recall>=85% after 7d flexible"
+   },
+   "lessons": [
+    {
+     "activityIds": [
+      "web-m2-principal-object-retrieval",
+      "web-m2-principal-object-worked",
+      "web-m2-principal-object-faded",
+      "web-m2-principal-object-lab"
+     ],
+     "extensions": {
+      "blocker": "locked until M1 gate attempted or weak-marked with reason (manager audit order); builder applies only then"
+     },
+     "id": "web-m2-principal-object",
+     "moduleId": "web-m2-authz-logic",
+     "objectives": [
+      "map actors x objects x actions; filter is not authz"
+     ],
+     "patternIds": [
+      "pat-filter-not-authz"
+     ],
+     "sourceIds": [
+      "src-gemini-stream"
+     ],
+     "status": "draft",
+     "title": "Principal-object matrix (A/B/C)"
+    },
+    {
+     "activityIds": [
+      "web-m2-sibling-endpoints-retrieval",
+      "web-m2-sibling-endpoints-worked",
+      "web-m2-sibling-endpoints-faded",
+      "web-m2-sibling-endpoints-lab"
+     ],
+     "extensions": {
+      "blocker": "locked until M1 gate attempted or weak-marked with reason (manager audit order); builder applies only then"
+     },
+     "id": "web-m2-sibling-endpoints",
+     "moduleId": "web-m2-authz-logic",
+     "objectives": [
+      "enumerate every path creating same record: api/mobile/import/webhook/device"
+     ],
+     "patternIds": [
+      "pat-sibling-authz"
+     ],
+     "sourceIds": [
+      "src-sibling-dm",
+      "src-guest-files"
+     ],
+     "status": "draft",
+     "title": "Sibling endpoints, same record"
+    },
+    {
+     "activityIds": [
+      "web-m2-tenant-async-retrieval",
+      "web-m2-tenant-async-worked",
+      "web-m2-tenant-async-faded",
+      "web-m2-tenant-async-lab"
+     ],
+     "extensions": {
+      "blocker": "locked until M1 gate attempted or weak-marked with reason (manager audit order); builder applies only then"
+     },
+     "id": "web-m2-tenant-async",
+     "moduleId": "web-m2-authz-logic",
+     "objectives": [
+      "ownership check at enqueue AND execution; domain/id params untrusted"
+     ],
+     "patternIds": [
+      "pat-tenant-async"
+     ],
+     "sourceIds": [
+      "src-tenant-export"
+     ],
+     "status": "draft",
+     "title": "Tenant + async jobs/exports"
+    },
+    {
+     "activityIds": [
+      "web-m2-unused-verbs-retrieval",
+      "web-m2-unused-verbs-worked",
+      "web-m2-unused-verbs-faded",
+      "web-m2-unused-verbs-lab"
+     ],
+     "extensions": {
+      "blocker": "locked until M1 gate attempted or weak-marked with reason (manager audit order); builder applies only then"
+     },
+     "id": "web-m2-unused-verbs",
+     "moduleId": "web-m2-authz-logic",
+     "objectives": [
+      "CRUD/GraphQL ops client never calls; validation error = op exists"
+     ],
+     "patternIds": [
+      "pat-unused-verb"
+     ],
+     "sourceIds": [
+      "src-push-verbs"
+     ],
+     "status": "draft",
+     "title": "Unused verbs & operations"
+    },
+    {
+     "activityIds": [
+      "web-m2-mass-assignment-retrieval",
+      "web-m2-mass-assignment-worked",
+      "web-m2-mass-assignment-faded",
+      "web-m2-mass-assignment-lab"
+     ],
+     "extensions": {
+      "blocker": "locked until M1 gate attempted or weak-marked with reason (manager audit order); builder applies only then"
+     },
+     "id": "web-m2-mass-assignment",
+     "moduleId": "web-m2-authz-logic",
+     "objectives": [
+      "internal fields id/role/ownerId in client-supplied object"
+     ],
+     "patternIds": [
+      "pat-mass-assignment"
+     ],
+     "sourceIds": [
+      "src-widget-mass",
+      "src-encoding-denial"
+     ],
+     "status": "draft",
+     "title": "Mass assignment / client object"
+    },
+    {
+     "activityIds": [
+      "web-m2-state-rollback-retrieval",
+      "web-m2-state-rollback-worked",
+      "web-m2-state-rollback-faded",
+      "web-m2-state-rollback-lab"
+     ],
+     "extensions": {
+      "blocker": "locked until M1 gate attempted or weak-marked with reason (manager audit order); builder applies only then"
+     },
+     "id": "web-m2-state-rollback",
+     "moduleId": "web-m2-authz-logic",
+     "objectives": [
+      "reserve-before-validate, failure persistence, demotion blocked"
+     ],
+     "patternIds": [
+      "pat-state-rollback"
+     ],
+     "sourceIds": [
+      "src-ghost-order",
+      "src-priv-persistence"
+     ],
+     "status": "draft",
+     "title": "State machine, rollback, persistence"
+    }
+   ],
+   "modules": [
+    {
+     "domain": "web",
+     "gateId": "web-m2-gate",
+     "id": "web-m2-authz-logic",
+     "mentality": "principal-object matrix -> falsifiable hypothesis -> cheapest A/B test -> sibling cascade -> chain -> prove; pattern becomes hackbot family/checker twin",
+     "order": 2,
+     "prerequisites": [
+      "web-m1-identity"
+     ],
+     "title": "Authz/Business Logic"
+    }
+   ],
+   "mystery": [
+    {
+     "id": "m2-mys-1",
+     "namesClass": false,
+     "type": "mystery"
+    },
+    {
+     "id": "m2-mys-2",
+     "namesClass": false,
+     "type": "mystery"
+    },
+    {
+     "id": "m2-mys-3",
+     "namesClass": false,
+     "type": "mystery"
+    },
+    {
+     "id": "m2-mys-4",
+     "namesClass": false,
+     "type": "mystery"
+    },
+    {
+     "id": "m2-mys-5",
+     "namesClass": false,
+     "type": "mystery"
+    }
+   ],
+   "pretest": [
+    {
+     "id": "m2-pre-1",
+     "rubric": "/5 boundary+hypothesis+arms+variant+impact",
+     "type": "unseen-trace"
+    },
+    {
+     "id": "m2-pre-2",
+     "rubric": "/5 boundary+hypothesis+arms+variant+impact",
+     "type": "unseen-trace"
+    },
+    {
+     "id": "m2-pre-3",
+     "rubric": "/5 boundary+hypothesis+arms+variant+impact",
+     "type": "unseen-trace"
+    },
+    {
+     "id": "m2-pre-4",
+     "rubric": "/5 boundary+hypothesis+arms+variant+impact",
+     "type": "unseen-trace"
+    },
+    {
+     "id": "m2-pre-5",
+     "rubric": "/5 boundary+hypothesis+arms+variant+impact",
+     "type": "unseen-trace"
+    }
+   ],
+   "schemaVersion": 1,
+   "sources": [
+    {
+     "historyUnread": "detail+lesson in export; full text unread this slice",
+     "id": "src-gemini-stream",
+     "provenance": "Writeups201 export 2026-12-29",
+     "score": 95,
+     "scoreParts": [
+      18,
+      20,
+      15,
+      20,
+      9,
+      8,
+      5
+     ],
+     "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+     "why": "filter!=authz realtime stream, clean controls, $31,337",
+     "writeupsId": 125
+    },
+    {
+     "historyUnread": "detail+lesson in export; full text unread",
+     "id": "src-sibling-dm",
+     "provenance": "Writeups201 export 2026-12-29",
+     "score": 92,
+     "scoreParts": [
+      16,
+      19,
+      15,
+      19,
+      10,
+      8,
+      5
+     ],
+     "url": "https://medium.com/@redhunter01/bypassing-a-paid-dm-restriction-and-spoofing-messages-through-a-trusted-ui-component-5fef8ed06ae8",
+     "why": "sibling endpoint same record no checks + sender spoof $750",
+     "writeupsId": 134
+    },
+    {
+     "historyUnread": "detail+lesson in export; full text unread",
+     "id": "src-guest-files",
+     "provenance": "Writeups201 export 2026-12-29",
+     "score": 90,
+     "scoreParts": [
+      16,
+      18,
+      15,
+      19,
+      9,
+      8,
+      5
+     ],
+     "url": "https://medium.com/@redhunter01/anonymous-file-access-through-a-salesforce-graphql-endpoint-finding-a-guest-user-permission-gap-a282ad96ffd0",
+     "why": "record protected, related file object open; content check lesson",
+     "writeupsId": 176
+    },
+    {
+     "historyUnread": "detail+lesson in export; full text unread",
+     "id": "src-tenant-export",
+     "provenance": "Writeups201 export 2026-12-29",
+     "score": 87,
+     "scoreParts": [
+      16,
+      18,
+      14,
+      18,
+      9,
+      7,
+      5
+     ],
+     "url": "https://zuksh.medium.com/10-valid-bugs-in-10-days-how-manual-hacking-ai-cracked-a-3-year-old-program-f220c386c187",
+     "why": "async exports cross-tenant, consent vs executed scope",
+     "writeupsId": 130
+    },
+    {
+     "historyUnread": "detail+lesson in export; full text unread",
+     "id": "src-push-verbs",
+     "provenance": "Writeups201 export 2026-12-29",
+     "score": 92,
+     "scoreParts": [
+      17,
+      19,
+      14,
+      20,
+      10,
+      8,
+      4
+     ],
+     "url": "https://skill-manager.fr/blog/push-notification-idor-20k",
+     "why": "unused CRUD verbs, validation!=authz, $20,000",
+     "writeupsId": 127
+    },
+    {
+     "historyUnread": "detail+lesson in export; disclosure full text unread",
+     "id": "src-encoding-denial",
+     "provenance": "Writeups201 export 2026-12-29",
+     "score": 93,
+     "scoreParts": [
+      19,
+      18,
+      15,
+      18,
+      9,
+      9,
+      5
+     ],
+     "url": "https://bugcrowd.com/disclosures/2b7536e8-b376-4891-8068-4ac1c01f7d31/broken-access-control-on-git-smce-nasa-gov-75sers-username-bypasses-two-independent-denials-and-returns-an-active-role-account-record-and-ssh-key-metadata-for-any-known-account-id",
+     "why": "encoding bypasses two denials, parser differential",
+     "writeupsId": 9
+    },
+    {
+     "historyUnread": "detail+lesson in export; full text unread",
+     "id": "src-widget-mass",
+     "provenance": "Writeups201 export 2026-12-29",
+     "score": 88,
+     "scoreParts": [
+      15,
+      18,
+      14,
+      19,
+      9,
+      8,
+      5
+     ],
+     "url": "https://medium.com/@salahezzat120/how-i-found-an-unauthenticated-idor-in-a-pickup-point-widget-a24f8cf8de2d",
+     "why": "client object internal id controls write, unauth",
+     "writeupsId": 10
+    },
+    {
+     "historyUnread": "detail+lesson in export; full text unread",
+     "id": "src-ghost-order",
+     "provenance": "Writeups201 export 2026-12-29",
+     "score": 89,
+     "scoreParts": [
+      15,
+      19,
+      14,
+      20,
+      8,
+      8,
+      5
+     ],
+     "url": "https://st3alth0x.medium.com/ghost-orders-hold-inventory-how-a-zero-balance-gift-card-created-an-inventory-dos-on-a-retail-23e515354276",
+     "why": "reserve before payment validation, no rollback persistence",
+     "writeupsId": 196
+    },
+    {
+     "historyUnread": "export says article opened+read earlier; not re-read this slice",
+     "id": "src-priv-persistence",
+     "provenance": "Writeups201 export 2026-12-29",
+     "score": 90,
+     "scoreParts": [
+      16,
+      19,
+      15,
+      18,
+      9,
+      8,
+      5
+     ],
+     "url": "https://medium.com/@omerasraan/from-html-injection-to-privilege-escalation-9cc2f03030cb",
+     "why": "data travels into PATCH body, WAF blocks demotion",
+     "writeupsId": 118
+    }
+   ],
+   "status": "draft-locked-until-M1-gate"
+  }
+ },
+ "provenance": "export_study.py from on-disk schema-v1 packs; canonical M0-M10 manager-course-audit-20261229",
+ "schemaVersion": 1,
+ "space": "study-hub",
+ "unread": "M0/M3-M10 pack files not on disk this slice (parent reports M3 pack/validator 18ready-26incomplete elsewhere, not read here); Space-internal progress not read, progressEvents from m1 pack only"
+}
