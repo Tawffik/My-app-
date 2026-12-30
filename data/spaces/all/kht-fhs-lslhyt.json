@@ -1,0 +1,288 @@
+{
+ "slug": "kht-fhs-lslhyt",
+ "exported_at_utc": "2026-12-30T10:23:04.153114+00:00",
+ "method": "sqlite app.db read-only (mode=ro); artifact.list_actions/invoke unavailable to this subagent",
+ "table_counts": {
+  "arms": 3,
+  "daily_tasks": 6,
+  "founders": 20,
+  "revenue": 1,
+  "settings": 2
+ },
+ "total_rows": 32,
+ "tables": {
+  "arms": [
+   {
+    "id": 1,
+    "key": "cold_dm",
+    "label": "DM بارد",
+    "contacts": 0,
+    "replies": 0,
+    "serious": 0,
+    "sort_order": 0
+   },
+   {
+    "id": 2,
+    "key": "thread_mini",
+    "label": "رد ثريد + فحص مصغّر",
+    "contacts": 0,
+    "replies": 0,
+    "serious": 0,
+    "sort_order": 1
+   },
+   {
+    "id": 3,
+    "key": "teardown_post",
+    "label": "بوست teardown",
+    "contacts": 0,
+    "replies": 0,
+    "serious": 0,
+    "sort_order": 2
+   }
+  ],
+  "daily_tasks": [
+   {
+    "id": 1,
+    "label": "اختيار 7 إطلاقات اليوم من Product Hunt — تطبيقات Supabase / Lovable",
+    "done_date": null,
+    "sort_order": 0,
+    "created_at": 1798411373941
+   },
+   {
+    "id": 2,
+    "label": "ردود X العلنية على مطلقين اليوم، وبعدها DM — بعد موافقة المالك على الصياغة",
+    "done_date": null,
+    "sort_order": 1,
+    "created_at": 1798411373941
+   },
+   {
+    "id": 3,
+    "label": "ساعة Discord / Reddit: إجابات كاملة من غير بيع ولا لينك",
+    "done_date": null,
+    "sort_order": 2,
+    "created_at": 1798411373941
+   },
+   {
+    "id": 4,
+    "label": "بوست teardown أو تحديث أصل الإثبات — لا نشر بدون موافقة المالك",
+    "done_date": null,
+    "sort_order": 3,
+    "created_at": 1798411373941
+   },
+   {
+    "id": 5,
+    "label": "تحديث عدّادات الأذرع والردود الجادة في اللوحة",
+    "done_date": null,
+    "sort_order": 4,
+    "created_at": 1798411373941
+   },
+   {
+    "id": 6,
+    "label": "مراجعة خط الـ20 مؤسس وتحديث الحالات",
+    "done_date": null,
+    "sort_order": 5,
+    "created_at": 1798411373941
+   }
+  ],
+  "founders": [
+   {
+    "id": 1,
+    "app": "CLIMB",
+    "founder": "Abdullahi Abdulkareem",
+    "priority": 1,
+    "status": "not_contacted",
+    "sort_order": 0,
+    "created_at": 1798411373979
+   },
+   {
+    "id": 2,
+    "app": "GrantPro",
+    "founder": "Hans Hageman",
+    "priority": 1,
+    "status": "not_contacted",
+    "sort_order": 1,
+    "created_at": 1798411373979
+   },
+   {
+    "id": 3,
+    "app": "PrintPigeon",
+    "founder": "Yannis Karagiannidis",
+    "priority": 1,
+    "status": "not_contacted",
+    "sort_order": 2,
+    "created_at": 1798411373979
+   },
+   {
+    "id": 4,
+    "app": "Codex Heim",
+    "founder": "Brendan",
+    "priority": 1,
+    "status": "not_contacted",
+    "sort_order": 3,
+    "created_at": 1798411373979
+   },
+   {
+    "id": 5,
+    "app": "Arizona Christian Homeschools",
+    "founder": "Grant",
+    "priority": 1,
+    "status": "not_contacted",
+    "sort_order": 4,
+    "created_at": 1798411373979
+   },
+   {
+    "id": 6,
+    "app": "Agensi",
+    "founder": "Samuel Rose",
+    "priority": 0,
+    "status": "not_contacted",
+    "sort_order": 5,
+    "created_at": 1798411373979
+   },
+   {
+    "id": 7,
+    "app": "Threshold",
+    "founder": "Starr",
+    "priority": 0,
+    "status": "not_contacted",
+    "sort_order": 6,
+    "created_at": 1798411373979
+   },
+   {
+    "id": 8,
+    "app": "Backchannel",
+    "founder": "Petrutis",
+    "priority": 0,
+    "status": "not_contacted",
+    "sort_order": 7,
+    "created_at": 1798411373980
+   },
+   {
+    "id": 9,
+    "app": "K-Bag",
+    "founder": "Thomas Kednert",
+    "priority": 0,
+    "status": "not_contacted",
+    "sort_order": 8,
+    "created_at": 1798411373980
+   },
+   {
+    "id": 10,
+    "app": "The Marketing Vault",
+    "founder": "Daniel Pope",
+    "priority": 0,
+    "status": "not_contacted",
+    "sort_order": 9,
+    "created_at": 1798411373980
+   },
+   {
+    "id": 11,
+    "app": "Vugola",
+    "founder": "Vadim Strizheus",
+    "priority": 0,
+    "status": "not_contacted",
+    "sort_order": 10,
+    "created_at": 1798411373980
+   },
+   {
+    "id": 12,
+    "app": "RemoveWise",
+    "founder": "Joseph D'Andre",
+    "priority": 0,
+    "status": "not_contacted",
+    "sort_order": 11,
+    "created_at": 1798411373980
+   },
+   {
+    "id": 13,
+    "app": "Daymaker",
+    "founder": "Lindholm",
+    "priority": 0,
+    "status": "not_contacted",
+    "sort_order": 12,
+    "created_at": 1798411373980
+   },
+   {
+    "id": 14,
+    "app": "Klar",
+    "founder": "Isabel Storgårds",
+    "priority": 0,
+    "status": "not_contacted",
+    "sort_order": 13,
+    "created_at": 1798411373980
+   },
+   {
+    "id": 15,
+    "app": "ShiftNex",
+    "founder": "Njoroge",
+    "priority": 0,
+    "status": "not_contacted",
+    "sort_order": 14,
+    "created_at": 1798411373980
+   },
+   {
+    "id": 16,
+    "app": "Meet Oscar",
+    "founder": "Giovanni Brees",
+    "priority": 0,
+    "status": "not_contacted",
+    "sort_order": 15,
+    "created_at": 1798411373980
+   },
+   {
+    "id": 17,
+    "app": "GETebook.ai",
+    "founder": "Bogdan Dragomir",
+    "priority": 0,
+    "status": "not_contacted",
+    "sort_order": 16,
+    "created_at": 1798411373980
+   },
+   {
+    "id": 18,
+    "app": "Lumoo",
+    "founder": "Henrik Skagerlind Fasth",
+    "priority": 0,
+    "status": "not_contacted",
+    "sort_order": 17,
+    "created_at": 1798411373980
+   },
+   {
+    "id": 19,
+    "app": "Plinq",
+    "founder": "Sabrine Matos",
+    "priority": 0,
+    "status": "not_contacted",
+    "sort_order": 18,
+    "created_at": 1798411373980
+   },
+   {
+    "id": 20,
+    "app": "Sendrise",
+    "founder": "Mrunang",
+    "priority": 0,
+    "status": "not_contacted",
+    "sort_order": 19,
+    "created_at": 1798411373980
+   }
+  ],
+  "revenue": [
+   {
+    "id": 1,
+    "scans": 0,
+    "fixes": 0,
+    "total_usd": 0
+   }
+  ],
+  "settings": [
+   {
+    "key": "decision_note",
+    "value": "تحديث 2026-12-28: Supabase authz لسه passive، صفر ردود، لا توسع ولا إرسال جديد بدون قرار المالك. الأولوية إكمال نظام الباونتي (Claude يقود السيستم، Muse بنية تحتية وشغل موازي). قرار آلية الدفع/الثقة مفتوح ومؤجل بعد إثبات النظام."
+   },
+   {
+    "key": "seeded_v1",
+    "value": "1"
+   }
+  ]
+ }
+}
