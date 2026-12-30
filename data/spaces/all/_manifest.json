@@ -1,0 +1,266 @@
+{
+ "exported_at_utc": "2026-12-30T10:23:04.153114+00:00",
+ "spaces": [
+  {
+   "slug": "ai-business-ideas-and-opportunities",
+   "kind": "db-export",
+   "file": "ai-business-ideas-and-opportunities.json",
+   "bytes": 518050,
+   "sha256": "c7a9f2e50300073b25b2a790c89b846c3a03eb2ff5fb09b499feb71341421660",
+   "table_counts": {
+    "evidence": 0,
+    "experiments": 11,
+    "intersections": 10,
+    "opportunities": 32,
+    "research_items": 470,
+    "research_slices": 8,
+    "signals": 60
+   },
+   "total_rows": 591
+  },
+  {
+   "slug": "bhth-tjrb-ai-bug-bounty-harness",
+   "kind": "static-inventory",
+   "file": "bhth-tjrb-ai-bug-bounty-harness.json",
+   "bytes": 361,
+   "sha256": "c03c0318b07aa482fb71b049c76f325111ae42299a400f5fcf941dbb5aee1a3a",
+   "table_counts": {},
+   "total_rows": 0
+  },
+  {
+   "slug": "blog-reputation-plan",
+   "kind": "db-export",
+   "file": "blog-reputation-plan.json",
+   "bytes": 23404,
+   "sha256": "32110549be492b9de2acf4a42885ff3b68cebbd05ccb1ad7deb8388970ace63c",
+   "table_counts": {
+    "benchmark": 11,
+    "counters": 10,
+    "entries": 8,
+    "idea_revisions": 0,
+    "ideas": 10,
+    "tasks": 16
+   },
+   "total_rows": 55
+  },
+  {
+   "slug": "bnshmrk-lmwntj-wlbsryt-wkht-lnshr",
+   "kind": "static-inventory",
+   "file": "bnshmrk-lmwntj-wlbsryt-wkht-lnshr.json",
+   "bytes": 364,
+   "sha256": "061dc0a47c85d7ef50836e24ae60de712dc0b9e2cd074e72e7ed1a9dce9c4418",
+   "table_counts": {},
+   "total_rows": 0
+  },
+  {
+   "slug": "bug-bounty-project",
+   "kind": "db-export",
+   "file": "bug-bounty-project.json",
+   "bytes": 48618,
+   "sha256": "66ead438b55cd6f8f9e85f46ef39906e21ce0383995b06cef451fa3fe1e6558d",
+   "table_counts": {
+    "hatch_refresh_status": 1,
+    "items": 56,
+    "snapshots": 10
+   },
+   "total_rows": 67
+  },
+  {
+   "slug": "bug-bounty-scope-and-target-programs",
+   "kind": "db-export",
+   "file": "bug-bounty-scope-and-target-programs.json",
+   "bytes": 1208705,
+   "sha256": "5a7cc5d099f17b950b16a2cc8712b0187ca3f7964e72143d719a38b8b881a20c",
+   "table_counts": {
+    "filter_state": 1,
+    "filtered_targets": 1628,
+    "programs": 4,
+    "refresh_log": 65
+   },
+   "total_rows": 1698
+  },
+  {
+   "slug": "bug-bounty-system-dashboard",
+   "kind": "db-export",
+   "file": "bug-bounty-system-dashboard.json",
+   "bytes": 25146,
+   "sha256": "1b425ecf9a7a991abd5a9d7c6c5b86b2bbcd2ade5b887af726982777042d1114",
+   "table_counts": {
+    "blockers": 8,
+    "counters": 8,
+    "decisions": 5,
+    "events": 8,
+    "meta": 4,
+    "parts": 13,
+    "targets": 6
+   },
+   "total_rows": 52
+  },
+  {
+   "slug": "bug-bounty-top-10-benchmark",
+   "kind": "static-inventory",
+   "file": "bug-bounty-top-10-benchmark.json",
+   "bytes": 357,
+   "sha256": "c1617fdf01402d25f4a0cb4bf941b89563262b3839abfee3fb35c897f87456ec",
+   "table_counts": {},
+   "total_rows": 0
+  },
+  {
+   "slug": "cve-track",
+   "kind": "db-export",
+   "file": "cve-track.json",
+   "bytes": 23782,
+   "sha256": "dd61a16e9f15d426e1e14dc962d619acde7455a2d25eb56b8862f982092e0318",
+   "table_counts": {
+    "decisions": 4,
+    "hatch_refresh_status": 1,
+    "ideas": 0,
+    "intel": 27,
+    "surfaces": 6,
+    "targets": 0
+   },
+   "total_rows": 38
+  },
+  {
+   "slug": "final-vision-2026-12-23",
+   "kind": "static-inventory",
+   "file": "final-vision-2026-12-23.json",
+   "bytes": 353,
+   "sha256": "510d08a7e85c8b21e09c5ed5a42c0dff564f5cf7cb0bf6729748ccbc7d6d31a7",
+   "table_counts": {},
+   "total_rows": 0
+  },
+  {
+   "slug": "freelance-pentest-and-security-services",
+   "kind": "db-export",
+   "file": "freelance-pentest-and-security-services.json",
+   "bytes": 4516,
+   "sha256": "673cbeb981d0fa7ecc4fb01456bc0f6879e94e945c6c6079f4463a03b7d2a109",
+   "table_counts": {
+    "leads": 0,
+    "profile": 1,
+    "projects": 0,
+    "services": 6,
+    "tasks": 0
+   },
+   "total_rows": 7
+  },
+  {
+   "slug": "github-and-notion-projects",
+   "kind": "db-export",
+   "file": "github-and-notion-projects.json",
+   "bytes": 165309,
+   "sha256": "dacabc71f9e00c0b50aff69212d658eb80bc39145a8020c080ac9b8fa4b26099",
+   "table_counts": {
+    "annotations": 0,
+    "items": 232,
+    "meta": 5,
+    "work_items": 143
+   },
+   "total_rows": 380
+  },
+  {
+   "slug": "kdymy-lkrf-llbj-bwnty",
+   "kind": "static-inventory",
+   "file": "kdymy-lkrf-llbj-bwnty.json",
+   "bytes": 351,
+   "sha256": "59cea7d2a6bcb527c905238b1040c1e47e46e3eb2e673b0b268b692e88e037e4",
+   "table_counts": {},
+   "total_rows": 0
+  },
+  {
+   "slug": "kht-fhs-lslhyt",
+   "kind": "db-export",
+   "file": "kht-fhs-lslhyt.json",
+   "bytes": 6417,
+   "sha256": "cc115aff0eb5d94bf764ba73666a001ed1b17dea430849e69471a2b534c2597b",
+   "table_counts": {
+    "arms": 3,
+    "daily_tasks": 6,
+    "founders": 20,
+    "revenue": 1,
+    "settings": 2
+   },
+   "total_rows": 32
+  },
+  {
+   "slug": "library",
+   "kind": "db-export",
+   "file": "library.json",
+   "bytes": 65107,
+   "sha256": "85ba483cb5a1bff5dbd5d676e78203d1dc3670f8e772cfb0aa2d1cbe278f86ee",
+   "table_counts": {
+    "hatch_refresh_status": 1,
+    "items": 74,
+    "snapshots": 9
+   },
+   "total_rows": 84
+  },
+  {
+   "slug": "nzm-lshgl-lhtrfy-kht-90-ywm-llqn",
+   "kind": "static-inventory",
+   "file": "nzm-lshgl-lhtrfy-kht-90-ywm-llqn.json",
+   "bytes": 362,
+   "sha256": "b8b61fb08851899df926bcabb687f03ec6e7e1753374482cdb4e30bc45f06452",
+   "table_counts": {},
+   "total_rows": 0
+  },
+  {
+   "slug": "pentest-and-security-job-research",
+   "kind": "db-export",
+   "file": "pentest-and-security-job-research.json",
+   "bytes": 115861,
+   "sha256": "b47647f0af21ecdffd8ab75b07ee324a6d2133f4f64d2fca619498243d207862",
+   "table_counts": {
+    "gate_checks": 0,
+    "jobs": 94,
+    "meta": 7
+   },
+   "total_rows": 101
+  },
+  {
+   "slug": "study-hub",
+   "kind": "db-export",
+   "file": "study-hub.json",
+   "bytes": 21139,
+   "sha256": "19ae9ba43bd93251686779af934f7f883999a5e48d58719c57659fbd805d55e0",
+   "table_counts": {
+    "lesson_progress": 0,
+    "practice_progress": 6,
+    "progress_events": 27,
+    "topic_progress": 0
+   },
+   "total_rows": 33
+  },
+  {
+   "slug": "university-exams-study-hub",
+   "kind": "db-export",
+   "file": "university-exams-study-hub.json",
+   "bytes": 501,
+   "sha256": "428ed09b2670fd98e6465efe928ab8b3e47bc5339842e3e5d587ebe5d22fa83e",
+   "table_counts": {
+    "attempts": 0,
+    "mistakes": 0,
+    "questions": 0,
+    "reviews": 0,
+    "settings": 0,
+    "subjects": 0,
+    "topics": 0
+   },
+   "total_rows": 0
+  },
+  {
+   "slug": "writeups-ideas-tips-and-reports",
+   "kind": "db-export",
+   "file": "writeups-ideas-tips-and-reports.json",
+   "bytes": 477963,
+   "sha256": "d84a7fb0f12c8e1e40a7b39823a5690fe0ad950e1356847fe9a681e3e63df628",
+   "table_counts": {
+    "hatch_refresh_status": 1,
+    "items": 243,
+    "snapshots": 15
+   },
+   "total_rows": 259
+  }
+ ]
+}
