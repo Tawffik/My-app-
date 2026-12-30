@@ -1,0 +1,24 @@
+{
+ "slug": "university-exams-study-hub",
+ "exported_at_utc": "2026-12-30T10:23:04.153114+00:00",
+ "method": "sqlite app.db read-only (mode=ro); artifact.list_actions/invoke unavailable to this subagent",
+ "table_counts": {
+  "attempts": 0,
+  "mistakes": 0,
+  "questions": 0,
+  "reviews": 0,
+  "settings": 0,
+  "subjects": 0,
+  "topics": 0
+ },
+ "total_rows": 0,
+ "tables": {
+  "attempts": [],
+  "mistakes": [],
+  "questions": [],
+  "reviews": [],
+  "settings": [],
+  "subjects": [],
+  "topics": []
+ }
+}
