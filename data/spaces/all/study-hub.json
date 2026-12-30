@@ -1,0 +1,239 @@
+{
+ "slug": "study-hub",
+ "exported_at_utc": "2026-12-30T10:23:04.153114+00:00",
+ "method": "sqlite app.db read-only (mode=ro); artifact.list_actions/invoke unavailable to this subagent",
+ "table_counts": {
+  "lesson_progress": 0,
+  "practice_progress": 6,
+  "progress_events": 27,
+  "topic_progress": 0
+ },
+ "total_rows": 33,
+ "tables": {
+  "lesson_progress": [],
+  "practice_progress": [
+   {
+    "practice_key": "settings:owner",
+    "value": "{\"schemaVersion\":1,\"kind\":\"settings\",\"id\":\"owner-settings\",\"session\":{\"day\":\"2026-12-29\",\"budgetMin\":30,\"resumeObjectId\":\"m1-pretest\"},\"lesson\":{\"depth\":\"standard\",\"video\":\"card\",\"hints\":\"one\",\"timer\":false,\"reviewMode\":\"on-return\"},\"notifications\":{\"enabled\":false,\"day\":null,\"time\":null},\"accessibility\":{\"fontScale\":1,\"contrast\":\"system\",\"theme\":\"system\",\"accent\":\"teal\",\"font\":\"plex\"},\"updates\":{\"reserve\":false},\"extensions\":{\"lessonOverrides\":{\"m8-ssrf\":{\"depth\":\"deep\"}}},\"library\":{\"defaultDomain\":\"web-security\",\"showParked\":false,\"defaultSort\":\"score\"},\"history\":{\"defaultView\":\"days\"}}",
+    "updated_at": 1798541878267
+   },
+   {
+    "practice_key": "sessions:history",
+    "value": "{\"schemaVersion\":1,\"kind\":\"sessionHistory\",\"items\":[{\"id\":\"session-2026-12-29-open\",\"day\":\"2026-12-29\",\"budgetMin\":null,\"itemIds\":[\"m1-pretest\",\"m2-session\",\"m2-reset\",\"m2-2fa\",\"m3-jwt\",\"m3-oauth\"],\"itemTitles\":[\"M1 Identity/Auth/Session — Pretest\",\"Session Fixation & Rotation\",\"Password Reset Flow\",\"2FA Bypass Patterns\",\"JWT Structure & alg Confusion\",\"OAuth Flow & Redirect URI\"],\"openedObjectId\":\"m1-pretest\",\"completedLessonIds\":[],\"createdAt\":\"2026-12-29T10:45:00.836Z\",\"lastOpenedAt\":\"2026-12-29T10:45:00.836Z\"},{\"id\":\"session-2026-12-29-30\",\"day\":\"2026-12-29\",\"budgetMin\":30,\"itemIds\":[\"m1-pretest\",\"m2-session\",\"m2-reset\"],\"itemTitles\":[\"M1 Identity/Auth/Session — Pretest\",\"Session Fixation & Rotation\",\"Password Reset Flow\"],\"openedObjectId\":\"m1-pretest\",\"completedLessonIds\":[],\"createdAt\":\"2026-12-29T10:05:23.257Z\",\"lastOpenedAt\":\"2026-12-29T10:17:56.303Z\"}]}",
+    "updated_at": 1798541101953
+   },
+   {
+    "practice_key": "practice:m1-pretest",
+    "value": "{\"attempts\":[\"\",\"\",\"\",\"\",\"\"],\"checks\":[[false,false,true,false,true],[false,false,false,false,false],[false,false,false,false,false],[false,false,false,false,false],[false,false,false,false,false]]}",
+    "updated_at": 1798541149833
+   },
+   {
+    "practice_key": "history:events",
+    "value": "{\"schemaVersion\":1,\"kind\":\"historyEvents\",\"items\":[{\"type\":\"lesson-open\",\"title\":\"Exit Test: 3 Unseen Handlers\",\"lessonId\":\"m0-exit-test\",\"detail\":\"M0 · Browser / HTTP / Data-Flow\",\"id\":\"event-1798565447857-sqep8e\",\"at\":\"2026-12-29T17:30:47.857Z\",\"day\":\"2026-12-29\"},{\"id\":\"event-1798542917700-oju9ha\",\"at\":\"2026-12-29T11:15:17.700Z\",\"day\":\"2026-12-29\",\"type\":\"library-open\",\"title\":\"Lakera Gandalf\",\"detail\":\"فُتح من المكتبة\"},{\"id\":\"event-1798542882525-xlpp6j\",\"at\":\"2026-12-29T11:14:42.525Z\",\"day\":\"2026-12-29\",\"type\":\"lesson-open\",\"title\":\"Mobile Security (Parked)\",\"lessonId\":\"m10-mobile\",\"detail\":\"PARKED · Mobile (Parked)\"},{\"id\":\"event-1798541898662-rjvk0t\",\"at\":\"2026-12-29T10:58:18.662Z\",\"day\":\"2026-12-29\",\"type\":\"lesson-open\",\"title\":\"Exit Test: 3 Unseen Handlers\",\"lessonId\":\"m0-exit-test\",\"detail\":\"M0 · Browser / HTTP / Data-Flow\"},{\"id\":\"event-1798541852303-t74dfn\",\"at\":\"2026-12-29T10:57:32.303Z\",\"day\":\"2026-12-29\",\"type\":\"lesson-open\",\"title\":\"SSRF Basics\",\"lessonId\":\"m8-ssrf\",\"detail\":\"M6 · Files / SSRF / Upload\"},{\"id\":\"event-1798540408091-1zw6pt\",\"at\":\"2026-12-29T10:33:28.091Z\",\"day\":\"2026-12-29\",\"type\":\"lesson-open\",\"title\":\"Origin, URL & Browser Parsing\",\"lessonId\":\"m1-origin\",\"detail\":\"Browser & HTTP Foundations\"}]}",
+    "updated_at": 1798565448741
+   },
+   {
+    "practice_key": "practice:m8-ssrf",
+    "value": "{\"attempt\":\"\",\"revealed\":false,\"rating\":\"\",\"faded\":-1,\"independentText\":\"\",\"independentRevealed\":false,\"independentRating\":\"\",\"hunter\":{}}",
+    "updated_at": 1798541866520
+   },
+   {
+    "practice_key": "practice:m0-exit-test",
+    "value": "{\"attempt\":\"ميثدو ريكوست ريسبونس \",\"revealed\":true,\"rating\":\"partial\",\"faded\":0,\"independentText\":\"\",\"independentRevealed\":false,\"independentRating\":\"\",\"hunter\":{}}",
+    "updated_at": 1798565638988
+   }
+  ],
+  "progress_events": [
+   {
+    "id": 1,
+    "object_id": "settings:owner",
+    "verb": "attempted",
+    "payload": "{\"schemaVersion\":1,\"kind\":\"settings\",\"id\":\"owner-settings\",\"session\":{\"day\":\"2026-12-29\",\"budgetMin\":30,\"resumeObjectId\":null},\"lesson\":{\"depth\":\"standard\",\"video\":\"card\",\"hints\":\"one\",\"timer\":false,\"reviewMode\":\"on-return\"},\"notifications\":{\"enabled\":false,\"day\":null,\"time\":null},\"accessibility\":{\"fontScale\":1,\"contrast\":\"system\",\"theme\":\"system\"},\"extensions\":{\"lessonOverrides\":{}},\"library\":{\"defaultDomain\":\"web-security\",\"showParked\":false,\"defaultSort\":\"score\"},\"history\":{\"defaultView\":\"days\"}}",
+    "created_at": 1798538722784
+   },
+   {
+    "id": 2,
+    "object_id": "sessions:history",
+    "verb": "attempted",
+    "payload": "{\"schemaVersion\":1,\"kind\":\"sessionHistory\",\"items\":[{\"id\":\"session-2026-12-29-30\",\"day\":\"2026-12-29\",\"budgetMin\":30,\"itemIds\":[\"m1-pretest\",\"m0-exit-test\",\"m0-smuggling\"],\"itemTitles\":[\"M1 Identity/Auth/Session — Pretest\",\"Exit Test: 3 Unseen Handlers\",\"Request Smuggling: CL.TE\"],\"openedObjectId\":null,\"completedLessonIds\":[],\"createdAt\":\"2026-12-29T10:05:23.257Z\",\"lastOpenedAt\":\"2026-12-29T10:05:23.257Z\"}]}",
+    "created_at": 1798538723800
+   },
+   {
+    "id": 3,
+    "object_id": "settings:owner",
+    "verb": "attempted",
+    "payload": "{\"schemaVersion\":1,\"kind\":\"settings\",\"id\":\"owner-settings\",\"session\":{\"day\":\"2026-12-29\",\"budgetMin\":30,\"resumeObjectId\":\"m1-pretest\"},\"lesson\":{\"depth\":\"standard\",\"video\":\"card\",\"hints\":\"one\",\"timer\":false,\"reviewMode\":\"on-return\"},\"notifications\":{\"enabled\":false,\"day\":null,\"time\":null},\"accessibility\":{\"fontScale\":1,\"contrast\":\"system\",\"theme\":\"system\"},\"extensions\":{\"lessonOverrides\":{}},\"library\":{\"defaultDomain\":\"web-security\",\"showParked\":false,\"defaultSort\":\"score\"},\"history\":{\"defaultView\":\"days\"}}",
+    "created_at": 1798538742172
+   },
+   {
+    "id": 4,
+    "object_id": "sessions:history",
+    "verb": "attempted",
+    "payload": "{\"schemaVersion\":1,\"kind\":\"sessionHistory\",\"items\":[{\"id\":\"session-2026-12-29-30\",\"day\":\"2026-12-29\",\"budgetMin\":30,\"itemIds\":[\"m1-pretest\",\"m0-exit-test\",\"m0-smuggling\"],\"itemTitles\":[\"M1 Identity/Auth/Session — Pretest\",\"Exit Test: 3 Unseen Handlers\",\"Request Smuggling: CL.TE\"],\"openedObjectId\":\"m1-pretest\",\"completedLessonIds\":[],\"createdAt\":\"2026-12-29T10:05:23.257Z\",\"lastOpenedAt\":\"2026-12-29T10:05:41.599Z\"}]}",
+    "created_at": 1798538742227
+   },
+   {
+    "id": 5,
+    "object_id": "sessions:history",
+    "verb": "attempted",
+    "payload": "{\"schemaVersion\":1,\"kind\":\"sessionHistory\",\"items\":[{\"id\":\"session-2026-12-29-30\",\"day\":\"2026-12-29\",\"budgetMin\":30,\"itemIds\":[\"m1-pretest\",\"m2-session\",\"m2-reset\"],\"itemTitles\":[\"M1 Identity/Auth/Session — Pretest\",\"Session Fixation & Rotation\",\"Password Reset Flow\"],\"openedObjectId\":\"m1-pretest\",\"completedLessonIds\":[],\"createdAt\":\"2026-12-29T10:05:23.257Z\",\"lastOpenedAt\":\"2026-12-29T10:17:56.303Z\"}]}",
+    "created_at": 1798539478623
+   },
+   {
+    "id": 6,
+    "object_id": "settings:owner",
+    "verb": "attempted",
+    "payload": "{\"schemaVersion\":1,\"kind\":\"settings\",\"id\":\"owner-settings\",\"session\":{\"day\":\"2026-12-29\",\"budgetMin\":30,\"resumeObjectId\":\"m1-pretest\"},\"lesson\":{\"depth\":\"standard\",\"video\":\"card\",\"hints\":\"one\",\"timer\":false,\"reviewMode\":\"on-return\"},\"notifications\":{\"enabled\":false,\"day\":null,\"time\":null},\"accessibility\":{\"fontScale\":1,\"contrast\":\"system\",\"theme\":\"system\"},\"extensions\":{\"lessonOverrides\":{}},\"library\":{\"defaultDomain\":\"web-security\",\"showParked\":false,\"defaultSort\":\"score\"},\"history\":{\"defaultView\":\"days\"}}",
+    "created_at": 1798539513543
+   },
+   {
+    "id": 7,
+    "object_id": "practice:m1-pretest",
+    "verb": "attempted",
+    "payload": "{\"attempts\":[\"\",\"\",\"\",\"\",\"\"],\"checks\":[[false,false,false,false,false],[false,false,false,false,false],[false,false,false,false,false],[false,false,false,false,false],[false,false,false,false,false]]}",
+    "created_at": 1798539526944
+   },
+   {
+    "id": 8,
+    "object_id": "history:events",
+    "verb": "attempted",
+    "payload": "{\"schemaVersion\":1,\"kind\":\"historyEvents\",\"items\":[{\"type\":\"lesson-open\",\"title\":\"Origin, URL & Browser Parsing\",\"lessonId\":\"m1-origin\",\"detail\":\"Browser & HTTP Foundations\",\"id\":\"event-1798540408091-1zw6pt\",\"at\":\"2026-12-29T10:33:28.091Z\",\"day\":\"2026-12-29\"}]}",
+    "created_at": 1798540408712
+   },
+   {
+    "id": 9,
+    "object_id": "sessions:history",
+    "verb": "attempted",
+    "payload": "{\"schemaVersion\":1,\"kind\":\"sessionHistory\",\"items\":[{\"id\":\"session-2026-12-29-open\",\"day\":\"2026-12-29\",\"budgetMin\":null,\"itemIds\":[\"m1-pretest\",\"m2-session\",\"m2-reset\",\"m2-2fa\",\"m3-jwt\",\"m3-oauth\"],\"itemTitles\":[\"M1 Identity/Auth/Session — Pretest\",\"Session Fixation & Rotation\",\"Password Reset Flow\",\"2FA Bypass Patterns\",\"JWT Structure & alg Confusion\",\"OAuth Flow & Redirect URI\"],\"openedObjectId\":\"m1-pretest\",\"completedLessonIds\":[],\"createdAt\":\"2026-12-29T10:45:00.836Z\",\"lastOpenedAt\":\"2026-12-29T10:45:00.836Z\"},{\"id\":\"session-2026-12-29-30\",\"day\":\"2026-12-29\",\"budgetMin\":30,\"itemIds\":[\"m1-pretest\",\"m2-session\",\"m2-reset\"],\"itemTitles\":[\"M1 Identity/Auth/Session — Pretest\",\"Session Fixation & Rotation\",\"Password Reset Flow\"],\"openedObjectId\":\"m1-pretest\",\"completedLessonIds\":[],\"createdAt\":\"2026-12-29T10:05:23.257Z\",\"lastOpenedAt\":\"2026-12-29T10:17:56.303Z\"}]}",
+    "created_at": 1798541101914
+   },
+   {
+    "id": 10,
+    "object_id": "practice:m1-pretest",
+    "verb": "attempted",
+    "payload": "{\"attempts\":[\"\",\"\",\"\",\"\",\"\"],\"checks\":[[false,false,true,false,false],[false,false,false,false,false],[false,false,false,false,false],[false,false,false,false,false],[false,false,false,false,false]]}",
+    "created_at": 1798541140954
+   },
+   {
+    "id": 11,
+    "object_id": "practice:m1-pretest",
+    "verb": "attempted",
+    "payload": "{\"attempts\":[\"\",\"\",\"\",\"\",\"\"],\"checks\":[[false,false,false,false,false],[false,false,false,false,false],[false,false,false,false,false],[false,false,false,false,false],[false,false,false,false,false]]}",
+    "created_at": 1798541141848
+   },
+   {
+    "id": 12,
+    "object_id": "practice:m1-pretest",
+    "verb": "attempted",
+    "payload": "{\"attempts\":[\"\",\"\",\"\",\"\",\"\"],\"checks\":[[true,false,false,false,false],[false,false,false,false,false],[false,false,false,false,false],[false,false,false,false,false],[false,false,false,false,false]]}",
+    "created_at": 1798541142505
+   },
+   {
+    "id": 13,
+    "object_id": "practice:m1-pretest",
+    "verb": "attempted",
+    "payload": "{\"attempts\":[\"\",\"\",\"\",\"\",\"\"],\"checks\":[[true,false,true,false,false],[false,false,false,false,false],[false,false,false,false,false],[false,false,false,false,false],[false,false,false,false,false]]}",
+    "created_at": 1798541142961
+   },
+   {
+    "id": 14,
+    "object_id": "practice:m1-pretest",
+    "verb": "attempted",
+    "payload": "{\"attempts\":[\"\",\"\",\"\",\"\",\"\"],\"checks\":[[false,false,true,false,false],[false,false,false,false,false],[false,false,false,false,false],[false,false,false,false,false],[false,false,false,false,false]]}",
+    "created_at": 1798541144209
+   },
+   {
+    "id": 15,
+    "object_id": "practice:m1-pretest",
+    "verb": "attempted",
+    "payload": "{\"attempts\":[\"\",\"\",\"\",\"\",\"\"],\"checks\":[[false,false,true,false,true],[false,false,false,false,false],[false,false,false,false,false],[false,false,false,false,false],[false,false,false,false,false]]}",
+    "created_at": 1798541149737
+   },
+   {
+    "id": 16,
+    "object_id": "history:events",
+    "verb": "attempted",
+    "payload": "{\"schemaVersion\":1,\"kind\":\"historyEvents\",\"items\":[{\"type\":\"lesson-open\",\"title\":\"SSRF Basics\",\"lessonId\":\"m8-ssrf\",\"detail\":\"M6 · Files / SSRF / Upload\",\"id\":\"event-1798541852303-t74dfn\",\"at\":\"2026-12-29T10:57:32.303Z\",\"day\":\"2026-12-29\"},{\"id\":\"event-1798540408091-1zw6pt\",\"at\":\"2026-12-29T10:33:28.091Z\",\"day\":\"2026-12-29\",\"type\":\"lesson-open\",\"title\":\"Origin, URL & Browser Parsing\",\"lessonId\":\"m1-origin\",\"detail\":\"Browser & HTTP Foundations\"}]}",
+    "created_at": 1798541852940
+   },
+   {
+    "id": 17,
+    "object_id": "practice:m8-ssrf",
+    "verb": "attempted",
+    "payload": "{\"attempt\":\"\",\"revealed\":false,\"rating\":\"\",\"faded\":-1,\"independentText\":\"\",\"independentRevealed\":false,\"independentRating\":\"\",\"hunter\":{}}",
+    "created_at": 1798541866474
+   },
+   {
+    "id": 18,
+    "object_id": "settings:owner",
+    "verb": "attempted",
+    "payload": "{\"schemaVersion\":1,\"kind\":\"settings\",\"id\":\"owner-settings\",\"session\":{\"day\":\"2026-12-29\",\"budgetMin\":30,\"resumeObjectId\":\"m1-pretest\"},\"lesson\":{\"depth\":\"standard\",\"video\":\"card\",\"hints\":\"one\",\"timer\":false,\"reviewMode\":\"on-return\"},\"notifications\":{\"enabled\":false,\"day\":null,\"time\":null},\"accessibility\":{\"fontScale\":1,\"contrast\":\"system\",\"theme\":\"system\",\"accent\":\"teal\",\"font\":\"plex\"},\"updates\":{\"reserve\":false},\"extensions\":{\"lessonOverrides\":{\"m8-ssrf\":{\"depth\":\"deep\"}}},\"library\":{\"defaultDomain\":\"web-security\",\"showParked\":false,\"defaultSort\":\"score\"},\"history\":{\"defaultView\":\"days\"}}",
+    "created_at": 1798541878226
+   },
+   {
+    "id": 19,
+    "object_id": "history:events",
+    "verb": "attempted",
+    "payload": "{\"schemaVersion\":1,\"kind\":\"historyEvents\",\"items\":[{\"type\":\"lesson-open\",\"title\":\"Exit Test: 3 Unseen Handlers\",\"lessonId\":\"m0-exit-test\",\"detail\":\"M0 · Browser / HTTP / Data-Flow\",\"id\":\"event-1798541898662-rjvk0t\",\"at\":\"2026-12-29T10:58:18.662Z\",\"day\":\"2026-12-29\"},{\"id\":\"event-1798541852303-t74dfn\",\"at\":\"2026-12-29T10:57:32.303Z\",\"day\":\"2026-12-29\",\"type\":\"lesson-open\",\"title\":\"SSRF Basics\",\"lessonId\":\"m8-ssrf\",\"detail\":\"M6 · Files / SSRF / Upload\"},{\"id\":\"event-1798540408091-1zw6pt\",\"at\":\"2026-12-29T10:33:28.091Z\",\"day\":\"2026-12-29\",\"type\":\"lesson-open\",\"title\":\"Origin, URL & Browser Parsing\",\"lessonId\":\"m1-origin\",\"detail\":\"Browser & HTTP Foundations\"}]}",
+    "created_at": 1798541899256
+   },
+   {
+    "id": 20,
+    "object_id": "history:events",
+    "verb": "attempted",
+    "payload": "{\"schemaVersion\":1,\"kind\":\"historyEvents\",\"items\":[{\"type\":\"lesson-open\",\"title\":\"Mobile Security (Parked)\",\"lessonId\":\"m10-mobile\",\"detail\":\"PARKED · Mobile (Parked)\",\"id\":\"event-1798542882525-xlpp6j\",\"at\":\"2026-12-29T11:14:42.525Z\",\"day\":\"2026-12-29\"},{\"id\":\"event-1798541898662-rjvk0t\",\"at\":\"2026-12-29T10:58:18.662Z\",\"day\":\"2026-12-29\",\"type\":\"lesson-open\",\"title\":\"Exit Test: 3 Unseen Handlers\",\"lessonId\":\"m0-exit-test\",\"detail\":\"M0 · Browser / HTTP / Data-Flow\"},{\"id\":\"event-1798541852303-t74dfn\",\"at\":\"2026-12-29T10:57:32.303Z\",\"day\":\"2026-12-29\",\"type\":\"lesson-open\",\"title\":\"SSRF Basics\",\"lessonId\":\"m8-ssrf\",\"detail\":\"M6 · Files / SSRF / Upload\"},{\"id\":\"event-1798540408091-1zw6pt\",\"at\":\"2026-12-29T10:33:28.091Z\",\"day\":\"2026-12-29\",\"type\":\"lesson-open\",\"title\":\"Origin, URL & Browser Parsing\",\"lessonId\":\"m1-origin\",\"detail\":\"Browser & HTTP Foundations\"}]}",
+    "created_at": 1798542883334
+   },
+   {
+    "id": 21,
+    "object_id": "history:events",
+    "verb": "attempted",
+    "payload": "{\"schemaVersion\":1,\"kind\":\"historyEvents\",\"items\":[{\"type\":\"library-open\",\"title\":\"Lakera Gandalf\",\"detail\":\"فُتح من المكتبة\",\"id\":\"event-1798542917700-oju9ha\",\"at\":\"2026-12-29T11:15:17.700Z\",\"day\":\"2026-12-29\"},{\"id\":\"event-1798542882525-xlpp6j\",\"at\":\"2026-12-29T11:14:42.525Z\",\"day\":\"2026-12-29\",\"type\":\"lesson-open\",\"title\":\"Mobile Security (Parked)\",\"lessonId\":\"m10-mobile\",\"detail\":\"PARKED · Mobile (Parked)\"},{\"id\":\"event-1798541898662-rjvk0t\",\"at\":\"2026-12-29T10:58:18.662Z\",\"day\":\"2026-12-29\",\"type\":\"lesson-open\",\"title\":\"Exit Test: 3 Unseen Handlers\",\"lessonId\":\"m0-exit-test\",\"detail\":\"M0 · Browser / HTTP / Data-Flow\"},{\"id\":\"event-1798541852303-t74dfn\",\"at\":\"2026-12-29T10:57:32.303Z\",\"day\":\"2026-12-29\",\"type\":\"lesson-open\",\"title\":\"SSRF Basics\",\"lessonId\":\"m8-ssrf\",\"detail\":\"M6 · Files / SSRF / Upload\"},{\"id\":\"event-1798540408091-1zw6pt\",\"at\":\"2026-12-29T10:33:28.091Z\",\"day\":\"2026-12-29\",\"type\":\"lesson-open\",\"title\":\"Origin, URL & Browser Parsing\",\"lessonId\":\"m1-origin\",\"detail\":\"Browser & HTTP Foundations\"}]}",
+    "created_at": 1798542918500
+   },
+   {
+    "id": 22,
+    "object_id": "history:events",
+    "verb": "attempted",
+    "payload": "{\"schemaVersion\":1,\"kind\":\"historyEvents\",\"items\":[{\"type\":\"lesson-open\",\"title\":\"Exit Test: 3 Unseen Handlers\",\"lessonId\":\"m0-exit-test\",\"detail\":\"M0 · Browser / HTTP / Data-Flow\",\"id\":\"event-1798565447857-sqep8e\",\"at\":\"2026-12-29T17:30:47.857Z\",\"day\":\"2026-12-29\"},{\"id\":\"event-1798542917700-oju9ha\",\"at\":\"2026-12-29T11:15:17.700Z\",\"day\":\"2026-12-29\",\"type\":\"library-open\",\"title\":\"Lakera Gandalf\",\"detail\":\"فُتح من المكتبة\"},{\"id\":\"event-1798542882525-xlpp6j\",\"at\":\"2026-12-29T11:14:42.525Z\",\"day\":\"2026-12-29\",\"type\":\"lesson-open\",\"title\":\"Mobile Security (Parked)\",\"lessonId\":\"m10-mobile\",\"detail\":\"PARKED · Mobile (Parked)\"},{\"id\":\"event-1798541898662-rjvk0t\",\"at\":\"2026-12-29T10:58:18.662Z\",\"day\":\"2026-12-29\",\"type\":\"lesson-open\",\"title\":\"Exit Test: 3 Unseen Handlers\",\"lessonId\":\"m0-exit-test\",\"detail\":\"M0 · Browser / HTTP / Data-Flow\"},{\"id\":\"event-1798541852303-t74dfn\",\"at\":\"2026-12-29T10:57:32.303Z\",\"day\":\"2026-12-29\",\"type\":\"lesson-open\",\"title\":\"SSRF Basics\",\"lessonId\":\"m8-ssrf\",\"detail\":\"M6 · Files / SSRF / Upload\"},{\"id\":\"event-1798540408091-1zw6pt\",\"at\":\"2026-12-29T10:33:28.091Z\",\"day\":\"2026-12-29\",\"type\":\"lesson-open\",\"title\":\"Origin, URL & Browser Parsing\",\"lessonId\":\"m1-origin\",\"detail\":\"Browser & HTTP Foundations\"}]}",
+    "created_at": 1798565448646
+   },
+   {
+    "id": 23,
+    "object_id": "practice:m0-exit-test",
+    "verb": "attempted",
+    "payload": "{\"attempt\":\"\",\"revealed\":false,\"rating\":\"\",\"faded\":-1,\"independentText\":\"\",\"independentRevealed\":false,\"independentRating\":\"\",\"hunter\":{}}",
+    "created_at": 1798565485725
+   },
+   {
+    "id": 24,
+    "object_id": "practice:m0-exit-test",
+    "verb": "attempted",
+    "payload": "{\"attempt\":\"ميثدو ريكوست ريسبونس \",\"revealed\":true,\"rating\":\"\",\"faded\":-1,\"independentText\":\"\",\"independentRevealed\":false,\"independentRating\":\"\",\"hunter\":{}}",
+    "created_at": 1798565513699
+   },
+   {
+    "id": 25,
+    "object_id": "practice:m0-exit-test",
+    "verb": "attempted",
+    "payload": "{\"attempt\":\"ميثدو ريكوست ريسبونس \",\"revealed\":false,\"rating\":\"\",\"faded\":-1,\"independentText\":\"\",\"independentRevealed\":false,\"independentRating\":\"\",\"hunter\":{}}",
+    "created_at": 1798565513845
+   },
+   {
+    "id": 26,
+    "object_id": "practice:m0-exit-test",
+    "verb": "attempted",
+    "payload": "{\"attempt\":\"ميثدو ريكوست ريسبونس \",\"revealed\":true,\"rating\":\"partial\",\"faded\":-1,\"independentText\":\"\",\"independentRevealed\":false,\"independentRating\":\"\",\"hunter\":{}}",
+    "created_at": 1798565526664
+   },
+   {
+    "id": 27,
+    "object_id": "practice:m0-exit-test",
+    "verb": "attempted",
+    "payload": "{\"attempt\":\"ميثدو ريكوست ريسبونس \",\"revealed\":true,\"rating\":\"partial\",\"faded\":0,\"independentText\":\"\",\"independentRevealed\":false,\"independentRating\":\"\",\"hunter\":{}}",
+    "created_at": 1798565638945
+   }
+  ],
+  "topic_progress": []
+ }
+}
