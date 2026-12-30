@@ -1,6 +1,13 @@
 #!/bin/sh
 # Functional smoke on a running emulator: open Home options, assert expected text appears, save screenshots.
 # Exit 1 on any missing screen. Needs adb and python3 on the runner.
+#
+# Labels are the Arabic-default UI strings (LangStore default "ar",
+# deep-repair v1.2.0): Brief button is "الملخص", hub options are
+# "Target Radar" / "Blogs والروابط" / "المساحات" (Spaces) / "المصادر".
+# A fresh install first shows the POST_NOTIFICATIONS permission dialog
+# (MainActivity); it must be dismissed or every Home label is hidden
+# behind it and Back exits the app (CI run 52730463139).
 set -u
 FAIL=0
 dump() {
@@ -21,7 +28,7 @@ dump() {
   echo "uiautomator dump failed after 4 attempts"
   return 1
 }
-tap_text() { # label
+tap_text() { # label-prefix
   dump || return 1
   XY=$(python3 - "$1" <<'PY'
 import sys,re
@@ -36,16 +43,35 @@ PY
 }
 has_text() { dump && grep -q "$1" u.xml; }
 check() { # option expected shotname
-  if tap_text "$1"; then sleep 3; if has_text "$2"; then echo "PASS $1 -> $2"; else echo "FAIL $1: expected text '$2' missing"; FAIL=1; fi; else echo "FAIL $1: option not found on Home"; FAIL=1; fi
-  adb exec-out screencap -p > "shot-$3.png"
-  adb shell input keyevent 4; sleep 2
+  if tap_text "$1"; then
+    sleep 3
+    if has_text "$2"; then echo "PASS $1 -> $2"; else echo "FAIL $1: expected text '$2' missing"; FAIL=1; fi
+    adb exec-out screencap -p > "shot-$3.png"
+    adb shell input keyevent 4; sleep 2
+  else
+    echo "FAIL $1: option not found on Home"; FAIL=1
+    adb exec-out screencap -p > "shot-$3.png"
+  fi
 }
+check_hub() { # hub options live below the fold: swipe once if not visible yet
+  if tap_text "$1"; then
+    sleep 3
+    if has_text "$2"; then echo "PASS $1 -> $2"; else echo "FAIL $1: expected text '$2' missing"; FAIL=1; fi
+    adb exec-out screencap -p > "shot-$3.png"
+    adb shell input keyevent 4; sleep 2
+  else
+    adb shell input swipe 500 1500 500 700 300; sleep 1
+    check "$1" "$2" "$3"
+  fi
+}
+# Dismiss the notification-permission dialog on fresh install, if present.
+if tap_text "Don"; then echo "dismissed notification permission dialog"; sleep 2; fi
 # Brief and Bug Bounty were dead screens (overlay branches shadowed by the
 # tab branches in CyberOSApp); these two checks are their regression smoke.
-check "Brief" "Daily Brief" brief
+check "الملخص" "Daily Brief" brief
 check "Bug Bounty" "Findings" bugbounty
-adb shell input swipe 500 1500 500 700 300; sleep 1
-check "Resources" "Search resources" resources
-check "Blogs and Links" "Search title" blogs
-check "Target Radar" "Radar" radar
+check_hub "المساحات" "بحث في المساحات" spaces
+check_hub "المصادر" "بحث في المصادر" resources
+check_hub "Blogs" "بحث بالعنوان" blogs
+check_hub "Target Radar" "Target Radar" radar
 exit $FAIL
