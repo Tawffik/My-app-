@@ -1,0 +1,9 @@
+{
+ "slug": "bhth-tjrb-ai-bug-bounty-harness",
+ "exported_at_utc": "2026-12-30T10:23:04.153114+00:00",
+ "method": "static space, no server actions, no app.db; inventory only, content stays in index.html",
+ "index_html_bytes": 83782,
+ "index_html_sha256": "076fc9988bd1e089e7cbf80df6d91b951cff811b963de19058719fa2b7ec25d9",
+ "table_counts": {},
+ "total_rows": 0
+}
