@@ -49,13 +49,13 @@ class TerminologyNavTest {
     fun `hub options order by importance, unknown ids last and stable`() {
         fun opt(id: String) = HubOption(id, id, "") {}
         val shuffled = listOf(
-            opt("system"), opt("resources"), opt("sync_library"), opt("blogs_links"), opt("radar"),
+            opt("system"), opt("resources"), opt("sync_library"), opt("spaces"), opt("blogs_links"), opt("radar"),
             opt("future_a"), opt("future_b")
         )
         assertEquals(
-            listOf("radar", "blogs_links", "sync_library", "resources", "system", "future_a", "future_b"),
+            listOf("radar", "blogs_links", "spaces", "sync_library", "resources", "system", "future_a", "future_b"),
             HubOrder.sort(shuffled).map { it.id }
         )
-        assertEquals(listOf("radar", "blogs_links", "sync_library", "resources", "system"), HubOrder.ORDER)
+        assertEquals(listOf("radar", "blogs_links", "spaces", "sync_library", "resources", "system"), HubOrder.ORDER)
     }
 }

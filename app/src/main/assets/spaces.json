@@ -1,0 +1,120 @@
+{
+ "generatedAt": "2026-12-30",
+ "source": "Spaces inventory verified 2026-12-29; Notion hub https://app.notion.com/p/445dac31e880814c8251ee078b9ce65f",
+ "spaces": [
+  {
+   "name": "Writeups, Ideas, Tips and Reports",
+   "slug": "writeups-ideas-tips-and-reports",
+   "group": "Writeups/ideas/library",
+   "status": "238 items, complete 216/238, export 2026-12-30"
+  },
+  {
+   "name": "Library",
+   "slug": "library",
+   "group": "Writeups/ideas/library",
+   "status": "estate-library 733 skills, 14 lab-proven"
+  },
+  {
+   "name": "Study Hub",
+   "slug": "study-hub",
+   "group": "Study",
+   "status": "11 modules, packs: 12 lessons (5 ready, 7 draft-locked), progress 0, export 2026-12-29"
+  },
+  {
+   "name": "أكاديمية الكارف للبج باونتي",
+   "slug": "kdymy-lkrf-llbj-bwnty",
+   "group": "Study",
+   "status": "internal unread"
+  },
+  {
+   "name": "خطة فحص الصلاحيات",
+   "slug": "kht-fhs-lslhyt",
+   "group": "Study",
+   "status": "internal unread"
+  },
+  {
+   "name": "AI Business Ideas and Opportunities",
+   "slug": "ai-business-ideas-and-opportunities",
+   "group": "Passive income",
+   "status": "470 items, signals48, sales0"
+  },
+  {
+   "name": "Blog Reputation Plan",
+   "slug": "blog-reputation-plan",
+   "group": "Blog/jobs/channel",
+   "status": "flagship unpublished, PRs owner merge"
+  },
+  {
+   "name": "Freelance Pentest and Security Services",
+   "slug": "freelance-pentest-and-security-services",
+   "group": "Blog/jobs/channel",
+   "status": "internal unread"
+  },
+  {
+   "name": "Pentest and Security Job Research",
+   "slug": "pentest-and-security-job-research",
+   "group": "Blog/jobs/channel",
+   "status": "internal unread"
+  },
+  {
+   "name": "نظام الشغل الاحترافي — خطة 90 يوم للقناة",
+   "slug": "nzm-lshgl-lhtrfy-kht-90-ywm-llqn",
+   "group": "Blog/jobs/channel",
+   "status": "publishing halted pending R1"
+  },
+  {
+   "name": "بنشمارك المونتاج والبصريات وخطة النشر",
+   "slug": "bnshmrk-lmwntj-wlbsryt-wkht-lnshr",
+   "group": "Blog/jobs/channel",
+   "status": "internal unread"
+  },
+  {
+   "name": "GitHub and Notion Projects",
+   "slug": "github-and-notion-projects",
+   "group": "GitHub/Notion",
+   "status": "114 repos catalogued"
+  },
+  {
+   "name": "CVE Track",
+   "slug": "cve-track",
+   "group": "GitHub/Notion",
+   "status": "mcpo PoC lead, filing owner"
+  },
+  {
+   "name": "Bug Bounty Project",
+   "slug": "bug-bounty-project",
+   "group": "Bounty boards",
+   "status": "counters in hub"
+  },
+  {
+   "name": "Bug Bounty Scope and Target Programs",
+   "slug": "bug-bounty-scope-and-target-programs",
+   "group": "Bounty boards",
+   "status": "seats_fresh 2/18"
+  },
+  {
+   "name": "Bug Bounty System Dashboard",
+   "slug": "bug-bounty-system-dashboard",
+   "group": "Bounty boards",
+   "status": "signals/positives/paid 0"
+  },
+  {
+   "name": "Final Vision 2026-12-23",
+   "slug": "final-vision-2026-12-23",
+   "group": "Bounty boards",
+   "status": "governing vision"
+  },
+  {
+   "name": "Bug Bounty Top 10 Benchmark",
+   "slug": "bug-bounty-top-10-benchmark",
+   "group": "Bounty boards",
+   "status": "internal unread"
+  },
+  {
+   "name": "بحث تجارب AI Bug Bounty Harness",
+   "slug": "bhth-tjrb-ai-bug-bounty-harness",
+   "group": "Bounty boards",
+   "status": "hackbot studies linked"
+  }
+ ]
+}

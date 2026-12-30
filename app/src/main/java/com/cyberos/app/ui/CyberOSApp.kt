@@ -6,6 +6,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,6 +26,10 @@ import com.cyberos.app.ui.lang.Lang
 import com.cyberos.app.ui.lang.Terms
 import com.cyberos.app.ui.learning.*
 import com.cyberos.app.ui.methodology.*
+import com.cyberos.app.ui.nav.Destination
+import com.cyberos.app.ui.nav.NavStack
+import com.cyberos.app.ui.nav.decodeDestination
+import com.cyberos.app.ui.nav.encode
 import com.cyberos.app.ui.notes.*
 import com.cyberos.app.ui.quiz.QuizScreen
 import com.cyberos.app.ui.review.ReviewScreen
@@ -38,6 +43,7 @@ import com.cyberos.app.ui.links.ResourcesScreen
 import com.cyberos.app.ui.radar.RadarScreen
 import com.cyberos.app.ui.system.SystemScreen
 import com.cyberos.app.ui.library.SyncLibraryScreen
+import com.cyberos.app.ui.spaces.SpacesScreen
 import com.cyberos.app.ui.home.HubOption
 import com.cyberos.app.ui.home.HubOrder
 import com.cyberos.app.ui.brief.DailyBriefScreen
@@ -50,32 +56,35 @@ fun CyberOSApp() {
     val appCtx = LocalContext.current.applicationContext
 
     val langStore = remember { LangStore(appCtx).also { Lang.current = it.load() } }
-    val noteStore = remember { NoteStore(appCtx) }
+    val container = remember { AppContainer(appCtx) }
+    val noteStore = container.noteStore
     val notesState = remember { NotesState(noteStore) }
     val vault = remember { ApiKeyVault(appCtx) }
     val aiSettings = remember { AiSettingsStore(appCtx) }
     val aiClient = remember { AiClient() }
     val aiState = remember { AiState(vault, aiSettings, aiClient) }
-    val chatArchiveState = remember { ChatArchiveState(ChatArchiveStore(appCtx)) }
-    val councilState = remember { CouncilState(vault, aiSettings, aiClient, CouncilStore(appCtx)) }
-    val cardStore = remember { FlashcardStore(appCtx).also { it.ensureSeeded() } }
+    val chatArchiveStore = container.chatArchiveStore
+    val chatArchiveState = remember { ChatArchiveState(chatArchiveStore) }
+    val councilStore = container.councilStore
+    val councilState = remember { CouncilState(vault, aiSettings, aiClient, councilStore) }
+    val cardStore = container.cardStore
     val reviewState = remember { ReviewState(cardStore) }
-    val methStore = remember { MethodologyStore(appCtx).also { it.ensureSeeded() } }
+    val methStore = container.methStore
     val methState = remember { MethodologyState(methStore) }
     val progressStore = remember { ProgressStore(appCtx) }
     val progressState = remember { ProgressState(progressStore) }
-    val customPathStore = remember { CustomPathStore(appCtx) }
+    val customPathStore = container.customPathStore
     // merge user paths into curriculum
     CyberCurriculum.dynamicPaths = customPathStore.all()
-    val taskStore = remember { TaskStore(appCtx) }
+    val taskStore = container.taskStore
     val taskState = remember { TaskState(taskStore) }
-    val projectStore = remember { ProjectStore(appCtx) }
+    val projectStore = container.projectStore
     val projectState = remember { ProjectState(projectStore) }
     val quizState = remember { QuizState() }
-    val researchItemStore = remember { ResearchItemStore(appCtx) }
-    val researchSourceStore = remember { ResearchSourceStore(appCtx).also { it.ensureSeeded() } }
-    val sourceSyncStore = remember { SourceSyncStore(appCtx) }
-    val localLibraryStore = remember { LocalLibraryStore(appCtx) }
+    val researchItemStore = container.researchItemStore
+    val researchSourceStore = container.researchSourceStore
+    val sourceSyncStore = container.sourceSyncStore
+    val localLibraryStore = container.localLibraryStore
     val researchFetcher = remember { ResearchFetcher(researchSourceStore, researchItemStore, sourceSyncStore) }
     val researchState = remember { ResearchState(researchItemStore, researchSourceStore, researchFetcher, appCtx) }
     // One Daily Reading plan shared by Home hero + Daily Brief + Research.
@@ -84,26 +93,21 @@ fun CyberOSApp() {
     ) { researchState.dailyPlan(10) }
     // Idea Chains auto-refresh daily / on sync (stored; see IdeaChaining).
     val ideaChains = remember(researchState.items) { researchState.ideaChains() }
-    val bbProgramStore = remember { BugBountyProgramStore(appCtx) }
-    val bbFindingStore = remember { BugBountyFindingStore(appCtx) }
-    val bbAssetStore = remember { BugBountyAssetStore(appCtx) }
+    val bbProgramStore = container.bbProgramStore
+    val bbFindingStore = container.bbFindingStore
+    val bbAssetStore = container.bbAssetStore
     val bugBountyState = remember { BugBountyState(bbProgramStore, bbFindingStore, bbAssetStore) }
     val checklistProgress = remember { ChecklistProgressStore(appCtx) }
 
     aiState.ragSource = { notesState.notes }
 
+    // AppContainer owns + registers all 15 file-backed stores at creation.
+    val storeRegistry = container.registry
+
     val refreshAll: () -> Unit = {
         // Backup import rewrites files under live stores; reload every
         // cache from disk first or the next persist overwrites the import.
-        listOf<() -> Unit>(
-            { noteStore.reloadFromDisk() }, { cardStore.reloadFromDisk() },
-            { methStore.reloadFromDisk() }, { taskStore.reloadFromDisk() },
-            { projectStore.reloadFromDisk() }, { customPathStore.reloadFromDisk() },
-            { researchItemStore.reloadFromDisk() }, { researchSourceStore.reloadFromDisk() },
-            { sourceSyncStore.reloadFromDisk() }, { localLibraryStore.reloadFromDisk() },
-            { bbProgramStore.reloadFromDisk() }, { bbFindingStore.reloadFromDisk() },
-            { bbAssetStore.reloadFromDisk() }
-        ).forEach { runCatching { it() } }
+        storeRegistry.reloadAll()
         CyberCurriculum.dynamicPaths = customPathStore.all()
         notesState.reload(); methState.refresh(); progressState.refresh()
         reviewState.start(); taskState.refresh(); projectState.refresh(); chatArchiveState.refresh()
@@ -122,7 +126,29 @@ fun CyberOSApp() {
     var graphOpen by rememberSaveable { mutableStateOf(false) }
     var taskEditId by rememberSaveable { mutableStateOf(0L) }
     var projectOpenId by rememberSaveable { mutableStateOf(0L) }
-    var searchOpen by rememberSaveable { mutableStateOf(false) }
+    // NavStack migration, first overlay: Search lives on the stack instead
+    // of its own boolean; searchOpen stays as the derived name the display
+    // chain, overlayOpen and check_nav_reachability.py already use.
+    var navStack by rememberSaveable(
+        stateSaver = listSaver(
+            save = { stack: NavStack -> stack.items.map { it.encode() } },
+            restore = { saved ->
+                NavStack(saved.map { decodeDestination(it) }
+                    .ifEmpty { listOf(Destination.Home) })
+            }
+        )
+    ) { mutableStateOf(NavStack()) }
+    val searchOpen = navStack.current == Destination.Search
+    val openSearch: () -> Unit = { navStack = navStack.push(Destination.Search) }
+    val closeSearch: () -> Unit = {
+        if (navStack.current == Destination.Search) navStack = navStack.pop()
+    }
+    // Spaces overlay on the same NavStack: list + SpaceDetail(slug).
+    val spacesSnapshot = remember { SpacesRepository(appCtx).load() }
+    val spacesOpen = navStack.current == Destination.Spaces ||
+        navStack.current is Destination.SpaceDetail
+    val openSpaces: () -> Unit = { navStack = navStack.push(Destination.Spaces) }
+    val closeSpaces: () -> Unit = { if (spacesOpen) navStack = navStack.pop() }
     var focusOpen by rememberSaveable { mutableStateOf(false) }
     var cardGenOpen by rememberSaveable { mutableStateOf(false) }
     var cardGenSource by rememberSaveable { mutableStateOf("") }
@@ -156,7 +182,7 @@ fun CyberOSApp() {
     val overlayOpen = editingId != 0L || notesGraphOpen || openTopicId.isNotEmpty() ||
         methListOpen || methOpenId != 0L || aiSettingsOpen || settingsOpen || graphOpen ||
         taskEditId != 0L || projectOpenId != 0L || searchOpen || focusOpen ||
-        cardGenOpen || quizOpen != null || challengeOpen || researchOpenId != 0L || bbOpen || linksOpen || resourcesOpen || radarOpen || systemOpen || libraryOpen || bbFindingId != 0L || bbProgramId != 0L || bbChecklistOpen || bbAssetsProgramId != 0L || briefOpen || reviewOpen || tasksOpen || startTodayOpen
+        cardGenOpen || quizOpen != null || challengeOpen || researchOpenId != 0L || bbOpen || linksOpen || resourcesOpen || radarOpen || systemOpen || libraryOpen || spacesOpen || bbFindingId != 0L || bbProgramId != 0L || bbChecklistOpen || bbAssetsProgramId != 0L || briefOpen || reviewOpen || tasksOpen || startTodayOpen
 
     // System BACK pops the visible overlay instead of finishing the activity.
     // The order mirrors the display chain below: the first true branch is what
@@ -171,7 +197,8 @@ fun CyberOSApp() {
             challengeOpen -> challengeOpen = false
             cardGenOpen -> cardGenOpen = false
             projectOpenId != 0L -> projectOpenId = 0L
-            searchOpen -> searchOpen = false
+            searchOpen -> closeSearch()
+            spacesOpen -> closeSpaces()
             focusOpen -> focusOpen = false
             graphOpen -> graphOpen = false
             methOpenId != 0L -> methOpenId = 0L
@@ -380,7 +407,7 @@ fun CyberOSApp() {
                         notes = notesState.notes, tasks = taskState.tasks,
                         projects = projectState.list, meths = methState.list,
                         onOpen = { kind, ref ->
-                            searchOpen = false
+                            closeSearch()
                             when (kind) {
                                 "topic" -> openTopicId = ref
                                 "note" -> editingId = ref.toLong()
@@ -389,7 +416,7 @@ fun CyberOSApp() {
                                 "methodology" -> methOpenId = ref.toLong()
                             }
                         },
-                        onBack = { searchOpen = false }
+                        onBack = { closeSearch() }
                     )
                     focusOpen -> FocusScreen(progress = progressState, onBack = { focusOpen = false })
                     graphOpen -> KnowledgeGraphScreen(
@@ -459,13 +486,21 @@ fun CyberOSApp() {
                         libraryStore = localLibraryStore,
                         onBack = { libraryOpen = false }
                     )
+                    spacesOpen -> SpacesScreen(
+                        snapshot = spacesSnapshot,
+                        detail = (navStack.current as? Destination.SpaceDetail)?.let { d ->
+                            spacesSnapshot.spaces.firstOrNull { it.slug == d.slug }
+                        },
+                        onOpen = { slug -> navStack = navStack.push(Destination.SpaceDetail(slug)) },
+                        onBack = { closeSpaces() }
+                    )
                     tab == 0 && !overlayOpen -> HomeScreen(
                         progress = progressState, cardStore = cardStore,
                         tasks = taskState.tasks,
                         onOpenTopic = { openTopicId = it },
                         onGoReview = { reviewOpen = true }, onGoTasks = { tasksOpen = true }, onGoNotes = { tab = 3 },
                         onOpenMethodologies = { methListOpen = true },
-                        onOpenSearch = { searchOpen = true },
+                        onOpenSearch = { openSearch() },
                         onOpenFocus = { focusOpen = true },
                         onOpenSettings = { settingsOpen = true },
                         onOpenQuiz = { quizState.startMixed(); quizOpen = "mixed" },
@@ -477,6 +512,7 @@ fun CyberOSApp() {
                             listOf(
                                 HubOption("radar", Lang.t(Terms.TARGET_RADAR, Terms.TARGET_RADAR), "Authorized targets") { radarOpen = true },
                                 HubOption("blogs_links", Lang.t(Terms.BLOGS_AND_LINKS, "Blogs والروابط"), "${blogsLinks.entries.size} saved") { linksOpen = true },
+                                HubOption("spaces", Lang.t("Spaces", "المساحات"), "${spacesSnapshot.spaces.size} spaces · snapshot") { openSpaces() },
                                 HubOption("sync_library", Lang.t("Sync & Library", "المزامنة والمكتبة"), "${localLibraryStore.all().size} local · offline") { libraryOpen = true } ,
                                 HubOption("resources", Lang.t("Resources", "المصادر"), "${resources.entries.size} links") { resourcesOpen = true },
                                 HubOption("system", Lang.t(Terms.SYSTEM, Terms.SYSTEM), Lang.t("Stages and wiring", "المراحل والربط")) { systemOpen = true },
