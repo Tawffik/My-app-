@@ -1,0 +1,577 @@
+{
+ "slug": "blog-reputation-plan",
+ "exported_at_utc": "2026-12-30T10:23:04.153114+00:00",
+ "method": "sqlite app.db read-only (mode=ro); artifact.list_actions/invoke unavailable to this subagent",
+ "table_counts": {
+  "benchmark": 11,
+  "counters": 10,
+  "entries": 8,
+  "idea_revisions": 0,
+  "ideas": 10,
+  "tasks": 16
+ },
+ "total_rows": 55,
+ "tables": {
+  "benchmark": [
+   {
+    "id": 1,
+    "name": "Sam Curry",
+    "signal": "~103k متابع X، محاضرات DEF CON/Black Hat، مدونة 5–6 سنين",
+    "format": "Flagship نادر: disclosures متسلسلة (Apple/Tesla، 20 مصنع عربيات، Kia)",
+    "lesson": "العنوان = التأثير، الملخص = الدليل، والطرق الفاشلة معروضة. إيقاع 1–3/سنة بيشتغل بعد السمعة بس",
+    "url": "https://en.wikipedia.org/wiki/Sam_Curry"
+   },
+   {
+    "id": 2,
+    "name": "Orange Tsai",
+    "signal": "Pwnie Awards، Pwn2Own Master of Pwn، PortSwigger Top 10 #1 ثلاث مرات",
+    "format": "تسمية فئات mechanism: Confusion Attacks, parser differentials",
+    "lesson": "سمّي الـ mechanism مش الـ bug. صفحة About = سجل مؤرخ ومربوط بـ CVE",
+    "url": "https://blog.orange.tw/about/"
+   },
+   {
+    "id": 3,
+    "name": "Frans Rosén",
+    "signal": "مقال واحد 2022 لسه بيُستشهد بيه بعد 4+ سنين، Top 10 #1 2022",
+    "format": "تسلسل primitives صغيرة: OAuth dirty dancing → استيلاء حساب بنقرة",
+    "lesson": "الـ chaining أعلى محتوى عائدًا وبيعيش. ده أسلوب صيدنا بالظبط",
+    "url": "https://detectify.com/blog/account-hijacking-using-dirty-dancing-in-sign-in-oauth-flows"
+   },
+   {
+    "id": 4,
+    "name": "Johann Rehberger",
+    "signal": "Month of AI Bugs، CVE-2025-53773، مرجع prompt injection",
+    "format": "إفصاح agentic يومي: injection → إساءة أدوات/تسريب + إصلاح",
+    "lesson": "Attack+defence على ستاك حقيقي مع CVE وحدود دفاع",
+    "url": "https://opencontroller.lyzr.com/blog/lessons-from-the-month-of-ai-bugs"
+   },
+   {
+    "id": 5,
+    "name": "Simon Willison",
+    "signal": "مدونة من 2002، 164 مقال prompt injection، صكّ المصطلح وlethal trifecta",
+    "format": "تسمية + سجل دقيق: اللي اشتغل واللي اتكسر وأدوات مشحونة",
+    "lesson": "تسمية mechanism = امتلاك كلمة البحث والاستشهاد",
+    "url": "https://simonwillison.net/tags/prompt-injection/"
+   },
+   {
+    "id": 6,
+    "name": "PortSwigger Top 10",
+    "signal": "63 ترشيح في 2025، لجنة خبراء، حفل DEF CON",
+    "format": "Curation سنوي لتقنيات جديدة قابلة لإعادة التطبيق",
+    "lesson": "الترشيح/الاستشهاد إشارة مهنية؛ الـ curation محرك سمعة",
+    "url": "https://portswigger.net/research/top-10-web-hacking-techniques-of-2022"
+   },
+   {
+    "id": 7,
+    "name": "tl;dr sec",
+    "signal": "90k+ مشترك (self-reported)، أسبوعي ~7 دقائق",
+    "format": "Curation ممارسين: أدوات/محاضرات/بحث بسطر رأي",
+    "lesson": "الظهور فيه = جمهور مستعار من ناحية التوظيف",
+    "url": "https://www.cysoro.com/blog/best-cybersecurity-newsletters/"
+   },
+   {
+    "id": 8,
+    "name": "Pentester Land",
+    "signal": "آلاف writeups منتقاة يدويًا + roundup أسبوعي",
+    "format": "دليل aggregator قابل للبحث + نموذج إرسال",
+    "lesson": "باب توزيع: الإدراج بيحط الـ writeup قدام مجتمعه",
+    "url": "https://pentester.land/writeups/"
+   },
+   {
+    "id": 9,
+    "name": "Ahmed 0xbartita (القاهرة)",
+    "signal": "500+ ثغرة self-reported، سمعة HackerOne 2,220+",
+    "format": "~5 مقالات متسلسلة بالفلوس/التأثير في العنوان + أدوات GitHub",
+    "lesson": "أقرب مقارن مصري: تموضع English من القاهرة + أرقام مؤرخة. عدّاداته المكسورة (0+) درس تحذيري",
+    "url": "https://0xbartita.com/"
+   },
+   {
+    "id": 10,
+    "name": "Islam 0xsl4m",
+    "signal": "Junior صريح، eWPTXv3 برابط تحقق",
+    "format": "مقالات عربي مصري لكل درس + نسخ English على GitHub",
+    "lesson": "مسار التعليم العربي حقيقي وناقص، بس ملاحظات roadmap لوحدها بتقرأ طالب",
+    "url": "https://www.0xsl4m.dev/about/"
+   },
+   {
+    "id": 11,
+    "name": "LIAM (Abdo Mostafa)",
+    "signal": "سنة أخيرة CS، TryHackMe Top 5% claimed",
+    "format": "كل مقال مكتوب مرتين AR/EN يدويًا",
+    "lesson": "الثنائية اليدوية مميزة بس بتضاعف الجهد: EN flagship + ملخص عربي، وكامل لأفضل 1 من 3",
+    "url": "https://abdomostafa211.github.io/about/"
+   }
+  ],
+  "counters": [
+   {
+    "id": 1,
+    "label": "مقالات flagship/mechanism",
+    "baseline": "7 مبكرة",
+    "current": "7",
+    "target": "+4–5 في 90 يوم",
+    "note": "أولها flagship الـ LLM الحقيقي"
+   },
+   {
+    "id": 2,
+    "label": "Selected Work entries",
+    "baseline": "11",
+    "current": "11",
+    "target": "≥13",
+    "note": "مؤرخة ومربوطة، live 2026-12-27"
+   },
+   {
+    "id": 3,
+    "label": "CVE / disclosed / hall-of-fame",
+    "baseline": "0",
+    "current": "0",
+    "target": "≥1 أو blocker مسمى",
+    "note": "الفجوة رقم 1 قدام كل المقارنين"
+   },
+   {
+    "id": 4,
+    "label": "Aggregator/newsletter listings",
+    "baseline": "0 مسجل",
+    "current": "0",
+    "target": "≥1 مدرج أو falsifier",
+    "note": "Pentester Land أول باب"
+   },
+   {
+    "id": 5,
+    "label": "منشورات توزيع",
+    "baseline": "غير مقاس",
+    "current": "0",
+    "target": "6+",
+    "note": "X/LinkedIn لكل flagship"
+   },
+   {
+    "id": 6,
+    "label": "محادثات/مقابلات/offers واردة",
+    "baseline": "0 مسجل",
+    "current": "0",
+    "target": "≥1 محادثة أو falsifier",
+    "note": "ده مقياس النجاح الحقيقي، مش المشاهدات"
+   },
+   {
+    "id": 7,
+    "label": "تقديمات مستهدفة",
+    "baseline": "غير مقاس",
+    "current": "0",
+    "target": "15 تراكمي",
+    "note": "5 في أول 30 يوم"
+   },
+   {
+    "id": 8,
+    "label": "أنماط Space → cell verdict",
+    "baseline": "0",
+    "current": "0",
+    "target": "≥1 verdict أو تخفيض أسبوعي",
+    "note": "14 يوم صفر = أسبوعي"
+   },
+   {
+    "id": 9,
+    "label": "Signals / positives / paid",
+    "baseline": "0/0/0",
+    "current": "0/0/0",
+    "target": "إشارة أو verdicts نظيفة تغيّر الاختيار",
+    "note": "عدادات صدق، عمرها ما تتضخم"
+   },
+   {
+    "id": 10,
+    "label": "محتوى المدونة (مراجعة 171 قطعة)",
+    "baseline": "8 flagship · 61 series · 61 demote · 31 archive · 10 delete candidate",
+    "current": "نفسه",
+    "target": "واجهة = flagship + Selected Work بس",
+    "note": "الحذف قرار مالك بعد القائمة"
+   }
+  ],
+  "entries": [
+   {
+    "id": 1,
+    "kind": "experiment",
+    "title": "تجربة agent injection — بوابة حتمية",
+    "body": "Naive وقع 12/12، المحمي 0/12. حكم الـ challenger: دي مش flagship جاهزة، دي اختبار بوابة حتمية. ناقص ذراع LLM حقيقي (ablations + هجمات adaptive held-out + ASR لكل عائلة) قبل أي نشر. المسودة جاهزة ومش منشورة.",
+    "verdict": "مش flagship بعد",
+    "created_at": 1798364478791
+   },
+   {
+    "id": 2,
+    "kind": "decision",
+    "title": "قاعدة النشر: دليل أو لا نشر",
+    "body": "كل فكرة من مشاريعنا أو مشروع جديد لازم تنجح معانا الأول بدليل وعدّاد، وبعدين تنزل. الضعيف بيترفض قبل النشر. النشر/الفلوس/الحذف/التقديم قرارات مالك.",
+    "verdict": "سارية",
+    "created_at": 1798364478791
+   },
+   {
+    "id": 3,
+    "kind": "decision",
+    "title": "حذف محتوى المدونة مؤجل لقرار المالك",
+    "body": "مراجعة 171 قطعة: 10 delete candidate (stubs/مكرر/داخلي) و31 archive. مفيش حذف من غير ما توفيق يشوف القائمة ويقرر.",
+    "verdict": "بانتظار المالك",
+    "created_at": 1798364478791
+   },
+   {
+    "id": 4,
+    "kind": "note",
+    "title": "التموضع في سطر",
+    "body": "Application Security & AI Agent Security — access-control/business-logic chaining، وبناء ومهاجمة الـ agents اللي بنصطاد بيها. English flagship للوظائف والاستشهاد، شرح عربي مصري للتعليم، والمصطلحات English. كل رقم مؤرخ ومربوط أو يتشال.",
+    "verdict": "",
+    "created_at": 1798364478791
+   },
+   {
+    "id": 5,
+    "kind": "log",
+    "title": "إنشاء مساحة الخطة من بحث 2026-12-27",
+    "body": "المصادر: PLAN.md + hype-benchmark-ideas.md + reputation-offers.md + content-quality-audit.md (blog-cyberos-space-study-20261227). حركة المرور عند المقارنين غير مقاسة في المصادر؛ بنطارد citations وlistings ومحادثات، مش pageviews.",
+    "verdict": "",
+    "created_at": 1798364478792
+   },
+   {
+    "id": 6,
+    "kind": "experiment",
+    "title": "ذراع LLM حقيقي خلص 2026-12-27 — flagship reframed، قرار النشر عند المالك",
+    "body": "Real-LLM arm (gemini-3.5-flash-lite، 12 attacks + control/negative): none ASR 4/12، prompt-only 0/12، allowlist 4/12، allowlist+DLP 0/12، benign 2/2، disallowed tools emitted 0. التسريب كان من قناة summarize المسموحة نفسها، وoutput DLP قفله. Challenger أعاد الصياغة: allowlist لوحده ما وقفش حاجة. OWASP LLM Top 10 2025 وAgentic Top 10 (2025-12-09) اتضافوا، وحزمة النشر اتحققت رقم برقم من 56 صف مخزن 2026-12-27 22:24. لسه مش منشور: قرار النشر عند توفيق، وتقوية اختيارية = موديل تاني كامل + context-only canary rerun.",
+    "verdict": "جاهز لقرار نشر المالك",
+    "created_at": 1798411345149
+   },
+   {
+    "id": 7,
+    "kind": "decision",
+    "title": "تقديمات 2026-12-28: TECHFUND حي لحد 2027-01-04، Plata غير مؤكد، CoverGo محتجزة",
+    "body": "TECHFUND AI Security Engineer (contract, worldwide) حي على Himalayas، التقديم قبل 2027-01-04 عبر Wellfound + Hi AUDIT exercise (free tier، عينة مملوكة غير سرية بس). Plata Product Security Junior+ مش مؤكد حي على لوحة صاحب العمل، لازم إعادة تحقق قبل أي إرسال. CoverGo AppSec حي على Workable بس أهلية مصر مش في نص الإعلان (الـslug بيقول Colombia) فمحتجزة. packets جاهزة 3، sent 0/5. القرار عند توفيق: بدء Hi AUDIT + بيانات CV. مفيش حاجة اتبعتت أو اتنشرت.",
+    "verdict": "بانتظار المالك",
+    "created_at": 1798411348554
+   },
+   {
+    "id": 8,
+    "kind": "log",
+    "title": "مهمة: إكمال ذراع LLM حقيقي لتجربة agent injection ← done",
+    "body": "",
+    "verdict": "",
+    "created_at": 1798411354110
+   }
+  ],
+  "idea_revisions": [],
+  "ideas": [
+   {
+    "id": 1,
+    "rank": 1,
+    "title": "Flagship: هجوم prompt injection على الـ agent بتاعنا بـ LLM حقيقي",
+    "hypothesis": "مقال attack+defence من ستاكنا بيكسب citation/listing ومحادثات توظيف",
+    "falsifier": "نشر + توزيع 30 يوم وصفر citation/listing/محادثة = الإطار أو التوزيع غلط",
+    "consumer": "Hiring managers AppSec/AI-sec + قراء Pentester Land وtl;dr sec",
+    "effort": "M",
+    "status": "testing",
+    "novelty": 0,
+    "proof": 0,
+    "usefulness": 0,
+    "distribution": 0,
+    "evidence": "",
+    "next_step": "",
+    "version": 1,
+    "updated_at": null,
+    "last_reviewed_at": null
+   },
+   {
+    "id": 2,
+    "rank": 2,
+    "title": "صيد CVE في open-source (authz/agent/MCP)",
+    "hypothesis": "CVE واحد قابل للتحقق أقوى من قائمة شهادات لأول وظيفة",
+    "falsifier": "60 يوم تدقيق من غير ثغرة صالحة = تغيير فئة الهدف",
+    "consumer": "أصحاب العمل + Selected Work",
+    "effort": "M–L",
+    "status": "queued",
+    "novelty": 0,
+    "proof": 0,
+    "usefulness": 0,
+    "distribution": 0,
+    "evidence": "",
+    "next_step": "",
+    "version": 1,
+    "updated_at": null,
+    "last_reviewed_at": null
+   },
+   {
+    "id": 3,
+    "rank": 3,
+    "title": "إعادة إنتاج N-day mechanism شهريًا",
+    "hypothesis": "عمق mechanism شهري بيبني SEO ومهارة chaining",
+    "falsifier": "3 مقالات وصفر إشارة بحث/aggregator/مجتمع = تغيير موضوع/شكل",
+    "consumer": "Hunters + بحث + ترشيح Top 10",
+    "effort": "M",
+    "status": "queued",
+    "novelty": 0,
+    "proof": 0,
+    "usefulness": 0,
+    "distribution": 0,
+    "evidence": "",
+    "next_step": "",
+    "version": 1,
+    "updated_at": null,
+    "last_reviewed_at": null
+   },
+   {
+    "id": 4,
+    "rank": 4,
+    "title": "سلسلة hackbot build-log بالفشل المقاس",
+    "hypothesis": "سجل فشل صادق ومقاس = دليل حكم هندسي FDE/AppSec",
+    "falsifier": "لو اتقرأ كيوميات نشاط من غير محادثة = ينزل ربع سنوي",
+    "consumer": "توظيف FDE/AppSec + بناة agents",
+    "effort": "S–M",
+    "status": "queued",
+    "novelty": 0,
+    "proof": 0,
+    "usefulness": 0,
+    "distribution": 0,
+    "evidence": "",
+    "next_step": "",
+    "version": 1,
+    "updated_at": null,
+    "last_reviewed_at": null
+   },
+   {
+    "id": 5,
+    "rank": 5,
+    "title": "حزمة إثبات CyberOS: حكم موبايل + demo",
+    "hypothesis": "تطبيق مشحون وملموس بيفرّق عن ملاحظات بس",
+    "falsifier": "فشل اختبار الموبايل مرتين = تجميد features",
+    "consumer": "مراجعو portfolio + أدوار Android/AppSec",
+    "effort": "S",
+    "status": "testing",
+    "novelty": 0,
+    "proof": 0,
+    "usefulness": 0,
+    "distribution": 0,
+    "evidence": "",
+    "next_step": "",
+    "version": 1,
+    "updated_at": null,
+    "last_reviewed_at": null
+   },
+   {
+    "id": 6,
+    "rank": 6,
+    "title": "منهجية authz/business-logic بـ canary خاص",
+    "hypothesis": "مقال عملية بيحوّل أحسن من tips عند الـ recruiters",
+    "falsifier": "90 يوم من غير رد تقديم بيذكره = إعادة تموضع",
+    "consumer": "Recruiters + program managers",
+    "effort": "M",
+    "status": "queued",
+    "novelty": 0,
+    "proof": 0,
+    "usefulness": 0,
+    "distribution": 0,
+    "evidence": "",
+    "next_step": "",
+    "version": 1,
+    "updated_at": null,
+    "last_reviewed_at": null
+   },
+   {
+    "id": 7,
+    "rank": 7,
+    "title": "Curation ربع سنوي بإعادة إنتاج خاصة",
+    "hypothesis": "Mini-PortSwigger بيبني عادة citation",
+    "falsifier": "لو زحف لتجميع من غير إعادة إنتاج = قتل الشكل",
+    "consumer": "المجتمع + حلقة Space→cell",
+    "effort": "M/ربع",
+    "status": "queued",
+    "novelty": 0,
+    "proof": 0,
+    "usefulness": 0,
+    "distribution": 0,
+    "evidence": "",
+    "next_step": "",
+    "version": 1,
+    "updated_at": null,
+    "last_reviewed_at": null
+   },
+   {
+    "id": 8,
+    "rank": 8,
+    "title": "رفيق عربي للـ flagship + Zero Track قصير",
+    "hypothesis": "الشرح العربي بيبني مجتمع من غير مضاعفة الكتابة",
+    "falsifier": "لو أكل وقت وصفر إشارة مجتمع = ملخص بس",
+    "consumer": "متعلمون عرب + جمهور القناة",
+    "effort": "S",
+    "status": "queued",
+    "novelty": 0,
+    "proof": 0,
+    "usefulness": 0,
+    "distribution": 0,
+    "evidence": "",
+    "next_step": "",
+    "version": 1,
+    "updated_at": null,
+    "last_reviewed_at": null
+   },
+   {
+    "id": 9,
+    "rank": 9,
+    "title": "روتين توزيع: X + LinkedIn + aggregators",
+    "hypothesis": "جمهور مستعار بيغلب SEO لوحده قبل السمعة",
+    "falsifier": "6 منشورات توزيع وصفر إحالة/محادثة = تغيير venue/رسالة",
+    "consumer": "Aggregators + hiring managers",
+    "effort": "S/مقال",
+    "status": "queued",
+    "novelty": 0,
+    "proof": 0,
+    "usefulness": 0,
+    "distribution": 0,
+    "evidence": "",
+    "next_step": "",
+    "version": 1,
+    "updated_at": null,
+    "last_reviewed_at": null
+   },
+   {
+    "id": 10,
+    "rank": 10,
+    "title": "مقال حلقة Space→cell (أو فشلها بصراحة)",
+    "hypothesis": "تحويل intake مقاس لخلية قصة systems نادرة",
+    "falsifier": "صفر أنماط 14 يوم = تخفيض أسبوعي ونشر الفشل بصراحة",
+    "consumer": "بناة agents/harness",
+    "effort": "S",
+    "status": "queued",
+    "novelty": 0,
+    "proof": 0,
+    "usefulness": 0,
+    "distribution": 0,
+    "evidence": "",
+    "next_step": "",
+    "version": 1,
+    "updated_at": null,
+    "last_reviewed_at": null
+   }
+  ],
+  "tasks": [
+   {
+    "id": 1,
+    "phase": "أيام 1–30 · Flagship + باب الـ offers",
+    "title": "إكمال ذراع LLM حقيقي لتجربة agent injection",
+    "detail": "Ablations: none / prompt-only / allowlist / allowlist+DLP + هجمات adaptive held-out + ASR لكل عائلة (مواصفة الـ challenger). الحالي: naive وقع 12/12 والمحمي 0/12 بس ده اختبار بوابة حتمية، مش flagship.",
+    "status": "done",
+    "sort": 1
+   },
+   {
+    "id": 2,
+    "phase": "أيام 1–30 · Flagship + باب الـ offers",
+    "title": "مراجعة challenger ثم موافقة نشر من المالك",
+    "detail": "مفيش نشر من غير موافقة توفيق. EN post + ملخص عربي + OG image + روابط داخلية لـ Selected Work.",
+    "status": "blocked",
+    "sort": 2
+   },
+   {
+    "id": 3,
+    "phase": "أيام 1–30 · Flagship + باب الـ offers",
+    "title": "حكم CyberOS على موبايل المالك",
+    "detail": "v1.2.0 وصل. نجاح = تحديث صفحة المشروع بسكرين شوتس. فشل مرتين = تجميد features والتركيز على reliability.",
+    "status": "blocked",
+    "sort": 3
+   },
+   {
+    "id": 4,
+    "phase": "أيام 1–30 · Flagship + باب الـ offers",
+    "title": "التوزيع الأول: X thread + LinkedIn + Pentester Land",
+    "detail": "LinkedIn لازم المالك ينشئه/يتحقق منه. كل venue بقواعده، من غير spam.",
+    "status": "todo",
+    "sort": 4
+   },
+   {
+    "id": 5,
+    "phase": "أيام 1–30 · Flagship + باب الـ offers",
+    "title": "5 تقديمات مستهدفة AppSec / AI-security remote",
+    "detail": "برابط Selected Work. تسجيل كل رد بصدق، حتى الصفر.",
+    "status": "todo",
+    "sort": 5
+   },
+   {
+    "id": 6,
+    "phase": "أيام 1–30 · Flagship + باب الـ offers",
+    "title": "محاذاة GitHub profile والـ pinned repos والهوية",
+    "detail": "نفس الاسم والتموضع في كل مكان: AppSec + AI Agent Security.",
+    "status": "todo",
+    "sort": 6
+   },
+   {
+    "id": 7,
+    "phase": "أيام 31–60 · CVE + عمق mechanism",
+    "title": "تدقيق open-source لهدف CVE (authz/agent/MCP)",
+    "detail": "إفصاح مسؤول، والكتابة بعد الإصلاح/الإذن بس. 60 يوم من غير ثغرة صالحة = تغيير فئة الهدف ونشر N-day.",
+    "status": "todo",
+    "sort": 7
+   },
+   {
+    "id": 8,
+    "phase": "أيام 31–60 · CVE + عمق mechanism",
+    "title": "مقال N-day mechanism قابل لإعادة الإنتاج",
+    "detail": "Parser differential أو cache/state من PortSwigger Top 10، lab محلي + patch-diff.",
+    "status": "todo",
+    "sort": 8
+   },
+   {
+    "id": 9,
+    "phase": "أيام 31–60 · CVE + عمق mechanism",
+    "title": "مقال hackbot build-log بالعدادات الصادقة",
+    "detail": "Parts 14/18، execution 1/1، خلايا NEGATIVE نظيفة، signals/positives/paid = 0. الأصفار في الـ build-log مش في Selected Work.",
+    "status": "todo",
+    "sort": 9
+   },
+   {
+    "id": 10,
+    "phase": "أيام 31–60 · CVE + عمق mechanism",
+    "title": "نمط واحد من Space يوصل لخلية ويطلع verdict",
+    "detail": "14 يوم صفر أنماط = Space تنزل أسبوعي. الـ verdict يرجع يحدّث الـ stage في نفس الدورة.",
+    "status": "todo",
+    "sort": 10
+   },
+   {
+    "id": 11,
+    "phase": "أيام 31–60 · CVE + عمق mechanism",
+    "title": "نسخة عربية كاملة لأفضل مقال + قرار Zero Track R1",
+    "detail": "العربي شرح بمصطلحات English. النشر متوقف لحد موافقة R1.",
+    "status": "blocked",
+    "sort": 11
+   },
+   {
+    "id": 12,
+    "phase": "أيام 61–90 · تحويل لمحادثات",
+    "title": "مقال authz / business-logic methodology بـ canary خاص",
+    "detail": "Control / attack / negative / fresh. ده مقال العملية اللي الـ recruiters بيقروه.",
+    "status": "todo",
+    "sort": 12
+   },
+   {
+    "id": 13,
+    "phase": "أيام 61–90 · تحويل لمحادثات",
+    "title": "Curation ربع سنوي: techniques I tested",
+    "detail": "كل تقنية بإعادة إنتاج وحكم خاص، مش تجميع روابط.",
+    "status": "todo",
+    "sort": 13
+   },
+   {
+    "id": 14,
+    "phase": "أيام 61–90 · تحويل لمحادثات",
+    "title": "تحديث Selected Work بأي CVE/disclosure/rank جديد",
+    "detail": "11 إدخال مؤرخ ومربوط حاليًا (2026-12-27). الهدف ≥13.",
+    "status": "todo",
+    "sort": 14
+   },
+   {
+    "id": 15,
+    "phase": "أيام 61–90 · تحويل لمحادثات",
+    "title": "10 تقديمات + 5 outreach شخصية بموافقة المالك",
+    "detail": "كل outreach بيشير لمقال محدد. مفيش automation spam.",
+    "status": "todo",
+    "sort": 15
+   },
+   {
+    "id": 16,
+    "phase": "أيام 61–90 · تحويل لمحادثات",
+    "title": "مراجعة يوم 90: keep / kill / switch مكتوبة بصراحة",
+    "detail": "90 يوم من غير flagship أو محادثات = التموضع/التوزيع غلط ونغيّره، مش نزود مقالات.",
+    "status": "todo",
+    "sort": 16
+   }
+  ]
+ }
+}
