@@ -1,0 +1,9 @@
+{
+ "slug": "final-vision-2026-12-23",
+ "exported_at_utc": "2026-12-30T10:23:04.153114+00:00",
+ "method": "static space, no server actions, no app.db; inventory only, content stays in index.html",
+ "index_html_bytes": 31088,
+ "index_html_sha256": "557442979cb0f1b89c91eda79a06ed1f85166d44eb6d1b7a9a826322ff0e17ff",
+ "table_counts": {},
+ "total_rows": 0
+}
