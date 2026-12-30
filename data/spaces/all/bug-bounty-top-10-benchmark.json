@@ -1,0 +1,9 @@
+{
+ "slug": "bug-bounty-top-10-benchmark",
+ "exported_at_utc": "2026-12-30T10:23:04.153114+00:00",
+ "method": "static space, no server actions, no app.db; inventory only, content stays in index.html",
+ "index_html_bytes": 52610,
+ "index_html_sha256": "883ae767d81826e99a70797b63d7c4ba73e0d1dd0d0ded4a6cb8d0cff63c6fd7",
+ "table_counts": {},
+ "total_rows": 0
+}
