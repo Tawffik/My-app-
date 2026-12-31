@@ -1,30 +1,30 @@
 {
- "synced_at": "2026-12-30T12:25:32+02:00",
- "estate_main_sha": "618ab6084cb84dbdbf42858edfdd216f9ded44b1",
+ "synced_at": "2026-12-31T09:22:46+02:00",
+ "estate_main_sha": "57e423e9dadb4bbac5310bcb7d3a5a588c7e575b",
  "counters": {
   "seats_fresh": 2,
   "seats_registered": 18,
-  "feeder_consumed": 11,
+  "feeder_consumed": 12,
   "feeder_passing": 0,
-  "feeder_refused": 10,
-  "attempts_arms_executed_total": 137
+  "feeder_refused": 65,
+  "attempts_arms_executed_total": 143
  },
- "writeups_space_live_items": 243,
- "writeups_export_items": 243,
+ "writeups_space_live_items": 264,
+ "writeups_export_items": 264,
  "writeups_export_lag": 0,
  "research_lab_counts": {
-  "opportunities": 29,
-  "signals": 48,
+  "opportunities": 32,
+  "signals": 60,
   "research_items": 470,
-  "intersections": 7,
+  "intersections": 10,
   "slices": 8
  },
- "research_lab_exported_at": "2026-12-30T07:21:04.024940+00:00",
+ "research_lab_exported_at": "2026-12-31T07:20:53.230587+00:00",
  "notion_hub": "https://app.notion.com/p/445dac31e880814c8251ee078b9ce65f",
  "notion_index": "https://app.notion.com/p/445dac31e880815eadccdc17ea1e4277",
  "space_items_linked": {
   "197": "hackbot-notion-models-comparison-20261229",
   "198": "project-reference-notion-hub-20261229"
  },
- "hash": "d9309b56ae2c7530"
+ "hash": "4b6b6ba43086b5d2"
 }
