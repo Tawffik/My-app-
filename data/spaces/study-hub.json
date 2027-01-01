@@ -1,16 +1,17 @@
 {
  "counters": {
   "activitiesInPacks": 59,
+  "completedLessons": 0,
   "lessonsDraftLocked": 7,
   "lessonsInPacks": 12,
   "lessonsReady": 5,
   "modulesCanonical": 11,
   "ownerProgress": 0,
   "packsOnDisk": 2,
-  "progressEvents": 0,
+  "progressEvents": 27,
   "sourcesInPacks": 15
  },
- "exported_at": "2026-12-29",
+ "exported_at": "2027-01-01",
  "inputs": [
   {
    "path": "/home/hatch/workspace/goals/bounty-estate-repair/hidden_files/study-hub-20261228/m1-transfer-pack-20261229/m1.json",
@@ -21,6 +22,16 @@
    "sha256": "1b9a0730b7c47f12fff46c09d9b4466dc2be995a4394104207ed33f23ab92d6b"
   }
  ],
+ "liveProgress": {
+  "completedLessons": 0,
+  "lessonProgressRows": 0,
+  "liveDb": "/home/hatch/workspace/ts-spaces/study-hub/app.db",
+  "liveDbPresent": true,
+  "ownerProgress": 0,
+  "practiceProgressRows": 6,
+  "progressEvents": 27,
+  "topicProgressRows": 0
+ },
  "modules": [
   {
    "id": "web-m0-dataflow",
@@ -1448,5 +1459,5 @@
  "provenance": "export_study.py from on-disk schema-v1 packs; canonical M0-M10 manager-course-audit-20261229",
  "schemaVersion": 1,
  "space": "study-hub",
- "unread": "M0/M3-M10 pack files not on disk this slice (parent reports M3 pack/validator 18ready-26incomplete elsewhere, not read here); Space-internal progress not read, progressEvents from m1 pack only"
+ "unread": "M0/M3-M10 pack files not on disk this slice (parent reports M3 pack/validator 18ready-26incomplete elsewhere, not read here); progress counts from live DB read-only, event payloads not exported"
 }
