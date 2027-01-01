@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-30",
+ "generatedAt": "2027-01-01",
  "source": "Spaces inventory verified 2026-12-29; Notion hub https://app.notion.com/p/445dac31e880814c8251ee078b9ce65f",
  "spaces": [
   {
    "name": "Writeups, Ideas, Tips and Reports",
    "slug": "writeups-ideas-tips-and-reports",
    "group": "Writeups/ideas/library",
-   "status": "249 items, complete 249/249, export 2026-12-30"
+   "status": "289 items, complete 283/289, export 2027-01-01"
   },
   {
    "name": "Library",
@@ -18,7 +18,7 @@
    "name": "Study Hub",
    "slug": "study-hub",
    "group": "Study",
-   "status": "11 modules, packs: 12 lessons (5 ready, 7 draft-locked), progress 0, export 2026-12-29"
+   "status": "11 modules, packs: 12 lessons (5 ready, 7 draft-locked), progress 0, export 2027-01-01"
   },
   {
    "name": "أكاديمية الكارف للبج باونتي",
@@ -36,7 +36,7 @@
    "name": "AI Business Ideas and Opportunities",
    "slug": "ai-business-ideas-and-opportunities",
    "group": "Passive income",
-   "status": "470 items, signals48, sales0"
+   "status": "470 items, signals60, sales0"
   },
   {
    "name": "Blog Reputation Plan",
