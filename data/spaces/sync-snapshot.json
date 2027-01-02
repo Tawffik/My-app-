@@ -1,16 +1,16 @@
 {
- "synced_at": "2027-01-01T22:40:40+02:00",
- "estate_main_sha": "6c9271846cdb7e4d01b3629d3b7dc090ae5974b7",
+ "synced_at": "2027-01-02T09:21:43+02:00",
+ "estate_main_sha": "ada9dc03d01a407c51866830615e789ae0e9de8e",
  "counters": {
   "seats_fresh": 2,
-  "seats_registered": 18,
-  "feeder_consumed": 12,
+  "seats_registered": 22,
+  "feeder_consumed": 15,
   "feeder_passing": 0,
-  "feeder_refused": 65,
-  "attempts_arms_executed_total": 143
+  "feeder_refused": 10,
+  "attempts_arms_executed_total": 171
  },
- "writeups_space_live_items": 316,
- "writeups_export_items": 316,
+ "writeups_space_live_items": 323,
+ "writeups_export_items": 323,
  "writeups_export_lag": 0,
  "research_lab_counts": {
   "intersections": 13,
@@ -26,5 +26,5 @@
   "197": "hackbot-notion-models-comparison-20261229",
   "198": "project-reference-notion-hub-20261229"
  },
- "hash": "bc9e4b6a22f6f6ed"
+ "hash": "68519385c256e33b"
 }
